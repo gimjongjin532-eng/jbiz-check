@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>FormSubmit 연결 진단(임시)</title>
+<style>body{font-family:system-ui;padding:16px;font-size:14px}pre{background:#f4f6f9;padding:10px;white-space:pre-wrap;word-break:break-all}</style>
+</head><body>
+<h3>FormSubmit /ajax/ 연결 진단 (임시 페이지)</h3>
+<p>아래 결과는 이 origin(github.io)에서 실제 요청을 보낸 응답입니다.</p>
+<pre id="out">실행 중…</pre>
+<script>
+var OUT = document.getElementById('out');
+function log(s) { OUT.textContent += '\n' + s; }
+function show(name) {
+  return function (r) { log(name + ' → ok:' + r.ok + ' status:' + r.status + ' type:' + r.type + ' acao:' + r.acao + ' body:' + r.body); };
+}
+function probe(name, init) {
+  log('--- ' + name + ' 시작');
+  return fetch('https://formsubmit.co/ajax/gimjongjin532@gmail.com', init)
+    .then(function (res) {
+      return res.text().then(function (t) {
+        return { ok: res.ok, status: res.status, type: res.type, acao: res.headers.get('access-control-allow-origin'), body: t.slice(0, 200) };
+      });
+    })
+    .then(show(name))
+    .catch(function (e) { log(name + ' → ERROR ' + e.name + ': ' + e.message); });
+}
+function start() {
+  OUT.textContent = '실행 시각: ' + new Date().toISOString();
+  var common = { _subject: '[J-BIZ 진단] FormSubmit 연결 테스트', _captcha: 'false', probe: 'github-pages' };
+  probe('A. JSON', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(common)
+  }).then(function () {
+    return probe('B. urlencoded', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
+      body: new URLSearchParams(common).toString()
+    });
+  }).then(function () { log('=== 끝 ==='); });
+}
+start();
+</script>
+</body></html>
