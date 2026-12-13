@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J-BIZ | 내 회사 정부지원사업 · 인증 10초 찾기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface-sub: #F4F6F9;
+    --ink: #191F28;
+    --ink-muted: #6B7684;
+    --border: #E5E8EB;
+    --blue: #3182F6;
+    --blue-dark: #1B64DA;
+    --blue-soft: #E8F3FF;
+    --pass: #059669;
+    --pass-soft: #ECFDF5;
+    --danger: #E11D48;
+    --danger-soft: #FFF1F2;
+    --warn: #9A3412;
+    --warn-soft: #FFF7ED;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 16px 16px 56px;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  .wrap > *, #paneMatch, #paneLive { min-width: 0; max-width: 100%; }
+  img { max-width: 100%; height: auto; }
+  .progress-wrap { margin-bottom: 26px; }
+  .progress-top {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-bottom: 8px;
+  }
+  .back-btn { border: none; background: none; color: var(--ink-muted); font-size: 14px; font-weight: 700; padding: 0; cursor: pointer; }
+  .bar-track { width: 100%; height: 5px; background: #F2F4F6; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.25s ease; }
+  .step-icon {
+    width: 48px; height: 48px; border-radius: 16px; background: var(--blue-soft);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px;
+  }
+  h1 { margin: 0 0 8px; font-size: 22px; font-weight: 800; line-height: 1.32; color: var(--ink); }
+  .sub { margin: 0 0 20px; font-size: 14.5px; color: var(--ink-muted); }
+  .opt-list { display: grid; gap: 10px; }
+  .opt-btn {
+    width: 100%; border: 1.5px solid var(--border); background: #fff; border-radius: 18px;
+    padding: 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    cursor: pointer; text-align: left; transition: all 0.14s ease; font-family: inherit;
+  }
+  .opt-btn:hover { border-color: #B0B8C1; background: #FAFBFC; }
+  .opt-btn.active { border-color: var(--blue); background: var(--blue-soft); }
+  .opt-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .opt-ico {
+    width: 38px; height: 38px; border-radius: 12px; background: var(--surface-sub);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
+  }
+  .opt-btn.active .opt-ico { background: #fff; }
+  .opt-title { font-size: 16.5px; font-weight: 800; color: var(--ink); display: block; }
+  .opt-desc { font-size: 14px; color: var(--ink-muted); display: block; margin-top: 2px; }
+  .opt-arrow { font-size: 20px; color: #B0B8C1; font-weight: 700; flex-shrink: 0; }
+  .check-dot {
+    width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; flex-shrink: 0;
+  }
+  .opt-btn.active .check-dot { background: var(--blue); border-color: var(--blue); }
+  .input-box {
+    width: 100%; border: 1.5px solid var(--border); background: var(--surface-sub); color: var(--ink);
+    border-radius: 16px; padding: 16px; font-family: inherit; font-size: 16.5px; margin-bottom: 14px;
+  }
+  .input-box:focus { outline: none; border-color: var(--blue); background: #fff; }
+  .cta {
+    width: 100%; border: none; background: var(--blue); color: #fff; padding: 18px;
+    border-radius: 16px; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 6px; font-family: inherit;
+  }
+  .cta:hover { background: var(--blue-dark); }
+  .cta:disabled { background: #B0B8C1; }
+  .cta-sub {
+    width: 100%; border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    padding: 15px; border-radius: 14px; font-size: 15.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .chip-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .chip-grid .opt-btn { padding: 14px 12px; border-radius: 16px; gap: 8px; }
+  .chip-grid .opt-ico { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+  .chip-grid .opt-title { font-size: 14.5px; line-height: 1.3; }
+  .chip-grid .opt-desc { display: none; }
+  .chip-grid .check-dot { width: 20px; height: 20px; font-size: 11px; }
+  .chip-grid .opt-left { gap: 9px; }
+  .hidden { display: none !important; }
+  .hint { font-size: 14px; color: var(--ink-muted); margin: -4px 2px 12px; }
+
+  /* Result */
+  .res-hero {
+    background: linear-gradient(135deg, #1B64DA 0%, #3182F6 100%);
+    color: #fff; border-radius: 20px; padding: 20px 18px; margin-bottom: 14px;
+    box-shadow: 0 10px 26px rgba(49, 130, 246, 0.22);
+  }
+  .res-tag { font-size: 13px; font-weight: 700; color: #DBEAFE; }
+  .res-limit { font-size: 28px; font-weight: 900; margin: 4px 0 6px; line-height: 1.2; }
+  .res-sub { font-size: 14px; color: #EFF6FF; margin: 0; line-height: 1.45; }
+  .hero-fine { font-size: 12.5px; color: #C7DBFF; margin: 8px 0 0; }
+
+  .seg-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--surface-sub); padding: 5px; border-radius: 14px; margin: 4px 0 16px;
+  }
+  .seg-tab {
+    border: none; background: transparent; color: var(--ink-muted); padding: 10px 6px;
+    border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .seg-tab.active {
+    background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; max-width: 100%;
+  }
+  .filter-chip {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink-muted);
+    padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    white-space: nowrap; cursor: pointer; font-family: inherit;
+  }
+  .filter-chip.active {
+    border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark);
+  }
+
+  .sec-title {
+    font-size: 17.5px; font-weight: 900; color: var(--ink); margin: 22px 2px 12px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  }
+  .sec-title span { font-size: 13.5px; color: var(--ink-muted); font-weight: 600; flex-shrink: 0; }
+  .cat-head { display: flex; align-items: center; gap: 8px; margin: 20px 2px 10px; }
+  .cat-head .cat-name { font-size: 17px; font-weight: 900; }
+  .cat-head .cat-n {
+    font-size: 13px; font-weight: 800; color: var(--blue-dark); background: var(--blue-soft);
+    border-radius: 999px; padding: 3px 10px;
+  }
+  .res-card {
+    background: var(--surface-sub); border-radius: 18px; padding: 16px 17px; margin-bottom: 10px;
+  }
+  .res-card.urgent { background: #FFF7ED; border: 1.5px solid #FED7AA; }
+  .res-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 10px; margin-bottom: 5px; }
+  .res-name { font-size: 16px; font-weight: 800; color: var(--ink); flex: 1 1 auto; min-width: 0; line-height: 1.35; }
+  .res-pill {
+    font-size: 13px; font-weight: 800; color: var(--blue-dark); background: #fff;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid #D6E6FF; max-width: 100%;
+  }
+  .more-line { font-size: 14px; font-weight: 700; color: var(--blue-dark); padding: 6px 4px 0; }
+  .res-cond { font-size: 14.5px; color: var(--ink-muted); line-height: 1.45; }
+  .res-line { font-size: 14px; color: #4E5968; margin-top: 7px; line-height: 1.5; }
+  .res-line b { color: var(--ink); font-weight: 800; }
+  .res-fail { color: var(--danger); }
+  .top3 { display: grid; gap: 10px; }
+  .top-card {
+    border: 1.5px solid #DBEAFE; background: #F8FBFF; border-radius: 18px; padding: 15px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .top-rank {
+    width: 28px; height: 28px; border-radius: 9px; background: var(--blue-dark); color: #fff;
+    font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .top-body { min-width: 0; flex: 1; }
+  .top-name { font-size: 16px; font-weight: 800; line-height: 1.35; }
+  .top-why { font-size: 14px; color: #4E5968; margin-top: 3px; line-height: 1.45; }
+
+  /* 준비서류 / 초안 / 구독 */
+  .draft-card { border: 1.5px solid #DBEAFE; background: #F8FBFF; border-radius: 22px; padding: 20px; margin-top: 24px; }
+  .draft-body {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+    font-size: 15px; line-height: 1.65; margin: 12px 0;
+  }
+  .redpen { background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 13px 14px; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .plan-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  .plan { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; }
+  .plan.best { border: 2px solid var(--blue); box-shadow: 0 6px 20px rgba(49,130,246,0.12); }
+  .plan-name { font-size: 14.5px; font-weight: 800; color: var(--ink-muted); }
+  .plan-price { font-size: 23px; font-weight: 900; margin: 4px 0 6px; color: var(--ink); }
+  .plan-desc { font-size: 14.5px; color: #4E5968; margin-bottom: 14px; line-height: 1.5; }
+  .notice { background: var(--warn-soft); border: 1px solid #FED7AA; color: var(--warn); border-radius: 14px; padding: 13px 15px; font-size: 14px; font-weight: 700; margin-bottom: 14px; line-height: 1.45; }
+  .benefit-list { list-style: none; padding: 0; margin: 14px 0 18px; display: grid; gap: 10px; }
+  .benefit-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--surface-sub); border-radius: 14px; padding: 13px 14px;
+    font-size: 14.5px; line-height: 1.45; color: var(--ink);
+  }
+  .benefit-chk {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff;
+    font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .benefit-list b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .benefit-list span { color: var(--ink-muted); font-size: 13.5px; }
+  .sub-link-btn {
+    background: none; border: none; color: var(--ink-muted); font-size: 14px; font-weight: 700;
+    text-decoration: underline; cursor: pointer; padding: 6px; font-family: inherit;
+  }
+
+  /* Modal */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal-backdrop.hidden { display: none; }
+  .modal { background: #fff; border-radius: 22px; max-width: 420px; width: 100%; padding: 20px; max-height: 92vh; overflow-y: auto; }
+  .acct-box { background: var(--surface-sub); border-radius: 14px; padding: 14px; margin: 12px 0; }
+  .acct-num { font-size: 18px; font-weight: 900; color: var(--blue-dark); margin: 4px 0; }
+  .copy-toast { font-size: 12px; color: var(--pass); font-weight: 700; margin-top: 6px; }
+  .modal-label { font-size: 12px; font-weight: 800; color: var(--ink-muted); margin: 10px 0 4px; display: block; }
+
+  /* 푸터 (사업자 정보) */
+  .site-footer {
+    margin-top: 30px; padding: 18px 2px 6px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--ink-muted); line-height: 1.7; word-break: keep-all;
+  }
+  .footer-brand { font-size: 13.5px; font-weight: 900; color: var(--ink); }
+  .footer-info b { color: #4E5968; font-weight: 800; white-space: nowrap; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 8px; }
+  .footer-link {
+    border: none; background: none; padding: 2px 0; font-family: inherit;
+    font-size: 13px; font-weight: 800; color: #4E5968; text-decoration: underline; cursor: pointer;
+  }
+  .footer-fine { font-size: 11.5px; color: #9AA3AD; margin-top: 6px; line-height: 1.6; }
+
+  /* 결제 방식 탭 */
+  .pay-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--surface-sub); padding: 5px; border-radius: 14px; margin: 2px 0 12px;
+  }
+  .pay-tab {
+    border: none; background: transparent; border-radius: 10px; padding: 9px 6px;
+    cursor: pointer; font-family: inherit; text-align: center; min-width: 0;
+  }
+  .pay-tab .pt-t { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink-muted); }
+  .pay-tab .pt-s { display: block; font-size: 10.5px; font-weight: 700; color: #8B95A1; margin-top: 2px; line-height: 1.3; overflow-wrap: anywhere; }
+  .pay-tab.active { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .pay-tab.active .pt-t { color: var(--blue-dark); }
+  .pg-banner {
+    background: var(--warn-soft); border: 1px solid #FED7AA; color: var(--warn);
+    border-radius: 14px; padding: 12px 13px; font-size: 13px; font-weight: 700; line-height: 1.5; margin-bottom: 12px;
+  }
+
+  /* 즉시 수령 화면 */
+  .recv-hero {
+    background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+    color: #fff; border-radius: 18px; padding: 16px 16px 14px; margin: 2px 0 14px;
+  }
+  .recv-hero .recv-tag { font-size: 12.5px; font-weight: 800; color: #D1FAE5; }
+  .recv-hero h3 { margin: 3px 0 4px; font-size: 18px; font-weight: 900; line-height: 1.35; }
+  .recv-hero p { margin: 0; font-size: 13px; color: #ECFDF5; line-height: 1.45; }
+  .recv-box { background: var(--surface-sub); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; }
+  .recv-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 5px 0; border-bottom: 1px dashed #E5E8EB; }
+  .recv-row:last-child { border-bottom: none; }
+  .recv-row span { color: var(--ink-muted); font-weight: 700; flex-shrink: 0; }
+  .recv-row b { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .recv-h { font-size: 15px; font-weight: 900; color: var(--ink); margin: 16px 0 8px; display: flex; align-items: center; gap: 6px; }
+  .dl-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-decoration: none; text-align: left; font-family: inherit;
+    border: 1.5px solid #DBEAFE; background: #F8FBFF; border-radius: 14px;
+    padding: 12px 13px; margin-bottom: 8px; color: var(--ink); font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .dl-btn .dl-name { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+  .dl-btn .dl-sub { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); margin-top: 2px; }
+  .dl-btn.locked { border-color: var(--border); background: var(--surface-sub); color: #8B95A1; cursor: default; }
+  .dl-tag { font-size: 11px; font-weight: 800; color: #fff; background: var(--blue); padding: 3px 8px; border-radius: 999px; flex-shrink: 0; white-space: nowrap; }
+  .dl-btn.locked .dl-tag { background: #B0B8C1; }
+  .link-mini {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; text-decoration: none; border: 1px solid var(--border); background: #fff;
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 7px; color: var(--ink);
+    font-size: 13px; font-weight: 700; font-family: inherit;
+  }
+  .link-mini .lm-go { font-size: 11.5px; font-weight: 800; color: var(--blue-dark); flex-shrink: 0; }
+  .upgrade-box { border: 1.5px dashed #B0B8C1; border-radius: 14px; padding: 13px; text-align: center; margin: 10px 0 4px; }
+  .upgrade-box p { margin: 0 0 9px; font-size: 12.5px; color: var(--ink-muted); font-weight: 700; line-height: 1.45; }
+
+  /* 약관 모달 */
+  .legal-body { font-size: 13.5px; color: #4E5968; line-height: 1.65; word-break: keep-all; }
+  .legal-body h4 { font-size: 14px; color: var(--ink); margin: 15px 0 4px; font-weight: 900; }
+  .legal-body ul { padding-left: 17px; margin: 4px 0; }
+  .legal-body li { margin-bottom: 3px; }
+  .legal-body .legal-meta { font-size: 12px; color: #9AA3AD; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="progress-wrap" id="progWrap">
+    <div class="progress-top">
+      <button type="button" class="back-btn hidden" id="btnBack">← 이전</button>
+      <span id="stepLabel">1 / 5 단계</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="barFill" style="width:20%;"></div></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step-pane" id="pane1">
+    <div class="step-icon">🏢</div>
+    <h1>사업을 시작하셨나요?<br>얼마나 되셨나요?</h1>
+    <p class="sub">업력에 따라 받을 수 있는 지원사업이 달라져요.</p>
+    <div class="opt-list">
+      <button type="button" class="opt-btn" data-step="1" data-key="years" data-val="0">
+        <div class="opt-left"><span class="opt-ico">🌱</span><div><span class="opt-title">아직 사업자 없음 (예비창업)</span><span class="opt-desc">예비창업패키지 · 사관학교 · IP디딤돌</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="1" data-key="years" data-val="1">
+        <div class="opt-left"><span class="opt-ico">🚀</span><div><span class="opt-title">1년 미만</span><span class="opt-desc">초기창업패키지 · 청년창업사관학교</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="1" data-key="years" data-val="3">
+        <div class="opt-left"><span class="opt-ico">📈</span><div><span class="opt-title">1년 ~ 3년</span><span class="opt-desc">초기창업패키지 · 청년전용창업자금</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="1" data-key="years" data-val="5">
+        <div class="opt-left"><span class="opt-ico">🏛️</span><div><span class="opt-title">3년 ~ 7년</span><span class="opt-desc">창업도약패키지 · 이노비즈 · 메인비즈</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="1" data-key="years" data-val="8">
+        <div class="opt-left"><span class="opt-ico">🏢</span><div><span class="opt-title">7년 이상</span><span class="opt-desc">혁신성장지원자금 · 신성장기반 · 조달인증</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-pane hidden" id="pane2">
+    <div class="step-icon">👥</div>
+    <h1>직원은 몇 명인가요?</h1>
+    <p class="sub">대표자 본인은 빼고 골라주세요. 두루누리·고용장려금 기준이에요.</p>
+    <div class="opt-list">
+      <button type="button" class="opt-btn" data-step="2" data-key="staff" data-val="1">
+        <div class="opt-left"><span class="opt-ico">👤</span><div><span class="opt-title">0명 (혼자 / 1인 기업)</span><span class="opt-desc">소공인 · 소상공인 자금 우선</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="2" data-key="staff" data-val="4">
+        <div class="opt-left"><span class="opt-ico">👥</span><div><span class="opt-title">1 ~ 4명</span><span class="opt-desc">두루누리 80% · 소상공인 자금</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="2" data-key="staff" data-val="7">
+        <div class="opt-left"><span class="opt-ico">🏭</span><div><span class="opt-title">5 ~ 9명</span><span class="opt-desc">청년일자리도약 · 고용장려금 본격</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="2" data-key="staff" data-val="15">
+        <div class="opt-left"><span class="opt-ico">🏢</span><div><span class="opt-title">10명 이상</span><span class="opt-desc">중진공 · 조달 · R&D 한도 확대</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-pane hidden" id="pane3">
+    <div class="step-icon">💰</div>
+    <h1>연 매출은 어느 정도인가요?</h1>
+    <p class="sub">작년(또는 최근 3년 평균) 기준 대략이면 충분해요.</p>
+    <div class="opt-list">
+      <button type="button" class="opt-btn" data-step="3" data-key="rev" data-val="1">
+        <div class="opt-left"><span class="opt-ico">💵</span><div><span class="opt-title">1억 원 미만 (또는 매출 없음)</span><span class="opt-desc">보조율 최대 85~95% 구간</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="3" data-key="rev" data-val="3">
+        <div class="opt-left"><span class="opt-ico">💰</span><div><span class="opt-title">1억 ~ 10억 원</span><span class="opt-desc">혁신바우처 보조율 65~85%</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="3" data-key="rev" data-val="30">
+        <div class="opt-left"><span class="opt-ico">📊</span><div><span class="opt-title">10억 ~ 50억 원</span><span class="opt-desc">중진공 · R&D · 조달 고한도</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+      <button type="button" class="opt-btn" data-step="3" data-key="rev" data-val="100">
+        <div class="opt-left"><span class="opt-ico">💎</span><div><span class="opt-title">50억 원 이상</span><span class="opt-desc">시설자금 · MAS · 수출바우처 상위</span></div></div>
+        <span class="opt-arrow">›</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-pane hidden" id="pane4">
+    <div class="step-icon">🎯</div>
+    <h1>지금 상황에 해당하는 걸<br>모두 골라주세요</h1>
+    <p class="sub">체납·채용·수출·공공납품까지 반영해서 찾아드려요.</p>
+    <div class="opt-list" style="margin-bottom:14px;">
+      <button type="button" class="opt-btn" data-flag="tax">
+        <div class="opt-left"><span class="opt-ico">🧾</span><div><span class="opt-title">세금 체납 / 납부 유예가 필요해요</span><span class="opt-desc">납부기한 연장 · 압류 유예 · 체납 소멸</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="hire">
+        <div class="opt-left"><span class="opt-ico">🙋</span><div><span class="opt-title">직원을 채용할 예정이에요</span><span class="opt-desc">청년일자리도약 · 두루누리 · 육아휴직</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="export">
+        <div class="opt-left"><span class="opt-ico">🌏</span><div><span class="opt-title">수출 · 마케팅 · AI 도입이 필요해요</span><span class="opt-desc">수출바우처 · AI/데이터/클라우드바우처</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="gov">
+        <div class="opt-left"><span class="opt-ico">🏛️</span><div><span class="opt-title">공공기관 납품을 목표로 해요</span><span class="opt-desc">나라장터 · 우수제품 · MAS · 성능인증</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="restart">
+        <div class="opt-left"><span class="opt-ico">🔄</span><div><span class="opt-title">폐업했거나 재창업 준비 중이에요</span><span class="opt-desc">재도전패키지 · 새출발기금 · 재도전자금</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+    </div>
+    <div class="opt-list chip-grid" style="margin-bottom:14px;">
+      <button type="button" class="opt-btn" data-flag="tech">
+        <div class="opt-left"><span class="opt-ico">⚙️</span><div><span class="opt-title">제조 · IT · 기술 업종이에요</span><span class="opt-desc">연구소 · 벤처 · 기보 · R&D</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="youth">
+        <div class="opt-left"><span class="opt-ico">⚡</span><div><span class="opt-title">대표가 만 39세 이하예요</span><span class="opt-desc">청년창업사관학교 · 청년전용자금</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="patent">
+        <div class="opt-left"><span class="opt-ico">📜</span><div><span class="opt-title">특허 · 인증을 보유(또는 출원 예정)예요</span><span class="opt-desc">IP보증 · NEP/NET · 우수제품</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="store">
+        <div class="opt-left"><span class="opt-ico">🏪</span><div><span class="opt-title">도소매 · 음식 · 서비스업이에요</span><span class="opt-desc">스마트상점 · 소상공인 자금</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+      <button type="button" class="opt-btn" data-flag="women">
+        <div class="opt-left"><span class="opt-ico">🤝</span><div><span class="opt-title">여성 또는 장애인 대표예요</span><span class="opt-desc">여성·장애인기업 확인 · 저금리 자금</span></div></div>
+        <span class="check-dot">✓</span>
+      </button>
+    </div>
+    <button type="button" class="cta" id="btnNext4">다음으로</button>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-pane hidden" id="pane5">
+    <div class="step-icon">✍️</div>
+    <h1>어떤 사업을 하시는지<br>한 줄만 적어주세요</h1>
+    <p class="sub">적어주시면 실제 제출서류 초안 일부를 바로 써드려요.</p>
+    <input id="item" class="input-box" placeholder="예: 화장품 제조 / AI 자동화 개발 / 온라인 유통">
+    <button type="button" class="cta" id="btnFinish">내 회사 지원사업 전부 찾기</button>
+  </div>
+
+  <!-- RESULT -->
+  <div class="hidden" id="resultPane">
+    <div class="res-hero">
+      <div class="res-tag" id="heroTag">지금 조건으로 신청 가능한 사업</div>
+      <div class="res-limit" id="grantLimit">-</div>
+      <p class="res-sub" id="summarySub">-</p>
+      <p class="hero-fine">※ 사업별 중복 수혜는 불가합니다. 최대 금액은 각 사업 한도의 단순 합계입니다.</p>
+    </div>
+
+    <div class="seg-tabs" role="tablist">
+      <button type="button" class="seg-tab active" id="tabMatch">내 맞춤 지원사업</button>
+      <button type="button" class="seg-tab" id="tabLive">🔥 접수중 실시간 공고</button>
+    </div>
+
+    <div id="paneMatch">
+      <div class="sec-title" style="margin-top:6px;">🎯 지금 바로 챙길 3가지 <span>우선순위 추천</span></div>
+      <div class="top3" id="top3List"></div>
+
+      <div class="sec-title">📋 분야별 전체 목록 <span id="catTotalLabel"></span></div>
+      <div class="filter-bar" id="catFilterBar"></div>
+      <div id="catWrap"></div>
+    </div>
+
+    <div id="paneLive" class="hidden">
+      <div class="sec-title" style="margin-top:6px;" id="liveSecTitle">🔥 지금 접수 중인 실시간 공고 <span id="liveUpdatedAt">K-Startup · 기업마당</span></div>
+      <div class="top3" id="liveNoticeList"></div>
+    </div>
+
+    <div class="draft-card">
+      <div style="font-size:13.5px; font-weight:800; color:var(--blue-dark); margin-bottom:4px;">방금 입력하신 내용으로 만든 초안 미리보기</div>
+      <strong style="font-size:18px; display:block;">직접 신청용 맞춤 서류 · 그림 가이드</strong>
+      <div class="draft-body" id="liveDraftText"></div>
+      <div class="redpen hidden" id="riskBox"></div>
+
+      <div style="margin:14px 0 18px;">
+        <div style="font-size:14px; font-weight:800; color:var(--ink); margin-bottom:8px;">📸 메일로 함께 발송되는 빨간 박스 그림 가이드 (예시)</div>
+        <img class="guide-mock" src="data:image/jpeg;base64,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r3xsmwQ0OH3V2+CPrCyaqSRtBVxVr4ZHSUsEsIFOxhBe5rjghoOzc5Ub6pqX7N2Ph/x89XrYlf2U4/Mz/pA/0p9lNnmaT6QP9Kg11kdNHbH1Ej3F1INTz5TsdI8dfPZTC2umbNTmMVMrBjTGJMlwxsMGcj5MKY1akna5nV2HYqcU3T15vkZB7qsQ52hw9dSP9Kqb3U4tTddnlDTzInBOPR5O6j3DLmtpD3m6SV8c7i+ORj9JbgaSWtB3O+RnqWrvsD6WntdPI1wfHTvB1NLSR0ryDg+hN7Ute5ePR+xOpg3fzfn6953Oiqoq6jhqqd2qKZgewkYyCMhX1qOEPwXtX6rH9S267ou6TPlasVCpKK5NhERSZhERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQFJ5oh5ogKkREARUTSxwRPlmeGRsaXOceQA61y7iXimqu0r4ad74aIHDWNODIO13uXRs+zSruyyJSudBqr/aKR5ZPcKdrhzaH5I9iseNdi85Q+x3uXI+XJF6S6Np82y2FHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjROzaWrGFHXPGuxecofY73J412LzlD7He5cjRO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" alt="기업부설연구소 신고 화면에 빨간 박스와 번호를 표시한 그림 가이드 예시">
+      </div>
+
+      <div style="font-size:16.5px; font-weight:900; color:var(--ink); margin-bottom:6px;">구독하면 매달 이 4가지를 자동으로 받아요</div>
+      <ul class="benefit-list">
+        <li><span class="benefit-chk">✓</span><div><b>매월 신규 공고·내 조건 지원금 리포트</b><span>K-Startup·기업마당 공고 중 내 업력·매출에 맞는 사업만 추려서 메일 발송</span></div></li>
+        <li><span class="benefit-chk">✓</span><div><b>맞춤 제출서류(.hwp/.doc) 직접 작성</b><span>사업계획서·개요표·세금 체납 유예/연장 신청서까지 회사 내용 맞춰 제작</span></div></li>
+        <li><span class="benefit-chk">✓</span><div><b>공단 사이트 클릭 위치 빨간 박스 가이드</b><span>연구소·벤처·이노/메인비즈·정책자금 신청 화면 순서 전 분야 PDF</span></div></li>
+        <li><span class="benefit-chk">✓</span><div><b>필수 서류 5종 1클릭 발급처 + 반려 표현 교정</b><span>홈택스·4대보험 어디서 떼는지 링크와 심사 탈락 문구 자동 수정</span></div></li>
+      </ul>
+
+      <div class="notice">
+        ⏳ 창업패키지·바우처는 예산 소진 시 조기 마감됩니다. 대행비 150~300만 원 대신 오늘 바로 직접 접수하세요.
+      </div>
+
+      <div class="plan-grid">
+        <div class="plan best">
+          <div class="plan-name">월 무인 구독 (BEST)</div>
+          <div class="plan-price">월 29,000원</div>
+          <div class="plan-desc">위 4가지 혜택 전부 포함 · 매월 신규 공고 및 맞춤 서류 자동 발송</div>
+          <button type="button" class="cta" data-plan="월 무인 구독 (29,000원/월)">월 29,000원으로 시작하기</button>
+        </div>
+        <div class="plan">
+          <div class="plan-name">이번 1건만 필요할 때 · 단건 완성팩</div>
+          <div class="plan-price">99,000원</div>
+          <div class="plan-desc">희망 사업 1건 맞춤 제출서류 + 그림 가이드 + 발급처 링크 (1회 발송)</div>
+          <button type="button" class="cta-sub" style="border-color:#3182F6; color:#1B64DA;" data-plan="단건 완성팩 (99,000원)">99,000원으로 1건만 받기</button>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:14px;">
+        <button type="button" class="sub-link-btn" data-free="true">아직 고민되시나요? 맛보기 1장만 3일 무료로 먼저 받아보기 →</button>
+      </div>
+    </div>
+
+    <button type="button" class="cta-sub" id="btnReset" style="margin-top:16px;">처음부터 다시 진단하기</button>
+  </div>
+
+  <!-- FOOTER : 사업자 정보 / 약관 -->
+  <footer class="site-footer">
+    <div class="footer-brand">J-BIZ · 제이비즈파트너스</div>
+    <div class="footer-info">
+      상호 <b>제이비즈파트너스</b> · 대표자 <b>김종진</b> · 사업자등록번호 <b>405-59-00765</b><br>
+      사업장 주소 인천광역시 서해구 중봉대로 490, 청라더리브티아모 A동 611호<br>
+      고객센터 <b>010-4903-5309</b> · 이메일 <b>whdwls231@naver.com</b>
+    </div>
+    <div class="footer-links">
+      <button type="button" class="footer-link" data-legal="terms">[이용약관]</button>
+      <button type="button" class="footer-link" data-legal="privacy">[개인정보처리방침]</button>
+      <button type="button" class="footer-link" data-legal="refund">[환불규정]</button>
+    </div>
+    <div class="footer-fine">
+      ※ 본 서비스는 정부지원사업·기업인증 신청을 돕는 정보·문서 작성 보조 서비스입니다. 지원사업 선정 여부는 해당 기관의 심사에 따르며, 선정·승인을 보장하지 않습니다.
+    </div>
+  </footer>
+</div>
+
+<form name="jbiz-order" method="POST" action="https://formsubmit.co/gimjongjin532@gmail.com" hidden>
+  <input type="hidden" name="_subject" value="[J-BIZ 무인결제 접수] 새 주문이 들어왔습니다">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="text" name="_honey">
+  <input type="text" name="plan">
+  <input type="text" name="payMethod">
+  <input type="text" name="companyName">
+  <input type="text" name="bizType">
+  <input type="text" name="bizNo">
+  <input type="text" name="years">
+  <input type="text" name="staff">
+  <input type="text" name="rev">
+  <input type="text" name="tags">
+  <input type="text" name="item">
+  <input type="text" name="hope">
+  <input type="text" name="reason">
+  <input type="text" name="payerName">
+  <input type="email" name="customerEmail">
+</form>
+
+<div class="modal-backdrop hidden" id="payModal">
+  <div class="modal">
+    <!-- ① 주문·신청 화면 -->
+    <div id="orderFormView">
+      <h2 style="margin:0 0 6px; font-size:18px; font-weight:800;" id="modalTitle">내 회사 맞춤 제출서류 완성팩</h2>
+      <p style="margin:0 0 10px; font-size:13.5px; color:var(--ink-muted);" id="modalDesc">진단 결과 중 희망 항목의 실제 제출서류(사업계획서·개요표·유예/연장 신청서)와 사이트 클릭 그림 가이드를 만들어 드립니다.</p>
+
+      <div class="pay-tabs" role="tablist" aria-label="결제 방식 선택">
+        <button type="button" class="pay-tab active" id="payTabAcct" role="tab" aria-selected="true">
+          <span class="pt-t">계좌이체</span>
+          <span class="pt-s">즉시 접수 · 기업은행 42010135204016</span>
+        </button>
+        <button type="button" class="pay-tab" id="payTabCard" role="tab" aria-selected="false">
+          <span class="pt-t">카드 · 토스페이</span>
+          <span class="pt-s">간편결제 (가맹 심사 중)</span>
+        </button>
+      </div>
+
+      <div id="acctPayView">
+        <div class="acct-box hidden" id="acctBox">
+          <div style="font-size:12px; color:var(--ink-muted); font-weight:700;">기업은행 · 김종진 제이비즈파트너스</div>
+          <div class="acct-num">420-101352-04-016</div>
+          <button type="button" class="cta-sub" style="padding:9px; font-size:13px;" id="btnCopyAcct">계좌번호 복사하기</button>
+          <div class="copy-toast hidden" id="copyToast">계좌번호가 복사되었습니다!</div>
+        </div>
+
+        <div id="orderFields">
+          <span class="modal-label">회사명</span>
+          <input id="companyName" class="input-box" style="padding:12px; margin-bottom:10px;" placeholder="예: 제이비즈파트너스">
+          <span class="modal-label">희망 신청 항목 (진단 결과에서 고르거나 직접 입력)</span>
+          <input id="hope" class="input-box" style="padding:12px; margin-bottom:10px;" placeholder="예: 예비창업패키지 + 혁신바우처">
+          <span class="modal-label">회사 주요 사업 한 줄</span>
+          <input id="bizItem" class="input-box" style="padding:12px; margin-bottom:10px;" placeholder="예: 화장품 제조 / AI 자동화 개발">
+          <span class="modal-label">체납·신청 사유 (없으면 비워두세요)</span>
+          <input id="reason" class="input-box" style="padding:12px; margin-bottom:10px;" placeholder="예: 부가세 800만원 체납, 납부기한 연장 먼저 필요">
+          <div id="payerField" class="hidden">
+            <span class="modal-label">입금자명</span>
+            <input id="payerName" class="input-box" style="padding:12px; margin-bottom:10px;" placeholder="예: 김종진">
+          </div>
+          <span class="modal-label">사업자등록번호</span>
+          <input id="bizNo" class="input-box" style="padding:12px; margin-bottom:10px;" placeholder="405-59-00765">
+          <span class="modal-label">서류 받을 이메일 (필수)</span>
+          <input id="customerEmail" type="email" class="input-box" style="padding:12px; margin-bottom:12px;" placeholder="name@company.com">
+        </div>
+
+        <button type="button" class="cta" id="btnConfirmPay">신청하기</button>
+        <button type="button" class="cta-sub" style="margin-top:8px;" id="btnCloseModal">닫기</button>
+      </div>
+
+      <div class="pg-banner hidden" id="cardPayView">
+        <div>현재 PG 가맹 심사 진행 중입니다. 정식 개통 전까지 위 계좌이체로 바로 접수·수령하실 수 있습니다.</div>
+        <button type="button" class="cta-sub" style="margin-top:10px; padding:12px; font-size:13.5px; background:#fff;" id="btnCardToAcct">계좌이체로 바로 접수·수령하기</button>
+        <button type="button" class="cta-sub" style="margin-top:8px; border:none; background:transparent; color:var(--warn); padding:8px;" id="btnCloseModalCard">닫기</button>
+      </div>
+    </div>
+
+    <!-- ② 즉시 수령 화면 (제출 직후 모달 내 전환) -->
+    <div class="hidden" id="instantView"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="legalModal">
+  <div class="modal">
+    <h2 style="margin:0 0 10px; font-size:18px; font-weight:800;" id="legalTitle">이용약관</h2>
+    <div class="legal-body" id="legalBody"></div>
+    <button type="button" class="cta-sub" style="margin-top:14px;" id="btnCloseLegal">닫기</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   J-BIZ 진단 엔진 (2026년 기준)
+   years: 0=예비, 1=1년 미만, 3=1~3년, 5=3~7년, 8=7년 이상
+   ========================================================= */
+var CATS = {
+  startup: { name: '창업패키지·사업화', icon: '🚀' },
+  voucher: { name: '바우처·디지털 전환', icon: '🎫' },
+  hire:    { name: '고용·인건비 지원금', icon: '🙋' },
+  tax:     { name: '세금체납·위기 구제', icon: '🧾' },
+  fund:    { name: '정책자금·보증', icon: '💰' },
+  cert:    { name: '기업인증·확인서', icon: '🏅' },
+  market:  { name: '조달·R&D·특허', icon: '🏛️' }
+};
+var CAT_ORDER = ['startup', 'voucher', 'hire', 'tax', 'fund', 'cert', 'market'];
+
+var RISKS = ['마케팅', '홍보', '쇼핑몰', '외주', '디자인', '단순', '유통'];
+
+var P = [
+  /* ---------- 1. 창업패키지 ---------- */
+  { id: 'pre', cat: 'startup', name: '예비창업패키지', cap: '최대 0.8억', g: 0.8, prio: 10,
+    cond: '사업자등록 전 · 1단계 2,000만 + 2단계 추가',
+    docs: '사업계획서(공고 양식)·사실증명·신분확인',
+    fail: '폐업 1개월 내 · 체납 · 타 창업사업 수행 중',
+    when: function (s) { return s.years === 0; } },
+  { id: 'early', cat: 'startup', name: '초기창업패키지', cap: '최대 1억(평균 0.5억)', g: 1, prio: 9,
+    cond: '창업 3년 이내 · 자부담 10~30%',
+    docs: '사업계획서·창업기업확인서·사업자등록증명',
+    fail: '본점 권역 밖 주관기관 선택 시 평가 제외',
+    when: function (s) { return s.years === 1 || s.years === 3; } },
+  { id: 'jump', cat: 'startup', name: '창업도약패키지', cap: '최대 2억(딥테크 3억)', g: 2, prio: 8,
+    cond: '업력 3~7년(신산업 10년) · 평균 1.2억',
+    docs: '사업계획서(P/S/Scale-up/팀)·사업자등록증명',
+    fail: '자부담 10~30% · 사업비 불일치 시 감액',
+    when: function (s) { return s.years === 5 || (s.years === 3 && s.tags.patent); } },
+  { id: 'youthschool', cat: 'startup', name: '청년창업사관학교', cap: '최대 1억+제작실 무상', g: 1, prio: 9,
+    cond: '만 39세 이하 · 창업 3년 이내',
+    docs: '입교신청서·사업계획서·가점 증빙',
+    fail: '타 창업사업과 협약기간 중복 시 불가',
+    when: function (s) { return s.tags.youth && s.years <= 3; } },
+  { id: 'newschool', cat: 'startup', name: '신사업창업사관학교', cap: '최대 0.4억 · 자부담 0%', g: 0.4, prio: 7,
+    cond: '예비 소상공인(점포·생활 서비스) · 월 50만 활동비',
+    docs: '신청서·사업계획서·신분증',
+    fail: '유흥·향락 등 제외업종 · 기수혜',
+    when: function (s) { return s.years === 0 && (!!s.tags.store || !s.tags.tech); } },
+  { id: 'retry', cat: 'startup', name: '재도전성공패키지', cap: '최대 1억(평균 0.67억)', g: 1, prio: 8,
+    cond: '폐업 이력 + 재창업 3년 이내',
+    docs: '사업계획서·폐업사실증명·성실경영 자료',
+    fail: '동종업종 재창업 제한기간 · 체납',
+    when: function (s) { return !!s.tags.restart; } },
+  { id: 'tips', cat: 'startup', name: 'TIPS R&D', cap: 'R&D 8억 · 딥테크 15억', g: 8, prio: 7,
+    cond: '운영사 투자·추천 필수(투자 2억, 비수도권 1억)',
+    docs: 'R&D 사업계획서·운영사 추천서·투자확인서',
+    fail: '운영사 추천 없는 단독 신청 불가',
+    when: function (s) { return (s.tags.tech || s.tags.patent) && s.years <= 5; } },
+  { id: 'univ', cat: 'startup', name: '창업중심대학', cap: '최대 1억(평균 0.5억)', g: 1, prio: 5,
+    cond: '예비 ~ 창업 7년 이내',
+    docs: '사업계획서·사업자등록증명',
+    fail: '주관대학 권역·분야 불일치',
+    when: function (s) { return s.years <= 5; } },
+  { id: 'global', cat: 'startup', name: '글로벌창업사관학교', cap: '최대 1.5억', g: 1.5, prio: 4,
+    cond: '만 39세 이하 · 창업 7년 이내 · 해외진출형',
+    docs: '사업계획서(글로벌 계획 포함)',
+    fail: '해외 진출 계획 부재 시 감점',
+    when: function (s) { return s.tags.youth && s.tags['export'] && s.years <= 5; } },
+
+  /* ---------- 2. 바우처 ---------- */
+  { id: 'innovv', cat: 'voucher', name: '제조 혁신바우처', cap: '최대 5,000만', g: 0.5, prio: 9,
+    cond: '제조 중소기업 · 매출 3억↓ 보조 85%',
+    docs: '사업계획서·3개년 재무제표·국세/지방세 완납',
+    fail: '체납 · 공급기업 겸업 · 5회 초과 수혜',
+    when: function (s) { return !!s.tags.tech && s.rev <= 30; } },
+  { id: 'exportv', cat: 'voucher', name: '수출바우처', cap: '3천~1억(관세대응 +5천)', g: 1.5, prio: 9,
+    cond: '수출단계별 한도 · 15개 서비스 선택',
+    docs: '수출마케팅 사업계획서·수출실적증명·중소기업확인서',
+    fail: '타 부처·지자체 유사사업 중복',
+    when: function (s) { return !!s.tags['export']; } },
+  { id: 'aiv', cat: 'voucher', name: 'AI바우처', cap: '과제당 최대 2억', g: 2, prio: 8,
+    cond: 'AI 솔루션 도입 · 수요+공급 컨소시엄',
+    docs: '과제 수행계획서(공동)·민간매칭 확인서',
+    fail: '단독 신청 불가 · 공급 Pool 미등록',
+    when: function (s) { return !!s.tags['export'] || !!s.tags.tech; } },
+  { id: 'datav', cat: 'voucher', name: '데이터바우처', cap: '4,500만(공개활용 7,500만)', g: 0.45, prio: 7,
+    cond: '데이터 구매·가공·분석 · 청년/지역 할당 40%',
+    docs: '사업수행계획서·사전 협의서·견적서',
+    fail: '공급기업 사전협의 없으면 신청 불가',
+    when: function (s) { return !!s.tags['export'] || !!s.tags.tech; } },
+  { id: 'cloudv', cat: 'voucher', name: '클라우드바우처', cap: '최대 6,910만(자부담 20%)', g: 0.69, prio: 6,
+    cond: '클라우드 도입·전환 · 정부 70~75%',
+    docs: '수요기업 신청서·전환 계획',
+    fail: '자부담 20% 미확보 · Pool 외 서비스',
+    when: function (s) { return s.years >= 1; } },
+  { id: 'ipd', cat: 'voucher', name: 'IP디딤돌 (특허바우처)', cap: '특허 1건 170만', g: 0.017, prio: 7,
+    cond: '예비창업자 · 자부담 20%(교육 시 면제)',
+    docs: '아이디어 신청서·참가서약서·사실증명',
+    fail: '사업자등록 사실증명 미제출',
+    when: function (s) { return s.years === 0; } },
+  { id: 'ipn', cat: 'voucher', name: 'IP나래 (IP 컨설팅)', cap: '정부지원 1,750만', g: 0.175, prio: 5,
+    cond: '업력 7년 이내 · 100일 컨설팅',
+    docs: '참여 신청서·사업계획서·재무제표',
+    fail: '기업분담금 30% 미확보',
+    when: function (s) { return s.years >= 1 && s.years <= 5 && (s.tags.tech || s.tags.patent); } },
+  { id: 'smartshop', cat: 'voucher', name: '소상공인 스마트상점', cap: '구입 500만 · 키오스크 700만', g: 0.07, prio: 6,
+    cond: '소상공인 점포 · 국비 50~80%',
+    docs: '신청서·소상공인확인서·견적서',
+    fail: '휴·폐업 · 세금 체납 · 기수혜',
+    when: function (s) { return !!s.tags.store; } },
+  { id: 'smartfactory', cat: 'voucher', name: '소공인 스마트공방', cap: '총 6천만(국비 3,600만)', g: 0.36, prio: 5,
+    cond: '제조 소공인 · 자부담 40%',
+    docs: '사업계획서·영상 설명서·견적서',
+    fail: '2026.1.1 이후 창업 · 지원불가 품목',
+    when: function (s) { return !!s.tags.tech && !!s.tags.store; } },
+  { id: 'design', cat: 'voucher', name: '디자인혁신역량강화', cap: '1단계 최대 1억(확인)', g: 1, prio: 4,
+    cond: '디자인 개발·목업 · 자부담 10%',
+    docs: '사업계획서·디자인 요구서',
+    fail: '연도별 공고 확인 필요',
+    when: function (s) { return !!s.tags.store || !!s.tags['export']; } },
+
+  /* ---------- 3. 고용 ---------- */
+  { id: 'youthjob', cat: 'hire', name: '청년일자리도약장려금', cap: '1년 720만/인', g: 0.072, prio: 9,
+    cond: '5인 이상 · 청년 정규직 채용 후 6개월 유지',
+    docs: '참여신청서·근로계약서·임금대장·4대보험 명부',
+    fail: '채용 후 신청 지연 · 주 30시간 미만',
+    when: function (s) { return !!s.tags.hire && s.years >= 1; } },
+  { id: 'duru', cat: 'hire', name: '두루누리 사회보험료', cap: '보험료 80% · 36개월', g: 0.09, prio: 9,
+    cond: '10인 미만 · 월보수 270만 미만 신규가입자',
+    docs: '신청서·4대보험 가입내역·소득 증빙',
+    fail: '대표자 보험료 제외 · 완납 필요',
+    when: function (s) { return !!s.tags.hire && s.staff <= 7 && s.years >= 1; } },
+  { id: 'parent', cat: 'hire', name: '출산육아기 고용안정장려금', cap: '대체인력 월 140만', g: 0.14, prio: 7,
+    cond: '육아휴직·출산휴가 30일 이상 + 대체인력',
+    docs: '지급신청서·휴직 증명·대체인력 계약서',
+    fail: '휴직 종료 후 12개월 내 미신청',
+    when: function (s) { return !!s.tags.hire && s.years >= 1; } },
+  { id: 'worklife', cat: 'hire', name: '워라밸일자리 장려금', cap: '월 30만 + 보전 20만', g: 0.06, prio: 5,
+    cond: '근로시간 단축·주 4.5일제 도입',
+    docs: '신청서·취업규칙·근로계약 변경서',
+    fail: '임금감소액 보전 미지급',
+    when: function (s) { return !!s.tags.hire && s.years >= 1; } },
+  { id: 'senior', cat: 'hire', name: '고령자 계속고용장려금', cap: '분기 90~120만', g: 0.048, prio: 4,
+    cond: '정년 연장·폐지·재고용 제도 도입',
+    docs: '신청서·취업규칙·근로계약서',
+    fail: '60세 이상 비율 30% 초과 기업 제외',
+    when: function (s) { return !!s.tags.hire && s.staff >= 4; } },
+
+  /* ---------- 4. 세금·구제 ---------- */
+  { id: 'extend', cat: 'tax', name: '국세 납부기한 연장', cap: '최대 9개월(재난 2년)', g: 0, prio: 10,
+    cond: '사업 손실·부도 우려·질병 등 사유',
+    docs: '납부기한등 연장 신청서(별지14호)·사유 증빙',
+    fail: '사유 증빙 없음 · 납세담보 미제공',
+    when: function (s) { return !!s.tags.tax && s.years >= 1; } },
+  { id: 'seize', cat: 'tax', name: '압류·매각의 유예', cap: '최대 1년 유예', g: 0, prio: 10,
+    cond: '압류·매각 유예로 정상 납부 가능한 자',
+    docs: '유예 신청서·사유 증빙·납세담보제공서',
+    fail: '납부계획 불이행 시 즉시 실효',
+    when: function (s) { return !!s.tags.tax && s.years >= 1; } },
+  { id: 'extinct', cat: 'tax', name: '생계형 체납액 납부의무 소멸', cap: '5,000만 이하 소멸', g: 0.5, prio: 8,
+    cond: '폐업 + 종소세·부가세 5천만 이하(‘25.1.1 이전)',
+    docs: '소멸 신청서·폐업사실증명·소득재산 동의',
+    fail: '재산 발견 시 취소 · 세목 제한',
+    when: function (s) { return !!s.tags.restart; } },
+  { id: 'tiny', cat: 'tax', name: '영세개인사업자 체납 징수특례', cap: '가산세 면제 + 5년 분납', g: 0, prio: 7,
+    cond: '8천만 이하 · 폐업 후 재창업·취업',
+    docs: '징수특례 신청서·재창업/취업 증빙',
+    fail: '재창업·취업 이력 없으면 불가',
+    when: function (s) { return !!s.tags.restart; } },
+  { id: 'restruct', cat: 'tax', name: '중진공 선제적 자율구조개선', cap: '고정 2.5% · 15억', g: 0, prio: 6,
+    cond: '위기징후 중소기업 · 구조개선 계획',
+    docs: '융자신청서·구조개선 계획서·재무제표',
+    fail: '부채비율 초과 · 체납(유예 예외)',
+    when: function (s) { return !!s.tags.tax && s.years >= 1; } },
+  { id: 'newstart', cat: 'tax', name: '새출발기금', cap: '원금감면 30~90%', g: 0.9, prio: 8,
+    cond: '‘20.4~’25.6 사업자 · 총채무 15억 이하',
+    docs: '채무조정 신청서·폐업 증빙·재산 신고',
+    fail: '재산 > 채무면 감면 없음 · 사해행위',
+    when: function (s) { return !!s.tags.restart || !!s.tags.tax; } },
+  { id: 'local', cat: 'tax', name: '지방세 징수·체납처분 유예', cap: '납부기한 연장·압류 유예', g: 0, prio: 7,
+    cond: '시·군·구 세무부서 신청(국세와 별도)',
+    docs: '징수유예 신청서·사유 증빙',
+    fail: '국세만 정리하면 지방세 체납이 남아 탈락',
+    when: function (s) { return !!s.tags.tax && s.years >= 1; } },
+
+  /* ---------- 5. 정책자금 ---------- */
+  { id: 'sgeneral', cat: 'fund', name: '소진공 일반경영안정자금', cap: '7,000만 · 4.72%', l: 0.7, prio: 8,
+    cond: '소상공인(제조 10인·기타 5인 미만) · 5년(거치 2)',
+    docs: '사업자등록증·소상공인확인서·재무제표·완납증명',
+    fail: '세금 체납 · 신용도판단정보',
+    when: function (s) { return s.years >= 1 && (s.staff <= 4 || (s.tags.tech && s.staff <= 7)); } },
+  { id: 'sgrowth', cat: 'fund', name: '소진공 혁신성장촉진자금', cap: '운전 2억·시설 10억', l: 2, prio: 7,
+    cond: '수출·매출 10% 신장·스마트기술·백년가게 등',
+    docs: '사업계획서·재무제표·성과 증빙',
+    fail: '혁신형·일반형 요건 미충족',
+    when: function (s) { return s.years >= 1 && (s.staff <= 4 || (s.tags.tech && s.staff <= 7)) && (s.tags['export'] || s.years >= 3); } },
+  { id: 'syouth', cat: 'fund', name: '소진공 청년고용연계자금', cap: '7,000만 · 4.12%', l: 0.7, prio: 8,
+    cond: '39세 이하 3년 미만 / 청년 근로자 과반 / 청년 1인 고용',
+    docs: '청년 고용 증빙·4대보험 명부',
+    fail: '청년 고용·대표 연령 요건 미충족',
+    when: function (s) { return s.years >= 1 && (s.tags.youth || s.tags.hire); } },
+  { id: 'semg', cat: 'fund', name: '소진공 긴급경영안정자금', cap: '7,000만~1억', l: 1, prio: 6,
+    cond: '재해·일시적 경영애로(매출 감소)',
+    docs: '경영애로 증빙·매출 비교 자료',
+    fail: '매출 감소 입증 실패',
+    when: function (s) { return !!s.tags.tax; } },
+  { id: 'scredit', cat: 'fund', name: '신용취약 소상공인자금', cap: '3,000만 · 5.72%', l: 0.3, prio: 6,
+    cond: 'NCB 839점 이하 + 신용관리교육 이수',
+    docs: '교육 수료증·신용평가 확인',
+    fail: '교육 미이수',
+    when: function (s) { return s.years >= 1 && s.staff <= 4; } },
+  { id: 'sdebt', cat: 'fund', name: '소진공 대환대출', cap: '5,000만 · 4.50% 고정', l: 0.5, prio: 6,
+    cond: '고금리·만기연장 애로 대출 보유',
+    docs: '기존 대출 확인서·상환내역',
+    fail: '대환 대상 대출 아님',
+    when: function (s) { return s.years >= 1 && s.staff <= 4; } },
+  { id: 'sretry', cat: 'fund', name: '소진공 재도전 특별자금', cap: '희망형 1억·도약형 2억', l: 2, prio: 7,
+    cond: '재창업교육 수료·채무조정 성실상환',
+    docs: '수료증·채무조정 이행 확인',
+    fail: '재창업 요건 미충족',
+    when: function (s) { return !!s.tags.restart; } },
+  { id: 'sdisabled', cat: 'fund', name: '소진공 장애인기업지원자금', cap: '1억 · 2.00%', l: 1, prio: 5,
+    cond: '장애인복지카드·장애인기업확인서',
+    docs: '장애인기업확인서·사업자등록증',
+    fail: '확인서 미발급',
+    when: function (s) { return !!s.tags.women; } },
+  { id: 'ssohon', cat: 'fund', name: '소진공 소공인특화자금', cap: '운전 1억·시설 5억', l: 1, prio: 5,
+    cond: '제조업 상시 10인 미만 소공인',
+    docs: '제조업 증빙·공장 임차계약',
+    fail: '제조업 아님',
+    when: function (s) { return s.years >= 1 && !!s.tags.tech && s.staff <= 4; } },
+  { id: 'mstart', cat: 'fund', name: '중진공 창업기반지원자금', cap: '시설 60억·운전 5억', l: 5, prio: 8,
+    cond: '업력 7년 미만(예비창업자 포함) · 기준 −0.3%p',
+    docs: '사업계획서·재무제표·완납증명',
+    fail: '세금 체납 · 부채비율 초과',
+    when: function (s) { return s.years <= 5; } },
+  { id: 'myouth', cat: 'fund', name: '중진공 청년전용창업자금', cap: '1억(제조 2억) · 2.5% 고정', l: 2, prio: 9,
+    cond: '만 39세 이하 · 업력 3년 미만',
+    docs: '사업계획서·대표자 신분증·재무제표',
+    fail: '연령·업력 초과',
+    when: function (s) { return !!s.tags.youth && s.years <= 3; } },
+  { id: 'mtech', cat: 'fund', name: '중진공 개발기술사업화자금', cap: '연 30억(혁신 60억)', l: 30, prio: 7,
+    cond: '특허·정부R&D·연구소 보유 기술 사업화',
+    docs: '기술 증빙(특허·인정서)·사업계획서',
+    fail: '양산 후 3년 경과 기술 제외',
+    when: function (s) { return s.years >= 1 && (!!s.tags.patent || !!s.tags.tech); } },
+  { id: 'mgrowth', cat: 'fund', name: '중진공 혁신성장지원자금', cap: '60억(운전 5억)', l: 5, prio: 6,
+    cond: '업력 7년 이상 · 시설·운전',
+    docs: '사업계획서·재무제표·시설 계획',
+    fail: '부채비율 · 체납',
+    when: function (s) { return s.years >= 8; } },
+  { id: 'msmart', cat: 'fund', name: '중진공 제조현장스마트화', cap: '100억 · 기준 −0.3%p', l: 10, prio: 6,
+    cond: '스마트공장 도입 추진 기업',
+    docs: '스마트공장 계획서·견적서',
+    fail: '도입 계획 미비',
+    when: function (s) { return !!s.tags.tech && s.rev >= 3; } },
+  { id: 'murgent', cat: 'fund', name: '중진공 긴급경영안정자금', cap: '10억(3년 15억)', l: 10, prio: 6,
+    cond: '매출·영업이익 10% 이상 감소 등',
+    docs: '경영애로 증빙·매출 비교표',
+    fail: '감소율 입증 실패',
+    when: function (s) { return !!s.tags.tax; } },
+  { id: 'sbin', cat: 'fund', name: '신보 창업기업보증', cap: '보증서(한도 심사)', l: 3, prio: 6,
+    cond: '업력 7년 이내 · 신용 기반 보증서',
+    docs: '보증신청서·사업계획서·완납증명',
+    fail: '세금 체납 · 신용도판단정보',
+    when: function (s) { return s.years <= 5; } },
+  { id: 'kibo', cat: 'fund', name: '기보 기술평가보증', cap: '기술등급별 한도', l: 3, prio: 7,
+    cond: '기술성·사업성 평가 · 연구소·특허 우대',
+    docs: '기술평가 신청서·특허·인증 증빙',
+    fail: '기술평가 등급 미달',
+    when: function (s) { return s.years >= 1 && (!!s.tags.tech || !!s.tags.patent); } },
+  { id: 'ipbo', cat: 'fund', name: '기보 IP보증', cap: 'IP 담보·평가 연계', l: 3, prio: 6,
+    cond: '특허·실용신안 등 IP 보유',
+    docs: 'IP 원부·기술설명서',
+    fail: 'IP 권리 유효성 미확보',
+    when: function (s) { return s.years >= 1 && !!s.tags.patent; } },
+  { id: 'localguar', cat: 'fund', name: '지역신보 보증·이차보전', cap: '2,000만~1억(지역별)', l: 1, prio: 6,
+    cond: '지역 소상공인 · 지자체 협약',
+    docs: '보증신청서·매출 증빙·완납증명',
+    fail: '지역·업종 제한 · 체납',
+    when: function (s) { return s.years >= 1; } },
+
+  /* ---------- 6. 인증 ---------- */
+  { id: 'lab', cat: 'cert', name: '기업부설연구소', cap: '세액공제 25%·가점', g: 0, prio: 8,
+    cond: '소기업 3명(3년까지 2명)·벤처 2명·중기업 5명',
+    docs: '설립신고서·연구원 명부·시설 평면도',
+    fail: '주거용 건물 불가 · 겸직 시 불가',
+    when: function (s) { return s.years >= 1 && (!!s.tags.tech || !!s.tags.patent); } },
+  { id: 'dept', cat: 'cert', name: '연구개발전담부서', cap: '세액공제·R&D 필수', g: 0, prio: 6,
+    cond: '규모 무관 연구전담요원 1명 이상',
+    docs: '신고서·연구원 자격 증빙·독립공간',
+    fail: '자연계 학사·기사 이상 자격 미달',
+    when: function (s) { return s.years >= 1; } },
+  { id: 'venture', cat: 'cert', name: '벤처기업확인', cap: '법인세 50% 감면·보증 우대', g: 0, prio: 7,
+    cond: '투자·연구개발·혁신성장 유형 중 하나',
+    docs: '신청서·사업계획서·투자/연구비 증빙',
+    fail: '4대보험·체납 · 유효기간 3년',
+    when: function (s) { return s.years >= 1 && (s.tags.tech || s.tags.patent || s.tags.youth); } },
+  { id: 'inno', cat: 'cert', name: '이노비즈', cap: '정책자금·조달 가점', g: 0, prio: 6,
+    cond: '업력 3년 이상 · 자가진단 650 → 현장 700',
+    docs: '기술사업계획서·3개년 재무제표·완납증명·IP원부',
+    fail: '자가진단 650 미달 시 신청 불가',
+    when: function (s) { return s.years >= 3; } },
+  { id: 'main', cat: 'cert', name: '메인비즈', cap: '정책자금·판로 가점', g: 0, prio: 5,
+    cond: '업력 3년 이상 · 경영혁신 평가',
+    docs: '경영혁신 계획·성과 자료·재무제표',
+    fail: '평가점수 미달 · 체납',
+    when: function (s) { return s.years >= 3; } },
+  { id: 'smeconf', cat: 'cert', name: '중소기업확인서', cap: '모든 사업 기본 증빙', g: 0, prio: 8,
+    cond: '중소기업 규모·업종 기준 충족',
+    docs: '온라인 신청(매출·고용 자동 연계)',
+    fail: '매출·인원 기준 초과',
+    when: function (s) { return s.years >= 1; } },
+  { id: 'startconf', cat: 'cert', name: '창업기업확인서', cap: '창업패키지·세제 필수', g: 0, prio: 6,
+    cond: '중소기업창업법상 창업기업',
+    docs: '신청서·사업자등록증·등기부등본',
+    fail: '업력 산정 오류',
+    when: function (s) { return s.years >= 1 && s.years <= 5; } },
+  { id: 'womencert', cat: 'cert', name: '여성기업확인', cap: '공공구매 우선·가점', g: 0, prio: 5,
+    cond: '여성 대표 또는 지분 50% 이상',
+    docs: '신청서·주주명부·등기부등본',
+    fail: '지분 요건 미충족',
+    when: function (s) { return !!s.tags.women; } },
+  { id: 'discert', cat: 'cert', name: '장애인기업확인', cap: '우선구매·2%대 자금', g: 0, prio: 5,
+    cond: '장애인 대표 또는 지분 50% 이상',
+    docs: '복지카드·사업자등록증·주주명부',
+    fail: '장애 정도·지분 요건',
+    when: function (s) { return !!s.tags.women; } },
+  { id: 'family', cat: 'cert', name: '가족친화인증', cap: '가점·인증마크', g: 0, prio: 4,
+    cond: '탄력근무·육아휴직 등 운영 실적',
+    docs: '제도 운영 증빙·취업규칙',
+    fail: '규정만 있고 시행 실적 없음',
+    when: function (s) { return !!s.tags.hire; } },
+  { id: 'invent', cat: 'cert', name: '직무발명보상우수기업', cap: '특허료 감면·조달 가점', g: 0, prio: 4,
+    cond: '직무발명보상규정 + 보상 실적',
+    docs: '보상규정·지급 실적',
+    fail: '보상 이력 없음',
+    when: function (s) { return !!s.tags.patent; } },
+  { id: 'military', cat: 'cert', name: '병역특례(전문연구요원)', cap: '연구인력 확보', g: 0, prio: 5,
+    cond: '연구소 지정 + 석사 이상 + 매출 요건',
+    docs: '병역지정업체 신청서·연구소 인정서',
+    fail: '연구요원 비율 초과',
+    when: function (s) { return !!s.tags.tech && s.staff >= 4; } },
+  { id: 'iso', cat: 'cert', name: 'ISO 9001·14001·45001', cap: '입찰·MAS 가점', g: 0, prio: 4,
+    cond: '인증기관 심사 · 혁신바우처로 비용 지원',
+    docs: '매뉴얼·절차서·내부심사 기록',
+    fail: '실행 기록 없음',
+    when: function (s) { return !!s.tags['export'] || !!s.tags.gov; } },
+  { id: 'esg', cat: 'cert', name: 'ESG 자가진단', cap: '중진공 자금 신청 필수', g: 0, prio: 5,
+    cond: '모든 중소기업(2026년 자금 신청 시)',
+    docs: 'ESG 자가진단 결과·기초자료',
+    fail: '미실시 시 자금 신청 지연',
+    when: function (s) { return s.years >= 1; } },
+  { id: 'root', cat: 'cert', name: '뿌리기업 확인', cap: '전용 자금·입지 규제 완화', g: 0, prio: 4,
+    cond: '주조·금형·용접·표면처리 등 뿌리산업',
+    docs: '확인 신청서·공정·설비 자료',
+    fail: '업종 코드 불일치',
+    when: function (s) { return !!s.tags.tech && s.staff <= 4; } },
+
+  /* ---------- 7. 조달·R&D ---------- */
+  { id: 'rdseed', cat: 'market', name: '디딤돌 R&D', cap: '2억(1.5년·75%)', g: 2, prio: 8,
+    cond: '업력 7년 이하 · 첫 도전기업 우대',
+    docs: '연구개발계획서·사업자등록증·재무제표',
+    fail: '유사과제 중복 · 기관부담 25% 미편성',
+    when: function (s) { return s.years <= 5; } },
+  { id: 'rdcollabo', cat: 'market', name: '산학연 Collabo R&D', cap: '2.6억(컨소시엄 10.4억)', g: 2.6, prio: 7,
+    cond: '기업부설연구소·전담부서 보유 필수',
+    docs: '연구개발계획서·연구소 인정서·참여확약서',
+    fail: '연구소 미보유 시 즉시 탈락',
+    when: function (s) { return s.years >= 3 && (!!s.tags.tech || !!s.tags.patent); } },
+  { id: 'rdbuy', cat: 'market', name: '구매연계·상생협력 R&D', cap: '6억(2년)', g: 6, prio: 6,
+    cond: '수요처 구매·투자 의사 확보',
+    docs: '연구개발계획서·구매의향서',
+    fail: '구매의향서 형식 미비',
+    when: function (s) { return !!s.tags.gov || !!s.tags['export']; } },
+  { id: 'rdglobal', cat: 'market', name: '글로벌선도 R&D', cap: '10억(2년·65%)', g: 10, prio: 6,
+    cond: '수출 유망 중소기업',
+    docs: '연구개발계획서·수출실적증명',
+    fail: '수출계획 구체성 부족',
+    when: function (s) { return !!s.tags['export'] && s.rev >= 3; } },
+  { id: 'patent', cat: 'market', name: '특허·상표·디자인 출원', cap: '관납료+지원사업 연계', g: 0.017, prio: 7,
+    cond: 'IP디딤돌·IP나래·지역센터 긴급지원 연계',
+    docs: '출원서·명세서·도면·선행기술조사',
+    fail: '선행기술조사 부실(거절이유)',
+    when: function (s) { return !!s.tags.patent || !!s.tags.tech || s.years === 0; } },
+  { id: 'g2b', cat: 'market', name: '나라장터 입찰참가 등록', cap: '공공입찰 전제', g: 0, prio: 7,
+    cond: '업종·면허·직접생산확인 요건',
+    docs: '등록신청서·인감증명·완납증명·직접생산확인',
+    fail: '직접생산확인 미취득',
+    when: function (s) { return !!s.tags.gov && s.years >= 1; } },
+  { id: 'vnt', cat: 'market', name: '벤처나라 등록', cap: '벤처제품 전용몰', g: 0, prio: 5,
+    cond: '벤처·이노비즈·메인비즈 확인 기업',
+    docs: '기업확인서·제품 규격·시험성적서',
+    fail: '인증 유효기간 만료',
+    when: function (s) { return !!s.tags.gov && s.years >= 1; } },
+  { id: 'excellent', cat: 'market', name: '조달청 우수제품', cap: '수의계약 · 3+3년', g: 0, prio: 7,
+    cond: 'NEP·NET·7년 내 특허·GS·혁신제품',
+    docs: '지정신청서·규격서·시험성적서·특허원부',
+    fail: '외국산 부품 50% 초과 · 5회 탈락 기술',
+    when: function (s) { return !!s.tags.gov && s.years >= 1 && (!!s.tags.patent || !!s.tags.tech); } },
+  { id: 'innovprod', cat: 'market', name: '혁신제품·시범구매', cap: '조달청 시범구매', g: 0, prio: 6,
+    cond: 'TRL 7~9단계 혁신 제품·서비스',
+    docs: '혁신제품 신청서·실증 자료',
+    fail: 'TRL 미달',
+    when: function (s) { return !!s.tags.gov && s.years >= 1; } },
+  { id: 'epc', cat: 'market', name: '성능인증(EPC)', cap: '우선구매·수의계약 · 3+3년', g: 0, prio: 6,
+    cond: '특허·GS·NEP 등 기술개발제품',
+    docs: '신청서·공인시험성적서·제품설명서',
+    fail: '공인 시험성적서 미비',
+    when: function (s) { return !!s.tags.gov && s.years >= 1 && !!s.tags.patent; } },
+  { id: 'mas', cat: 'market', name: 'MAS 다수공급자계약', cap: '종합쇼핑몰 등록', g: 0, prio: 6,
+    cond: '중소기업자간 경쟁제품 직접생산확인',
+    docs: 'MAS 신청서·규격서·원가계산서',
+    fail: '직접생산 위반',
+    when: function (s) { return !!s.tags.gov && s.years >= 1; } },
+  { id: 'marks', cat: 'market', name: 'NET·NEP·GS·KC', cap: '인증·가점·시장진입', g: 0, prio: 5,
+    cond: '기술·제품 심사(공인시험)',
+    docs: '기술설명서·시험성적서·비교평가서',
+    fail: '시험성적서 유효기간 경과',
+    when: function (s) { return !!s.tags.gov || !!s.tags.patent; } },
+
+  /* ---------- 8. 보완 항목 (카탈로그 누락분) ---------- */
+  { id: 'apprentice', cat: 'hire', name: '일학습병행', cap: '훈련비·수당 지원', g: 0.1, prio: 4,
+    cond: '학습근로자 채용 + 훈련과정 인정',
+    docs: '참여신청서·훈련과정 인정서·근로계약서',
+    fail: '훈련과정 미인정 · 훈련일지 누락',
+    when: function (s) { return !!s.tags.hire && s.staff >= 4; } },
+  { id: 'keepemp', cat: 'hire', name: '고용유지지원금', cap: '휴업·휴직 수당 최대 2/3', g: 0.2, prio: 6,
+    cond: '매출 감소 등 고용조정 불가피',
+    docs: '고용유지조치 계획·실시 신고서·매출 증빙',
+    fail: '휴업·휴직 실시 전 신고 누락',
+    when: function (s) { return !!s.tags.tax && s.years >= 1; } },
+  { id: 'share', cat: 'cert', name: '성과공유기업', cap: '가점·세제 혜택', g: 0, prio: 3,
+    cond: '성과공유제 도입 + 지급 실적',
+    docs: '성과공유 약정서·지급 실적',
+    fail: '약정만 있고 지급 실적 없음',
+    when: function (s) { return !!s.tags.hire && s.years >= 1; } },
+  { id: 'gap', cat: 'startup', name: '초격차 스타트업 1000+', cap: '분야별 R&D·사업화', g: 5, prio: 5,
+    cond: '12대 신산업 딥테크 기업',
+    docs: '분야별 사업계획서·기술·투자 실적',
+    fail: '12대 분야 미해당',
+    when: function (s) { return !!s.tags.tech && !!s.tags.patent && s.years <= 5; } },
+  { id: 'scaleup', cat: 'market', name: '스케일업·글로벌 팁스', cap: '3년 20억~4년 60억', g: 20, prio: 5,
+    cond: '투자·융자 유치 실적',
+    docs: '연구개발계획서·투자유치 확인서',
+    fail: '투자 실적 미충족',
+    when: function (s) { return !!s.tags.patent && s.rev >= 30; } },
+  { id: 'natl', cat: 'market', name: '국가전략기술 R&D', cap: '10억~100억(2~3년)', g: 10, prio: 5,
+    cond: '국가전략기술·전략분야',
+    docs: '연구개발계획서·기술·인력 현황',
+    fail: '지정품목 외 · 기술수준 미달',
+    when: function (s) { return !!s.tags.tech && !!s.tags.patent && s.rev >= 30; } },
+  { id: 'mretry', cat: 'fund', name: '중진공 재창업자금', cap: '시설 60억·운전 5억', l: 5, prio: 6,
+    cond: '재창업(준비)기업 · 성실경영평가 통과',
+    docs: '성실경영평가서·사업계획서·재무제표',
+    fail: '성실경영평가 미통과',
+    when: function (s) { return !!s.tags.restart; } },
+  { id: 'mnetzero', cat: 'fund', name: '중진공 Net-Zero 유망기업', cap: '60억 · 기준 +0.2%p', l: 5, prio: 4,
+    cond: '탄소중립 기술사업화',
+    docs: '탄소감축 계획·기술 증빙',
+    fail: '감축 계획 미비',
+    when: function (s) { return !!s.tags.tech && !!s.tags['export']; } },
+  { id: 'sbretry', cat: 'fund', name: '신보 재도전·재창업보증', cap: '보증서(재기지원)', l: 2, prio: 5,
+    cond: '성실실패 확인 기업',
+    docs: '성실경영평가·채무조정 이행 확인',
+    fail: '성실실패 미확인',
+    when: function (s) { return !!s.tags.restart; } },
+  { id: 'kiboyouth', cat: 'fund', name: '기보 청년창업기업보증', cap: '보증료·한도 우대', l: 2, prio: 6,
+    cond: '만 39세 이하 · 업력 3년 이내',
+    docs: '기술평가 신청서·사업계획서',
+    fail: '연령·업력 초과',
+    when: function (s) { return !!s.tags.youth && s.years <= 3; } },
+  { id: 'swin', cat: 'fund', name: '소진공 상생성장·민간투자연계', cap: '운전 2억 / 투자금 5배', l: 2, prio: 5,
+    cond: 'TOPS·플랫폼 입점·민간투자 추천',
+    docs: '선정서·투자 추천서·재무제표',
+    fail: '프로그램 미선정',
+    when: function (s) { return s.years >= 1 && (!!s.tags['export'] || !!s.tags.store); } }
+];
+
+var picks = { years: 1, staff: 4, rev: 3 };
+var flags = { tax: false, hire: false, 'export': false, gov: false, restart: false, tech: false, youth: false, patent: false, store: false, women: false };
+var curStep = 1;
+var activePlan = '';
+var lastResult = null;
+
+function esc(t) {
+  return String(t === undefined || t === null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function won(n) {
+  if (!n) return '0원';
+  if (n >= 1) return (Math.round(n * 10) / 10) + '억 원';
+  return Math.round(n * 10000) + '만 원';
+}
+
+function computeMatches(s) {
+  var out = {}, counts = {}, gSum = 0, lSum = 0, maxG = 0, maxL = 0, n = 0;
+  CAT_ORDER.forEach(function (c) { out[c] = []; });
+  P.forEach(function (p) {
+    var ok = false;
+    try { ok = !!p.when(s); } catch (e) { ok = false; }
+    if (!ok) return;
+    out[p.cat].push(p);
+    n++;
+    if (p.g) { gSum += p.g; if (p.g > maxG) maxG = p.g; }
+    if (p.l) { lSum += p.l; if (p.l > maxL) maxL = p.l; }
+  });
+  CAT_ORDER.forEach(function (c) {
+    out[c].sort(function (a, b) { return (b.prio || 0) - (a.prio || 0); });
+    counts[c] = out[c].length;
+  });
+  var all = [];
+  CAT_ORDER.forEach(function (c) { out[c].forEach(function (p) { all.push(p); }); });
+  all.sort(function (a, b) { return (b.prio || 0) - (a.prio || 0); });
+  return { byCat: out, counts: counts, total: n, top: all.slice(0, 3), grantSum: gSum, loanSum: lSum, maxGrant: maxG, maxLoan: maxL };
+}
+
+function showStep(n) {
+  curStep = n;
+  for (var i = 1; i <= 5; i++) {
+    document.getElementById('pane' + i).classList.toggle('hidden', i !== n);
+  }
+  document.getElementById('resultPane').classList.add('hidden');
+  document.getElementById('progWrap').classList.remove('hidden');
+  document.getElementById('stepLabel').textContent = n + ' / 5 단계';
+  document.getElementById('barFill').style.width = (n * 20) + '%';
+  document.getElementById('btnBack').classList.toggle('hidden', n === 1);
+  if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cardHtml(p, urgent) {
+  return '<div class="res-card' + (urgent ? ' urgent' : '') + '">' +
+    '<div class="res-top"><span class="res-name">' + esc(p.name) + '</span>' +
+    '<span class="res-pill">' + esc(p.cap) + '</span></div>' +
+    '<div class="res-cond">' + esc(p.cond) + '</div>' +
+    '<div class="res-line">📄 <b>서류</b> ' + esc(p.docs) + '</div>' +
+    '<div class="res-line res-fail">⚠️ ' + esc(p.fail) + '</div>' +
+    '</div>';
+}
+
+var activeCatFilter = '';
+var lastResObj = null;
+
+function renderCatCards() {
+  if (!lastResObj) return;
+  var res = lastResObj;
+  var cats = CAT_ORDER.filter(function (c) { return res.byCat[c] && res.byCat[c].length > 0; });
+  if (!cats.length) {
+    document.getElementById('catFilterBar').innerHTML = '';
+    document.getElementById('catWrap').innerHTML = '';
+    return;
+  }
+  if (!activeCatFilter || !res.byCat[activeCatFilter] || !res.byCat[activeCatFilter].length) {
+    activeCatFilter = cats[0];
+  }
+  document.getElementById('catTotalLabel').textContent = '총 ' + res.total + '건';
+  document.getElementById('catFilterBar').innerHTML = cats.map(function (c) {
+    var on = c === activeCatFilter ? ' active' : '';
+    return '<button type="button" class="filter-chip' + on + '" data-cat="' + c + '">' +
+      CATS[c].icon + ' ' + CATS[c].name.split('·')[0] + ' ' + res.byCat[c].length + '</button>';
+  }).join('');
+
+  var chips = document.querySelectorAll('#catFilterBar [data-cat]');
+  Array.prototype.forEach.call(chips, function (btn) {
+    btn.addEventListener('click', function () {
+      activeCatFilter = btn.dataset.cat;
+      renderCatCards();
+    });
+  });
+
+  var list = res.byCat[activeCatFilter] || [];
+  var MAXCARD = 5;
+  var html = list.slice(0, MAXCARD).map(function (p) {
+    return cardHtml(p, activeCatFilter === 'tax' && p.prio >= 8);
+  }).join('');
+  if (list.length > MAXCARD) {
+    html += '<div class="more-line">+ ' + (list.length - MAXCARD) + '건 더 — 구독/완성팩에서 전체 목록과 서류까지 열어드립니다</div>';
+  }
+  if (res.total < 12) {
+    html += '<div class="notice" style="margin-top:14px;">조건을 더 고르면 후보가 늘어납니다. 4단계로 돌아가 해당 항목을 추가해 보세요.</div>' +
+      '<button type="button" class="cta-sub" onclick="showStep(4)">4단계로 돌아가 조건 추가하기</button>';
+  }
+  document.getElementById('catWrap').innerHTML = html;
+}
+
+function setResultTab(tab) {
+  var isMatch = tab === 'match';
+  document.getElementById('tabMatch').classList.toggle('active', isMatch);
+  document.getElementById('tabLive').classList.toggle('active', !isMatch);
+  document.getElementById('paneMatch').classList.toggle('hidden', !isMatch);
+  document.getElementById('paneLive').classList.toggle('hidden', isMatch);
+}
+
+function renderResult(res, itemText, foundRisks) {
+  lastResObj = res;
+  activeCatFilter = '';
+  document.getElementById('heroTag').textContent = '지금 조건으로 신청 가능한 사업';
+  document.getElementById('grantLimit').textContent = res.total + '건';
+  var bits = [];
+  if (res.maxGrant > 0) bits.push('무상지원 한도 최대 ' + won(res.maxGrant));
+  if (res.maxLoan > 0) bits.push('정책자금 한도 최대 ' + won(res.maxLoan));
+  document.getElementById('summarySub').textContent =
+    bits.join(' + ') + ' · 7개 분야 맞춤 매칭';
+
+  document.getElementById('tabMatch').textContent = '내 맞춤 지원사업 (' + res.total + '건)';
+  var liveCnt = (typeof LIVE_NOTICES !== 'undefined' && LIVE_NOTICES.items) ? LIVE_NOTICES.items.length : 0;
+  document.getElementById('tabLive').textContent = '🔥 실시간 공고 (' + liveCnt + '건)';
+  setResultTab('match');
+
+  document.getElementById('top3List').innerHTML = res.top.map(function (p, i) {
+    return '<div class="top-card"><span class="top-rank">' + (i + 1) + '</span>' +
+      '<div class="top-body"><div class="top-name">' + esc(p.name) + ' <span style="font-weight:800;color:#1B64DA;font-size:14px;">' + esc(p.cap) + '</span></div>' +
+      '<div class="top-why">' + esc(p.cond) + '</div></div></div>';
+  }).join('');
+
+  renderLiveNotices();
+  renderCatCards();
+
+  document.getElementById('liveDraftText').innerHTML =
+    '<strong>[자동 생성 과제명]</strong><br>' + esc(itemText) + ' 기반 사업화 및 지원사업 신청<br><br>' +
+    '<strong>[1. 추진 배경]</strong><br>기존 수작업·범용 방식 대비 ' + esc(itemText) + ' 영역의 정확도와 처리 속도를 정량적으로 개선하고 자체 표준 프로세스를 내재화함.';
+
+  var riskBox = document.getElementById('riskBox');
+  if (foundRisks.length) {
+    riskBox.innerHTML = '⚠️ 빨간펜 경고: "' + esc(foundRisks.join(', ')) + '" 표현은 심사 반려 사유가 되기 쉽습니다. 풀버전에서 승인 표현으로 자동 바꿔 드립니다.';
+    riskBox.classList.remove('hidden');
+  } else {
+    riskBox.classList.add('hidden');
+  }
+
+  document.getElementById('progWrap').classList.add('hidden');
+  document.getElementById('pane5').classList.add('hidden');
+  document.getElementById('resultPane').classList.remove('hidden');
+  if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function init() {
+  document.getElementById('btnBack').addEventListener('click', function () {
+    if (curStep > 1) showStep(curStep - 1);
+  });
+
+  var stepBtns = document.querySelectorAll('[data-step]');
+  Array.prototype.forEach.call(stepBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      var step = Number(btn.dataset.step);
+      picks[btn.dataset.key] = Number(btn.dataset.val);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-step="' + step + '"]'), function (x) {
+        x.classList.toggle('active', x === btn);
+      });
+      showStep(step + 1);
+    });
+  });
+
+  var flagBtns = document.querySelectorAll('[data-flag]');
+  Array.prototype.forEach.call(flagBtns, function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.dataset.flag;
+      flags[f] = !flags[f];
+      btn.classList.toggle('active', flags[f]);
+    });
+  });
+
+  document.getElementById('btnNext4').addEventListener('click', function () { showStep(5); });
+
+  document.getElementById('btnFinish').addEventListener('click', function () {
+    var itemText = document.getElementById('item').value.trim() || '자체 기술 기반 제품·서비스 고도화';
+    var foundRisks = [];
+    for (var i = 0; i < RISKS.length; i++) {
+      if (itemText.indexOf(RISKS[i]) !== -1) foundRisks.push(RISKS[i]);
+    }
+    var state = { years: picks.years, staff: picks.staff, rev: picks.rev, tags: flags };
+    var res = computeMatches(state);
+    lastResult = res;
+    renderResult(res, itemText, foundRisks);
+  });
+
+  document.getElementById('btnReset').addEventListener('click', function () { showStep(1); });
+  document.getElementById('tabMatch').addEventListener('click', function () { setResultTab('match'); });
+  document.getElementById('tabLive').addEventListener('click', function () { setResultTab('live'); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-free]'), function (btn) {
+    btn.addEventListener('click', function () { openOrder('3일 무료 체험 (0원 · 맛보기+알림)'); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (btn) {
+    btn.addEventListener('click', function () { openOrder(btn.dataset.plan); });
+  });
+
+  document.getElementById('btnCloseModal').addEventListener('click', closeOrder);
+  document.getElementById('btnCloseModalCard').addEventListener('click', closeOrder);
+  document.getElementById('payTabAcct').addEventListener('click', function () { setPayTab('acct'); });
+  document.getElementById('payTabCard').addEventListener('click', function () { setPayTab('card'); });
+  document.getElementById('btnCardToAcct').addEventListener('click', function () { setPayTab('acct'); });
+
+  document.getElementById('btnCopyAcct').addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(ACC_NO).catch(function () {});
+    document.getElementById('copyToast').classList.remove('hidden');
+  });
+
+  document.getElementById('btnConfirmPay').addEventListener('click', function () { submitOrder(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-legal]'), function (btn) {
+    btn.addEventListener('click', function () { openLegal(btn.dataset.legal); });
+  });
+  document.getElementById('btnCloseLegal').addEventListener('click', function () {
+    document.getElementById('legalModal').classList.add('hidden');
+  });
+  document.getElementById('legalModal').addEventListener('click', function (e) {
+    if (e.target === document.getElementById('legalModal')) document.getElementById('legalModal').classList.add('hidden');
+  });
+}
+
+/* =========================================================
+   결제 · 즉시 수령 (2026.12)
+   ========================================================= */
+var ACC_NO = '42010135204016';
+
+var GUIDES = [
+  { name: '정책자금 4대기관 그림 가이드', sub: '소진공·중진공·신보·기보 실제 신청 화면', file: 'guides/policy-fund-guide.pdf', free: true },
+  { name: '기업부설연구소 설립·신고 그림 가이드', sub: 'rnd.or.kr 신고 STEP 1~10', file: 'guides/rnd-guide.pdf', free: false },
+  { name: '벤처기업확인 그림 가이드', sub: '벤처확인 신청 화면 순서', file: 'guides/venture-guide.pdf', free: false },
+  { name: '이노비즈 · 메인비즈 그림 가이드', sub: '등급별 신청 화면 순서', file: 'guides/inno-mainbiz-guide.pdf', free: false },
+  { name: '조달청 중소기업확인서 그림 가이드', sub: '나라장터 확인서 발급 순서', file: 'guides/pps-sme-guide.pdf', free: false },
+  { name: 'R&D과제 · 특허 · 지자체자금 그림 가이드', sub: '과제 신청·특허 출원 순서', file: 'guides/rnd-ip-local-guide.pdf', free: false }
+];
+
+var REQUIRED_DOCS = [
+  { name: '사업자등록증명', where: '홈택스', url: 'https://www.hometax.go.kr' },
+  { name: '중소기업확인서', where: '중소기업현황정보시스템(sminfo)', url: 'https://sminfo.mss.go.kr' },
+  { name: '4대보험 가입자명부', where: '4대사회보험 정보연계센터', url: 'https://www.4insure.or.kr' },
+  { name: '법인등기부등본', where: '인터넷등기소', url: 'http://www.iros.go.kr' },
+  { name: '지방세 납세증명서', where: '정부24', url: 'https://www.gov.kr' }
+];
+
+var YEARS_LABEL = { 0: '예비창업(사업자 없음)', 1: '1년 미만', 3: '1~3년', 5: '3~7년', 8: '7년 이상' };
+var STAFF_LABEL = { 1: '0명(1인 기업)', 4: '1~4명', 7: '5~9명', 15: '10명 이상' };
+var REV_LABEL = { 1: '1억 원 미만', 3: '1억~10억 원', 30: '10억~50억 원', 100: '50억 원 이상' };
+var FLAG_LABEL = {
+  tax: '세금 체납·납부 유예', hire: '채용 예정', 'export': '수출·마케팅·AI 도입', gov: '공공기관 납품',
+  restart: '폐업·재창업 준비', tech: '제조·IT·기술 업종', youth: '대표 만 39세 이하',
+  patent: '특허·인증 보유', store: '도소매·음식·서비스업', women: '여성·장애인 대표'
+};
+
+var lastOrder = null;
+
+function planIsPaid(plan) { return String(plan).indexOf('무료') === -1; }
+
+function openOrder(plan) {
+  activePlan = plan;
+  var paid = planIsPaid(plan);
+  document.getElementById('instantView').classList.add('hidden');
+  document.getElementById('instantView').innerHTML = '';
+  document.getElementById('orderFormView').classList.remove('hidden');
+  document.getElementById('acctBox').classList.toggle('hidden', !paid);
+  document.getElementById('payerField').classList.toggle('hidden', !paid);
+  document.getElementById('copyToast').classList.add('hidden');
+  if (paid) {
+    document.getElementById('modalTitle').textContent = plan;
+    document.getElementById('modalDesc').textContent = '계좌 이체 후 신청 정보를 남기시면, 접수 즉시 맞춤 제출서류 초안(.doc)과 그림 가이드 6종을 이 화면에서 바로 받으실 수 있습니다.';
+    document.getElementById('btnConfirmPay').textContent = '접수하고 지금 바로 받기';
+  } else {
+    document.getElementById('modalTitle').textContent = '3일 무료 체험 신청';
+    document.getElementById('modalDesc').textContent = '자동결제 없음! 회사명과 이메일만 남기시면 정책자금 그림 가이드 1종과 맞춤 초안을 이 화면에서 바로 받으실 수 있습니다.';
+    document.getElementById('btnConfirmPay').textContent = '무료 체험 신청하고 바로 받기';
+  }
+  setPayTab('acct');
+  document.querySelector('.pay-tabs').classList.toggle('hidden', !paid);
+  prefillOrder();
+  document.getElementById('payModal').classList.remove('hidden');
+  document.getElementById('payModal').querySelector('.modal').scrollTop = 0;
+}
+
+function prefillOrder() {
+  var set = function (id, v) { document.getElementById(id).value = v || ''; };
+  if (lastOrder) {
+    set('companyName', lastOrder.company === '미입력' ? '' : lastOrder.company);
+    set('customerEmail', lastOrder.email);
+    set('bizNo', lastOrder.bizNo === '미입력' ? '' : lastOrder.bizNo);
+    set('payerName', lastOrder.payer === '미입력' ? '' : lastOrder.payer);
+    set('bizItem', lastOrder.item);
+    set('hope', lastOrder.hope === '진단 결과 전체' ? '' : lastOrder.hope);
+    set('reason', lastOrder.reason);
+  } else {
+    set('companyName', '');
+    set('customerEmail', '');
+    set('bizNo', '');
+    set('payerName', '');
+    set('hope', '');
+    set('reason', '');
+    set('bizItem', document.getElementById('item').value.trim());
+  }
+}
+
+function closeOrder() {
+  document.getElementById('payModal').classList.add('hidden');
+  document.getElementById('copyToast').classList.add('hidden');
+}
+
+function setPayTab(method) {
+  var acct = method !== 'card';
+  var tabAcct = document.getElementById('payTabAcct');
+  var tabCard = document.getElementById('payTabCard');
+  tabAcct.classList.toggle('active', acct);
+  tabCard.classList.toggle('active', !acct);
+  tabAcct.setAttribute('aria-selected', acct ? 'true' : 'false');
+  tabCard.setAttribute('aria-selected', acct ? 'false' : 'true');
+  document.getElementById('acctPayView').classList.toggle('hidden', !acct);
+  document.getElementById('cardPayView').classList.toggle('hidden', acct);
+}
+
+function submitOrder() {
+  var paid = planIsPaid(activePlan);
+  var company = document.getElementById('companyName').value.trim();
+  var email = document.getElementById('customerEmail').value.trim();
+  var bizNo = document.getElementById('bizNo').value.trim();
+  if (!company) {
+    alert('회사명을 입력해 주세요. 서류 초안에 들어갑니다.');
+    document.getElementById('companyName').focus();
+    return;
+  }
+  if (!email || email.indexOf('@') === -1) {
+    alert('서류 받으실 이메일 주소를 정확히 입력해 주세요.');
+    document.getElementById('customerEmail').focus();
+    return;
+  }
+  var activeTags = Object.keys(flags).filter(function (k) { return flags[k]; });
+  var data = {
+    plan: activePlan,
+    paid: paid,
+    company: company,
+    bizNo: bizNo || '미입력',
+    email: email,
+    payer: document.getElementById('payerName').value.trim() || '미입력',
+    item: (document.getElementById('bizItem').value.trim() || document.getElementById('item').value.trim()) || '자체 기술 기반 제품·서비스 고도화',
+    hope: document.getElementById('hope').value.trim() || '진단 결과 전체',
+    reason: document.getElementById('reason').value.trim(),
+    years: YEARS_LABEL[picks.years] || String(picks.years),
+    staff: STAFF_LABEL[picks.staff] || String(picks.staff),
+    rev: REV_LABEL[picks.rev] || String(picks.rev),
+    tags: activeTags,
+    tagText: activeTags.length ? activeTags.map(function (k) { return FLAG_LABEL[k] || k; }).join(', ') : '해당 없음',
+    top: (lastResult && lastResult.top ? lastResult.top : []).slice(0, 3),
+    date: todayStr()
+  };
+  lastOrder = data;
+
+  var btn = document.getElementById('btnConfirmPay');
+  btn.disabled = true;
+  btn.textContent = '접수 중...';
+  sendOrder(data, function (ok) {
+    btn.disabled = false;
+    btn.textContent = paid ? '접수하고 지금 바로 받기' : '무료 체험 신청하고 바로 받기';
+    showInstant(data, ok);
+  });
+}
+
+var ORDER_ENDPOINT = 'https://formsubmit.co/ajax/gimjongjin532@gmail.com';
+
+function sendOrder(data, cb) {
+  var body = new FormData();
+  body.append('_subject', '[J-BIZ 무인결제 접수] ' + data.plan + ' · ' + data.company);
+  body.append('_template', 'table');
+  body.append('_captcha', 'false');
+  body.append('_replyto', data.email);
+  body.append('_honey', '');
+  body.append('form-name', 'jbiz-order');
+  body.append('plan', data.plan);
+  body.append('payMethod', '계좌이체');
+  body.append('companyName', data.company);
+  body.append('bizType', '정부지원사업·인증·체납구제 통합');
+  body.append('bizNo', data.bizNo);
+  body.append('years', data.years);
+  body.append('staff', data.staff);
+  body.append('rev', data.rev);
+  body.append('tags', data.tags.join(','));
+  body.append('item', data.item);
+  body.append('hope', data.hope);
+  body.append('reason', data.reason || '해당 없음');
+  body.append('payerName', data.payer);
+  body.append('customerEmail', data.email);
+
+  var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+  var finish = function (ok) {
+    if (timer) clearTimeout(timer);
+    cb(ok);
+  };
+
+  fetch(ORDER_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: body,
+    signal: controller ? controller.signal : undefined
+  }).then(function (res) {
+    return res.json().then(function (json) {
+      // FormSubmit은 실패도 HTTP 200 + { success: "false" } 로 돌려준다.
+      // success는 문자열 "true"이므로 반드시 명시적으로 비교한다.
+      finish(!!res && res.ok && !!json && String(json.success) === 'true');
+    }, function () {
+      finish(false);
+    });
+  })['catch'](function () { finish(false); });
+}
+
+function showInstant(data, sent) {
+  var paid = data.paid;
+  var guidesHtml = GUIDES.map(function (g) {
+    if (paid || g.free) {
+      return '<a class="dl-btn" href="' + g.file + '" download>' +
+        '<span class="dl-name">' + esc(g.name) + '<span class="dl-sub">' + esc(g.sub) + '</span></span>' +
+        '<span class="dl-tag">PDF 즉시</span></a>';
+    }
+    return '<div class="dl-btn locked"><span class="dl-name">🔒 ' + esc(g.name) +
+      '<span class="dl-sub">' + esc(g.sub) + ' · 유료 플랜에서 열립니다</span></span>' +
+      '<span class="dl-tag">잠금</span></div>';
+  }).join('');
+
+  var docsHtml = REQUIRED_DOCS.map(function (d, i) {
+    if (paid) {
+      return '<a class="link-mini" href="' + d.url + '" target="_blank" rel="noopener">' +
+        '<span>' + (i + 1) + '. ' + esc(d.name) + ' · ' + esc(d.where) + '</span>' +
+        '<span class="lm-go">발급처 →</span></a>';
+    }
+    return '<div class="link-mini" style="background:var(--surface-sub);color:#8B95A1;">' +
+      '<span>🔒 ' + esc(d.name) + ' · ' + esc(d.where) + '</span><span class="lm-go" style="color:#B0B8C1;">잠금</span></div>';
+  }).join('');
+
+  var upgradeHtml = paid ? '' :
+    '<div class="upgrade-box"><p>그림 가이드 5종과 필수 서류 5종 발급 링크는<br>월 29,000원 구독에서 바로 열립니다.</p>' +
+    '<button type="button" class="cta" id="btnUpgrade">월 29,000원으로 전체 열기</button></div>';
+
+  var warnHtml = sent ? '' :
+    '<div class="pg-banner" style="margin:0 0 12px;">접수 정보 전송이 지연되고 있습니다. 아래 파일은 지금 바로 받으실 수 있고, 접수는 다시 보내실 수 있습니다.' +
+    '<button type="button" class="cta-sub" style="margin-top:9px;padding:10px;font-size:13px;background:#fff;" id="btnResend">접수 다시 보내기</button></div>';
+
+  var taxRow = data.tags.indexOf('tax') !== -1
+    ? '<div class="recv-row"><span>체납 사유서</span><b>납부기한 연장·압류 유예 사유서 초안 포함</b></div>' : '';
+
+  document.getElementById('instantView').innerHTML =
+    '<div class="recv-hero">' +
+      '<div class="recv-tag">' + (sent ? '접수 완료 · 즉시 수령' : '즉시 수령 · 접수 전송 지연') + '</div>' +
+      '<h3>' + esc(data.company) + '님, 지금 바로 받으세요</h3>' +
+      '<p>' + esc(data.plan) + ' 기준으로 준비된 파일입니다. 버튼을 누르면 바로 다운로드됩니다.</p>' +
+    '</div>' +
+    warnHtml +
+    '<div class="recv-box">' +
+      '<div class="recv-row"><span>회사명</span><b>' + esc(data.company) + '</b></div>' +
+      '<div class="recv-row"><span>사업자등록번호</span><b>' + esc(data.bizNo) + '</b></div>' +
+      '<div class="recv-row"><span>업력 · 직원 · 매출</span><b>' + esc(data.years) + ' · ' + esc(data.staff) + ' · ' + esc(data.rev) + '</b></div>' +
+      '<div class="recv-row"><span>선택한 상황</span><b>' + esc(data.tagText) + '</b></div>' +
+      '<div class="recv-row"><span>신청 플랜</span><b>' + esc(data.plan) + '</b></div>' +
+      '<div class="recv-row"><span>받으실 이메일</span><b>' + esc(data.email) + '</b></div>' +
+      taxRow +
+    '</div>' +
+    '<div class="recv-h">📄 맞춤 제출서류 초안 (.doc)</div>' +
+    '<button type="button" class="cta" id="btnDoc" style="margin-top:0;">제출서류 초안 .doc 바로 다운로드</button>' +
+    '<div class="doc-note">회사명·업력·매출·선택 상황·TOP 3 지원사업이 반영된 초안입니다. Word·한글에서 바로 열어 수정하세요.</div>' +
+    '<div class="recv-h">📚 그림 가이드 PDF ' + (paid ? '6종 전체' : '1종 즉시 · 5종 잠금') + '</div>' +
+    guidesHtml + upgradeHtml +
+    '<div class="recv-h">🧾 필수 서류 5종 발급처 ' + (paid ? '(전체 열림)' : '(잠금)') + '</div>' +
+    docsHtml +
+    '<button type="button" class="cta-sub" style="margin-top:16px;" id="btnCloseInstant">닫기</button>';
+
+  document.getElementById('orderFormView').classList.add('hidden');
+  document.getElementById('instantView').classList.remove('hidden');
+  document.getElementById('payModal').querySelector('.modal').scrollTop = 0;
+
+  document.getElementById('btnDoc').addEventListener('click', function () { downloadDoc(data); });
+  document.getElementById('btnCloseInstant').addEventListener('click', closeOrder);
+  var up = document.getElementById('btnUpgrade');
+  if (up) up.addEventListener('click', function () { openOrder('월 무인 구독 (29,000원/월)'); });
+  var re = document.getElementById('btnResend');
+  if (re) re.addEventListener('click', function () {
+    re.disabled = true;
+    re.textContent = '다시 보내는 중...';
+    sendOrder(data, function (ok) {
+      if (ok) { showInstant(data, true); }
+      else { re.disabled = false; re.textContent = '접수 다시 보내기 (실패 · 잠시 후 다시)'; }
+    });
+  });
+}
+
+function todayStr() {
+  var t = new Date();
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return t.getFullYear() + '.' + p(t.getMonth() + 1) + '.' + p(t.getDate());
+}
+
+function docSafeName(s) {
+  return String(s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 40) || 'J-BIZ';
+}
+
+function buildDocHtml(d) {
+  var isTax = d.tags.indexOf('tax') !== -1;
+  var top = (d.top && d.top.length) ? d.top : [];
+  var topRows = top.length ? top.map(function (p, i) {
+    return '<tr>' +
+      '<td style="width:7%;text-align:center;">' + (i + 1) + '</td>' +
+      '<td><b>' + esc(p.name) + '</b><br><span style="color:#4E5968;">' + esc(p.cond) + '</span>' +
+        '<br><span style="color:#6B7684;font-size:9pt;">필요 서류: ' + esc(p.docs) + '<br>반려 위험: ' + esc(p.fail) + '</span></td>' +
+      '<td style="width:22%;">' + esc(p.cap) + '</td>' +
+      '</tr>';
+  }).join('') : '<tr><td colspan="3">진단 결과가 없습니다. 사이트에서 5단계 진단을 먼저 완료해 주세요.</td></tr>';
+
+  var docList = REQUIRED_DOCS.map(function (x) {
+    return '<li>☐ ' + esc(x.name) + ' — ' + esc(x.where) + ' (' + esc(x.url) + ')</li>';
+  }).join('');
+
+  var taxSection = isTax ? (
+    '<h2>3. 국세·지방세 납부기한 연장 및 압류·매각 유예 신청 사유서 (초안)</h2>' +
+    '<table>' +
+      '<tr><th style="width:24%;">신청인(상호)</th><td>' + esc(d.company) + '</td></tr>' +
+      '<tr><th>사업자등록번호</th><td>' + esc(d.bizNo) + '</td></tr>' +
+      '<tr><th>대표자</th><td>' + esc(d.payer === '미입력' ? '○○○' : d.payer) + '</td></tr>' +
+      '<tr><th>연락처·이메일</th><td>' + esc(d.email) + '</td></tr>' +
+    '</table>' +
+    '<p><b>1) 신청 취지</b><br>본 신청인은 아래 사유로 「국세징수법」 제13조에 따른 납부기한의 연장(분납)과 같은 법 제105조에 따른 압류·매각의 유예를 신청합니다. 지방세는 「지방세징수법」 제25조에 따른 징수유예·분할고지와 같은 법 제105조에 따른 체납처분 유예(압류·매각 유예) 절차를 함께 신청합니다.</p>' +
+    '<p><b>2) 체납 내역</b><br>· 체납 항목: 국세(부가가치세·법인세·소득세 등) 및 지방세(재산세·주민세 등)<br>· 체납 금액: ○○원 (홈택스·위택스에서 확인한 금액으로 확정)<br>· 체납 발생 시점: ○○년 ○○월</p>' +
+    '<p><b>3) 신청 사유 (해당 항목 체크)</b><br>' +
+      '☐ 재해·도난 등으로 재산에 심한 손실을 받은 경우<br>' +
+      '☐ 사업에 현저한 손실을 받은 경우 — 매출 감소율 ○○%, 주요 거래처 미수금 ○○원<br>' +
+      '☐ 사업이 중대한 위기에 처한 경우 — ' + esc(d.reason || '일시적 자금 경색으로 인한 납부 지연') + '<br>' +
+      '☐ 납부·체납액 징수유예 중이거나 그 유예가 끝난 뒤 2년이 지나지 않은 경우<br>' +
+      '☐ 위 사유에 준하는 사유 — ○○</p>' +
+    '<p><b>4) 소명 자료</b><br>· 부가가치세 과세표준증명, 최근 3개년 재무제표<br>· 매출 감소·미수금 증빙(거래처 확인서, 계약서, 세금계산서)<br>· 사업장 임대차계약서, 인건비 지출 내역<br>· 향후 수주·매출 예정 증빙(견적서, 발주서, 계약 예정서)</p>' +
+    '<p><b>5) 납부(분납) 계획</b><br>· 총 체납액 ○○원 중 즉시 납부 ○○원<br>· 잔액 ○○원은 ○○개월 분납 희망<br>· 월 납부 가능액 ○○원 (월 평균 매출·고정비 기준)</p>' +
+    '<p><b>6) 확인</b><br>위 기재 내용은 사실과 다르지 않으며, 허위 기재 시 「국세기본법」 등에 따른 불이익을 감수합니다.</p>' +
+    '<p>' + esc(d.date) + ' / 신청인(대표자): ' + esc(d.payer === '미입력' ? '○○○' : d.payer) + ' (인)</p>'
+  ) : (
+    '<h2>3. 세금 체납 관련 서류</h2>' +
+    '<p>진단 4단계에서 <b>세금 체납</b>을 선택하지 않아 사유서 초안은 포함되지 않았습니다. 체납·압류가 있다면 4단계에서 해당 항목을 선택하거나 ' + esc('whdwls231@naver.com') + ' 으로 알려주시면 사유서 초안을 추가로 보내드립니다.</p>'
+  );
+
+  return '<div>' +
+    '<h1>' + esc(d.company) + ' 지원사업 제출서류 초안</h1>' +
+    '<p class="meta">자동 생성일 ' + esc(d.date) + ' · J-BIZ (제이비즈파트너스) · 이 초안은 제출 전 확인용입니다.</p>' +
+    '<table>' +
+      '<tr><th style="width:24%;">회사명</th><td>' + esc(d.company) + '</td></tr>' +
+      '<tr><th>사업자등록번호</th><td>' + esc(d.bizNo) + '</td></tr>' +
+      '<tr><th>업력</th><td>' + esc(d.years) + '</td></tr>' +
+      '<tr><th>직원 수(대표 제외)</th><td>' + esc(d.staff) + '</td></tr>' +
+      '<tr><th>연 매출</th><td>' + esc(d.rev) + '</td></tr>' +
+      '<tr><th>주요 사업</th><td>' + esc(d.item) + '</td></tr>' +
+      '<tr><th>선택한 상황</th><td>' + esc(d.tagText) + '</td></tr>' +
+      '<tr><th>희망 신청 항목</th><td>' + esc(d.hope) + '</td></tr>' +
+      '<tr><th>신청 플랜</th><td>' + esc(d.plan) + '</td></tr>' +
+    '</table>' +
+    '<h2>1. 지금 조건에서 우선순위가 높은 지원사업 (TOP 3)</h2>' +
+    '<table><tr><th style="width:7%;">순위</th><th>사업명 · 신청 조건</th><th style="width:22%;">지원 규모</th></tr>' + topRows + '</table>' +
+    '<h2>2. 사업계획서 요약 초안</h2>' +
+    '<p><b>[과제명]</b> ' + esc(d.item) + ' 기반 사업화 및 지원사업 신청</p>' +
+    '<p><b>[1. 추진 배경]</b> 기존 수작업·범용 방식 대비 ' + esc(d.item) + ' 영역의 정확도와 처리 속도를 정량적으로 개선하고, 자체 표준 프로세스를 내재화하고자 합니다. 현재 ' + esc(d.years) + ' 업력, 직원 ' + esc(d.staff) + ', 연 매출 ' + esc(d.rev) + ' 규모로 사업을 운영하고 있으며, 이번 지원사업을 통해 개선 효과를 검증된 수치로 제시하겠습니다.</p>' +
+    '<p><b>[2. 목표]</b> 1년 내 ' + esc(d.item) + ' 기반 매출 ○○원 확보, 작업 처리 시간 ○○% 단축, 신규 고객 ○○개사 확보를 목표로 합니다.</p>' +
+    '<p><b>[3. 추진 내용]</b><br>1) 현재 공정·서비스의 병목 구간 진단 및 표준화<br>2) ' + esc(d.item) + ' 적용 범위 확대와 품질 지표 설정<br>3) 성과 측정(전후 비교 데이터) 및 고객 적용 사례 확보</p>' +
+    '<p><b>[4. 기대 효과]</b> 생산성 향상에 따른 매출 증대, 신규 고용 ○○명 창출, 지역 공급망과의 협업 확대를 기대합니다.</p>' +
+    '<p><b>[5. 보유 역량·차별성]</b> ' + esc(d.tagText) + ' 조건을 반영해 심사 시 가점이 가능한 항목(인증·특허·청년·여성·수출 등)을 우선 제시합니다.</p>' +
+    taxSection +
+    '<h2>4. 필요 서류 체크리스트</h2><ul>' + docList + '</ul>' +
+    '<h2>5. 반려 방지 체크 포인트</h2>' +
+    '<p>심사에서 감점·반려되기 쉬운 표현은 「마케팅, 홍보, 쇼핑몰, 외주, 디자인, 단순, 유통」 등입니다. 제출 전 아래처럼 바꿔 주세요.<br>' +
+      '· 단순 유통 → 기술 기반 판로 개척 및 물류 효율화<br>' +
+      '· 외주 개발 → 자체 수행 범위 ○○% 및 협업 구조 명시<br>' +
+      '· 마케팅·홍보 → 신규 고객 확보 및 성과 측정 체계 구축</p>' +
+    '<h2>6. 서비스·환불 안내</h2>' +
+    '<p>제이비즈파트너스 · 대표 김종진 · 사업자등록번호 405-59-00765<br>' +
+      '인천광역시 서해구 중봉대로 490, 청라더리브티아모 A동 611호<br>' +
+      '고객센터 010-4903-5309 · whdwls231@naver.com</p>' +
+    '<p>디지털 콘텐츠 특성상 맞춤 서류 생성·다운로드 개시 전에는 100% 환불되며, 개시 이후에는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항에 따라 청약철회가 제한됩니다.</p>' +
+    '</div>';
+}
+
+function downloadDoc(d) {
+  var head = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+    '<head><meta charset="utf-8"><title>' + esc(d.company) + ' 제출서류 초안</title>' +
+    '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
+    '<style>@page{size:A4;margin:20mm 18mm;} body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:10.5pt;line-height:1.65;color:#191F28;} ' +
+    'h1{font-size:19pt;margin:0 0 6pt;} h2{font-size:12.5pt;margin:18pt 0 6pt;border-bottom:1pt solid #B0B8C1;padding-bottom:3pt;} ' +
+    'table{border-collapse:collapse;width:100%;margin:6pt 0;} td,th{border:1pt solid #8B95A1;padding:4pt 6pt;font-size:9.5pt;vertical-align:top;text-align:left;} ' +
+    'th{background:#F2F4F6;} .meta{color:#6B7684;font-size:9pt;} p{margin:5pt 0;} ul{margin:4pt 0 4pt 16pt;}</style>' +
+    '</head><body>' + buildDocHtml(d) + '</body></html>';
+  var blob = new Blob(['\ufeff' + head], { type: 'application/msword;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = docSafeName(d.company) + '_제출서류_초안.doc';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    URL.revokeObjectURL(url);
+    if (a.parentNode) a.parentNode.removeChild(a);
+  }, 3000);
+}
+
+/* ===== 약관 / 개인정보 / 환불 ===== */
+var LEGAL = {
+  terms: {
+    title: '이용약관',
+    body:
+      '<p>제1조 (목적) 이 약관은 제이비즈파트너스(이하 "회사")가 제공하는 J-BIZ 진단·문서 작성 보조 서비스(이하 "서비스")의 이용 조건과 절차, 회사와 이용자의 권리·의무를 정합니다.</p>' +
+      '<h4>제2조 (서비스의 내용)</h4><ul>' +
+        '<li>사업자등록번호·업력·직원 수·매출 등 입력값 기반 정부지원사업·기업인증 후보 진단</li>' +
+        '<li>입력값을 반영한 제출서류 초안(.doc) 및 그림 가이드 PDF 제공</li>' +
+        '<li>필수 서류 발급처 안내, 접수 중 공고 안내(구독)</li></ul>' +
+      '<h4>제3조 (서비스의 성격과 한계)</h4><p>진단 결과와 문서 초안은 참고 자료이며, 지원사업 선정·인증 승인 여부는 해당 기관의 심사에 따릅니다. 회사는 선정·승인·지원금 지급을 보장하지 않습니다.</p>' +
+      '<h4>제4조 (계약의 성립)</h4><p>이용자가 신청 정보를 제출하고 회사가 접수(계좌 입금 확인 또는 접수 안내)하면 성립합니다.</p>' +
+      '<h4>제5조 (대금 및 결제)</h4><p>1건 완성팩 99,000원, 월 무인 구독 29,000원(월)입니다. 결제는 계좌이체(기업은행 420-101352-04-016, 예금주 김종진 제이비즈파트너스)로 하며, 카드·간편결제는 PG 가맹 심사 완료 후 제공됩니다.</p>' +
+      '<h4>제6조 (이용자의 의무)</h4><ul><li>정확한 정보 입력, 타인 정보 도용 금지</li><li>회사가 제공한 문서·가이드의 무단 판매·재배포 금지</li></ul>' +
+      '<h4>제7조 (지식재산권)</h4><p>서비스 화면·가이드·문서 양식의 저작권은 회사에 있습니다. 이용자가 제공한 정보와 그로부터 생성된 개별 문서는 이용자가 자유롭게 사용할 수 있습니다.</p>' +
+      '<h4>제8조 (책임의 제한)</h4><p>천재지변, 통신 장애, 제3자 플랫폼(호스팅·메일) 장애로 인한 손해에 대해 회사는 고의·중과실이 없는 한 책임을 지지 않습니다.</p>' +
+      '<h4>제9조 (환불)</h4><p>환불은 [환불규정]에 따릅니다.</p>' +
+      '<h4>제10조 (분쟁 해결)</h4><p>준거법은 대한민국 법률이며, 관할 법원은 회사 소재지 관할 법원으로 합니다.</p>' +
+      '<p class="legal-meta">부칙: 이 약관은 2026년 12월 14일부터 시행합니다.<br>제이비즈파트너스 · 대표 김종진 · 사업자등록번호 405-59-00765 · 010-4903-5309 · whdwls231@naver.com</p>'
+  },
+  privacy: {
+    title: '개인정보처리방침',
+    body:
+      '<p>제이비즈파트너스는 「개인정보 보호법」에 따라 이용자의 개인정보를 아래와 같이 처리합니다.</p>' +
+      '<h4>1. 수집하는 개인정보 항목</h4><ul>' +
+        '<li>필수: 회사명, 이메일, 사업자등록번호, 업력, 직원 수, 연 매출 구간, 주요 사업 내용, 선택한 상황(체납·채용·수출 등)</li>' +
+        '<li>결제 시: 입금자명, 입금 내역</li></ul>' +
+      '<h4>2. 수집·이용 목적</h4><ul>' +
+        '<li>진단 결과 및 맞춤 제출서류 초안 생성·발송</li>' +
+        '<li>주문 접수·결제 확인 및 고객 문의 응대</li>' +
+        '<li>구독 시 접수 중 공고 안내 발송</li></ul>' +
+      '<h4>3. 보유 및 이용 기간</h4><p>목적 달성 시까지 보관하며, 주문·결제 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 5년, 무료 체험 신청 정보는 3개월 보관 후 파기합니다.</p>' +
+      '<h4>4. 제3자 제공</h4><p>원칙적으로 제공하지 않습니다. 법령에 따라 요구되는 경우에만 제공합니다.</p>' +
+      '<h4>5. 처리 위탁</h4><p>웹 호스팅 및 신청 접수(Netlify, Inc.), 이메일 발송을 위해 필요한 범위에서 처리를 위탁합니다.</p>' +
+      '<h4>6. 파기 방법</h4><p>전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄합니다.</p>' +
+      '<h4>7. 이용자의 권리</h4><p>언제든지 열람·정정·삭제·처리정지를 요청할 수 있으며, whdwls231@naver.com 으로 요청하시면 지체 없이 처리합니다.</p>' +
+      '<h4>8. 개인정보 보호책임자</h4><p>김종진 (whdwls231@naver.com · 010-4903-5309)</p>' +
+      '<p class="legal-meta">시행일 2026년 12월 14일</p>'
+  },
+  refund: {
+    title: '환불규정',
+    body:
+      '<p>J-BIZ의 맞춤 제출서류와 그림 가이드는 주문 후 즉시 생성·전송되는 <b>디지털 콘텐츠</b>입니다. 아래 기준으로 환불합니다.</p>' +
+      '<h4>1. 전액 환불 (다운로드·생성 개시 전)</h4><p>맞춤 서류의 생성이 시작되지 않았거나 그림 가이드 PDF를 다운로드하기 전에는 <b>100% 환불</b>해 드립니다.</p>' +
+      '<h4>2. 환불 제한 (생성·다운로드 이후)</h4><p>맞춤 서류 생성이 시작되었거나 그림 가이드 PDF를 다운로드한 이후에는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항에 따라 청약철회가 제한됩니다.</p>' +
+      '<h4>3. 예외 환불</h4><ul>' +
+        '<li>회사 귀책으로 파일이 열리지 않거나 내용이 잘못 전송된 경우 — 재전송 또는 전액 환불</li>' +
+        '<li>결제 후 24시간 내 파일이 전송되지 않은 경우 — 전액 환불</li>' +
+        '<li>중복 결제·오결제 — 전액 환불</li></ul>' +
+      '<h4>4. 월 구독</h4><p>다음 결제일 전까지 해지 요청 시 추가 결제 없이 종료되며, 이미 생성·발송된 해당 월의 자료는 환불되지 않습니다.</p>' +
+      '<h4>5. 환불 요청 방법</h4><p>whdwls231@naver.com 또는 010-4903-5309 로 주문 회사명·입금자명·입금일을 알려주시면 확인 후 3영업일 이내에 환불 절차를 진행합니다.</p>' +
+      '<p class="legal-meta">제이비즈파트너스 · 대표 김종진 · 사업자등록번호 405-59-00765 · 인천광역시 서해구 중봉대로 490, 청라더리브티아모 A동 611호</p>'
+  }
+};
+
+function openLegal(key) {
+  var item = LEGAL[key] || LEGAL.terms;
+  document.getElementById('legalTitle').textContent = item.title;
+  document.getElementById('legalBody').innerHTML = item.body;
+  document.getElementById('legalModal').classList.remove('hidden');
+  document.getElementById('legalModal').querySelector('.modal').scrollTop = 0;
+}
+
+/* LIVE_NOTICES_START */
+var LIVE_NOTICES = {"updatedAt": "12.14", "items": [{"source": "K-Startup", "title": "문경시 1인 창조기업 지원센터 입주기업 모집 공고", "org": "문경시1인창조기업지원센터장", "end": "20261214", "d_day": 0, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179927"}, {"source": "기업마당", "title": "[경남] 함안군 2026년 신중년 내일이음 50+사업 참여기업 모집 수정 공고", "org": "기초자치단체", "end": "20261214", "d_day": 0, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128344"}, {"source": "기업마당", "title": "[전남광주] 2026년 아태 AI 특화지구조성 올인원 AI 사업화지원(투자지원 및 해외수요처발굴지원 프로그램) 참여기업 추가모집 공고", "org": "광주정보문화산업진흥원", "end": "20261214", "d_day": 0, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128317"}, {"source": "K-Startup", "title": "창업기업 ESC 경영전략 및 위기관리 무료 특강", "org": "충북대학교 글로벌(G)테크벤처센터", "end": "20261215", "d_day": 1, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179962"}, {"source": "K-Startup", "title": "2026 창업보육센터·충북지방중소벤처기업청 수출상담회 안내", "org": "충북대학교 글로벌(G)테크벤처센터", "end": "20261215", "d_day": 1, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179955"}, {"source": "K-Startup", "title": "26년 12월 스타트업 언론 홍보 지원사업 참가사 모집 공고(1차)", "org": "스타트업 데일리", "end": "20261215", "d_day": 1, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179917"}, {"source": "기업마당", "title": "[전남광주] 순천시 2027년 지역서점 인증 신청 공고", "org": "기초자치단체", "end": "20261215", "d_day": 1, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128337"}, {"source": "기업마당", "title": "[서울] 2026년 판로지원 참여기업 상표권ㆍ유통계약 법률상담 지원사업 참여기업 모집 공고", "org": "서울특별시사회적경제지원센터", "end": "20261215", "d_day": 1, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128315"}, {"source": "기업마당", "title": "[강원] 2027년 강원형 장애인 직무개발 시범사업 기획 참여기업 모집 공고", "org": "강원지속가능경제지원센터", "end": "20261215", "d_day": 1, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128314"}, {"source": "기업마당", "title": "[전남광주] 완도군 2027년 특산품 해외시장개척단 모집 공고", "org": "기초자치단체", "end": "20261215", "d_day": 1, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128306"}, {"source": "기업마당", "title": "[전남광주] 완도군 2026년 농수산 수출 특화품목 직불금 지원사업 모집 공고", "org": "기초자치단체", "end": "20261215", "d_day": 1, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128305"}, {"source": "K-Startup", "title": "2026년 스타트업 전문 분야 컨설팅 WEEK 참여자 모집", "org": "광진경제허브센터", "end": "20261216", "d_day": 2, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179986"}, {"source": "K-Startup", "title": "2026 GIPA 스마트테크 사업 성과공유회 개최", "org": "고양산업진흥원", "end": "20261216", "d_day": 2, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179974"}, {"source": "K-Startup", "title": "2026 극지 데이터 융합 스케일업' 최종 데모데이 참관객 모집 공고", "org": "극지연구소", "end": "20261216", "d_day": 2, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179964"}, {"source": "K-Startup", "title": "2027년 창업 및 충북지역기업지원사업설명회", "org": "충북대학교 글로벌(G)테크벤처센터", "end": "20261216", "d_day": 2, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179963"}, {"source": "K-Startup", "title": "2026년 강북창업지원센터 12월 창업상담 프로그램 참가자 모집", "org": "강북창업지원센터", "end": "20261216", "d_day": 2, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179961"}, {"source": "기업마당", "title": "2027년 미국 라스베가스 국제방송장비전시회 (NAB 2027) 한국관 참가기업 모집 공고", "org": "대한무역투자진흥공사", "end": "20261216", "d_day": 2, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128346"}, {"source": "기업마당", "title": "2026년 울산 남구 지역산업위기대응 맞춤형 지원사업(기술지도) 수혜기업 모집 상시 공고", "org": "울산테크노파크", "end": "20261216", "d_day": 2, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128324"}, {"source": "기업마당", "title": "[강원] 화천군 2027년 유기농업자재 지원사업 신청 연장 공고", "org": "기초자치단체", "end": "20261216", "d_day": 2, "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128309"}, {"source": "K-Startup", "title": "서대문청년창업센터 기업입주공간 2027년 상반기 입주기업 모집 공고", "org": "서대문구청장", "end": "20261217", "d_day": 3, "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179972"}]};
+/* LIVE_NOTICES_END */
+
+var liveExpanded = false;
+function renderLiveNotices() {
+  var wrap = document.getElementById('liveNoticeList');
+  var sec = document.getElementById('liveSecTitle');
+  var upEl = document.getElementById('liveUpdatedAt');
+  if (!wrap || !LIVE_NOTICES || !LIVE_NOTICES.items || !LIVE_NOTICES.items.length) {
+    if (sec) sec.style.display = 'none';
+    if (wrap) wrap.style.display = 'none';
+    return;
+  }
+  if (sec) sec.style.display = '';
+  if (wrap) wrap.style.display = '';
+  if (upEl && LIVE_NOTICES.updatedAt) upEl.textContent = LIVE_NOTICES.updatedAt + ' 기준';
+
+  var limit = liveExpanded ? LIVE_NOTICES.items.length : 4;
+  var shown = LIVE_NOTICES.items.slice(0, limit);
+  var html = shown.map(function (it) {
+    var dBadge = it.d_day === 0 ? '오늘마감' : (it.d_day > 0 ? 'D-' + it.d_day : '접수중');
+    var endStr = it.end && it.end.length === 8 ? (it.end.slice(4,6) + '.' + it.end.slice(6,8)) : (it.end || '상시');
+    var linkTag = it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener" style="font-size:11.5px;font-weight:700;color:#3182F6;text-decoration:none;white-space:nowrap;">공고 →</a>' : '';
+    return '<div class="top-card" style="align-items:center;">' +
+      '<span class="top-rank" style="background:#FFF1F0;color:#E11D48;font-size:10.5px;width:auto;min-width:38px;padding:0 6px;border-radius:8px;">' + esc(dBadge) + '</span>' +
+      '<div class="top-body" style="min-width:0;">' +
+        '<div class="top-name" style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">' +
+          '<span>' + esc(it.title) + '</span>' + linkTag +
+        '</div>' +
+        '<div class="top-why">' + esc(it.source || '정부공고') + ' · ' + esc(it.org) + (endStr ? ' · 마감 ' + esc(endStr) : ' · 상시/예산소진') + '</div>' +
+      '</div></div>';
+  }).join('');
+
+  if (LIVE_NOTICES.items.length > 4) {
+    html += '<button type="button" id="btnToggleLive" style="width:100%;padding:9px;border:1px solid #E5E8EB;border-radius:10px;background:#fff;color:#4E5968;font-size:12.5px;font-weight:700;cursor:pointer;margin-top:2px;">' +
+      (liveExpanded ? '접기 ▲' : '+ 접수 중인 실시간 공고 ' + (LIVE_NOTICES.items.length - 4) + '건 더보기') + '</button>';
+  }
+  wrap.innerHTML = html;
+  var btn = document.getElementById('btnToggleLive');
+  if (btn) btn.addEventListener('click', function () { liveExpanded = !liveExpanded; renderLiveNotices(); });
+}
+
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+  init();
+}
+</script>
+</body>
+</html>
