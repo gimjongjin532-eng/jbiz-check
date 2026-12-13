@@ -1478,40 +1478,67 @@ function submitOrder() {
   var btn = document.getElementById('btnConfirmPay');
   btn.disabled = true;
   btn.textContent = '접수 중...';
+  showInstant(data, null);
   sendOrder(data, function (ok) {
     btn.disabled = false;
     btn.textContent = paid ? '접수하고 지금 바로 받기' : '무료 체험 신청하고 바로 받기';
-    showInstant(data, ok);
+    setOrderStatus(ok);
   });
+}
+
+// state: true = 접수 완료, false = 전송 실패, null = 전송 중
+function setOrderStatus(state) {
+  var tag = document.getElementById('recvTag');
+  var box = document.getElementById('recvBanner');
+  if (!tag || !box) return;
+  if (state === true) {
+    tag.textContent = '접수 완료 · 즉시 수령';
+    box.innerHTML = '';
+  } else if (state === null) {
+    tag.textContent = '즉시 수령 · 접수 알림 전송 중';
+    box.innerHTML = '<div class="pg-banner" style="margin:0 0 12px;background:var(--blue-soft);color:var(--blue-dark);">' +
+      '주문 접수 알림을 보내는 중입니다. 아래 파일은 지금 바로 받으실 수 있어요.</div>';
+  } else {
+    tag.textContent = '즉시 수령 · 접수 전송 지연';
+    box.innerHTML = '<div class="pg-banner" style="margin:0 0 12px;">접수 정보 전송이 지연되고 있습니다. 아래 파일은 지금 바로 받으실 수 있고, 접수는 다시 보내실 수 있습니다.' +
+      '<button type="button" class="cta-sub" style="margin-top:9px;padding:10px;font-size:13px;background:#fff;" id="btnResend">접수 다시 보내기</button></div>';
+    var re = document.getElementById('btnResend');
+    if (re) re.addEventListener('click', function () {
+      re.disabled = true;
+      re.textContent = '다시 보내는 중...';
+      setOrderStatus(null);
+      sendOrder(lastOrder, function (ok) { setOrderStatus(ok); });
+    });
+  }
 }
 
 var ORDER_ENDPOINT = 'https://formsubmit.co/ajax/gimjongjin532@gmail.com';
 
 function sendOrder(data, cb) {
-  var body = new FormData();
-  body.append('_subject', '[J-BIZ 무인결제 접수] ' + data.plan + ' · ' + data.company);
-  body.append('_template', 'table');
-  body.append('_captcha', 'false');
-  body.append('_replyto', data.email);
-  body.append('_honey', '');
-  body.append('form-name', 'jbiz-order');
-  body.append('plan', data.plan);
-  body.append('payMethod', '계좌이체');
-  body.append('companyName', data.company);
-  body.append('bizType', '정부지원사업·인증·체납구제 통합');
-  body.append('bizNo', data.bizNo);
-  body.append('years', data.years);
-  body.append('staff', data.staff);
-  body.append('rev', data.rev);
-  body.append('tags', data.tags.join(','));
-  body.append('item', data.item);
-  body.append('hope', data.hope);
-  body.append('reason', data.reason || '해당 없음');
-  body.append('payerName', data.payer);
-  body.append('customerEmail', data.email);
+  var body = {
+    _subject: '[J-BIZ 무인결제 접수] ' + data.plan + ' · ' + data.company,
+    _template: 'table',
+    _captcha: 'false',
+    _replyto: data.email,
+    'form-name': 'jbiz-order',
+    plan: data.plan,
+    payMethod: '계좌이체',
+    companyName: data.company,
+    bizType: '정부지원사업·인증·체납구제 통합',
+    bizNo: data.bizNo,
+    years: data.years,
+    staff: data.staff,
+    rev: data.rev,
+    tags: data.tags.join(','),
+    item: data.item,
+    hope: data.hope,
+    reason: data.reason || '해당 없음',
+    payerName: data.payer,
+    customerEmail: data.email
+  };
 
   var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 60000) : null;
   var finish = function (ok) {
     if (timer) clearTimeout(timer);
     cb(ok);
@@ -1519,8 +1546,8 @@ function sendOrder(data, cb) {
 
   fetch(ORDER_ENDPOINT, {
     method: 'POST',
-    headers: { 'Accept': 'application/json' },
-    body: body,
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body),
     signal: controller ? controller.signal : undefined
   }).then(function (res) {
     return res.json().then(function (json) {
@@ -1560,20 +1587,19 @@ function showInstant(data, sent) {
     '<div class="upgrade-box"><p>그림 가이드 5종과 필수 서류 5종 발급 링크는<br>월 29,000원 구독에서 바로 열립니다.</p>' +
     '<button type="button" class="cta" id="btnUpgrade">월 29,000원으로 전체 열기</button></div>';
 
-  var warnHtml = sent ? '' :
-    '<div class="pg-banner" style="margin:0 0 12px;">접수 정보 전송이 지연되고 있습니다. 아래 파일은 지금 바로 받으실 수 있고, 접수는 다시 보내실 수 있습니다.' +
-    '<button type="button" class="cta-sub" style="margin-top:9px;padding:10px;font-size:13px;background:#fff;" id="btnResend">접수 다시 보내기</button></div>';
+  var warnHtml = '';
 
   var taxRow = data.tags.indexOf('tax') !== -1
     ? '<div class="recv-row"><span>체납 사유서</span><b>납부기한 연장·압류 유예 사유서 초안 포함</b></div>' : '';
 
   document.getElementById('instantView').innerHTML =
     '<div class="recv-hero">' +
-      '<div class="recv-tag">' + (sent ? '접수 완료 · 즉시 수령' : '즉시 수령 · 접수 전송 지연') + '</div>' +
+      '<div class="recv-tag" id="recvTag">' + (sent ? '접수 완료 · 즉시 수령' : '즉시 수령 · 접수 전송 지연') + '</div>' +
       '<h3>' + esc(data.company) + '님, 지금 바로 받으세요</h3>' +
       '<p>' + esc(data.plan) + ' 기준으로 준비된 파일입니다. 버튼을 누르면 바로 다운로드됩니다.</p>' +
     '</div>' +
     warnHtml +
+    '<div id="recvBanner"></div>' +
     '<div class="recv-box">' +
       '<div class="recv-row"><span>회사명</span><b>' + esc(data.company) + '</b></div>' +
       '<div class="recv-row"><span>사업자등록번호</span><b>' + esc(data.bizNo) + '</b></div>' +
@@ -1600,15 +1626,7 @@ function showInstant(data, sent) {
   document.getElementById('btnCloseInstant').addEventListener('click', closeOrder);
   var up = document.getElementById('btnUpgrade');
   if (up) up.addEventListener('click', function () { openOrder('월 무인 구독 (29,000원/월)'); });
-  var re = document.getElementById('btnResend');
-  if (re) re.addEventListener('click', function () {
-    re.disabled = true;
-    re.textContent = '다시 보내는 중...';
-    sendOrder(data, function (ok) {
-      if (ok) { showInstant(data, true); }
-      else { re.disabled = false; re.textContent = '접수 다시 보내기 (실패 · 잠시 후 다시)'; }
-    });
-  });
+  setOrderStatus(sent);
 }
 
 function todayStr() {
