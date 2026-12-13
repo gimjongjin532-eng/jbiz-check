@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>FormSubmit payload 진단(임시)</title>
+<style>body{font-family:system-ui;padding:16px;font-size:13px}pre{background:#f4f6f9;padding:10px;white-space:pre-wrap;word-break:break-all}</style>
+</head><body>
+<h3>FormSubmit /ajax/ payload 진단 (임시)</h3>
+<pre id="out">대기…</pre>
+<script>
+var OUT = document.getElementById('out');
+function log(s) { OUT.textContent += '\n' + s; }
+var FULL = {
+  _subject: '[J-BIZ 진단] 요청 본문 진단',
+  _template: 'table',
+  _captcha: 'false',
+  _replyto: 'whdwls231@naver.com',
+  'form-name': 'jbiz-order',
+  plan: '월 무인 구독 (29,000원/월)',
+  payMethod: '계좌이체',
+  companyName: '제이비즈파트너스',
+  bizType: '정부지원사업·인증·체납구제 통합',
+  bizNo: '405-59-00765',
+  years: '3~7년',
+  staff: '1~4명',
+  rev: '1억~10억 원',
+  tags: 'tax',
+  item: 'AI 자동화 개발',
+  hope: '혁신바우처 + 중진공 정책자금',
+  reason: '부가세 800만원 체납, 납부기한 연장 먼저 필요',
+  payerName: '김종진',
+  customerEmail: 'whdwls231@naver.com'
+};
+var LITE = { _subject: '[J-BIZ 진단] 최소 본문 진단', _captcha: 'false', companyName: '제이비즈파트너스', customerEmail: 'whdwls231@naver.com' };
+function probe(name, body) {
+  log('--- ' + name + ' 시작 ' + new Date().toLocaleTimeString());
+  var t0 = Date.now();
+  return fetch('https://formsubmit.co/ajax/gimjongjin532@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function (res) {
+    return res.text().then(function (t) {
+      log(name + ' → status:' + res.status + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + 's) body:' + t.slice(0, 220));
+    });
+  }).catch(function (e) { log(name + ' → ERROR ' + e.name + ': ' + e.message + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + 's)'); });
+}
+function start() {
+  OUT.textContent = '시작 ' + new Date().toLocaleTimeString();
+  probe('V1 전체 payload', FULL).then(function () { return probe('V2 최소 payload', LITE); })
+    .then(function () { log('=== 끝 ==='); });
+}
+setTimeout(start, 2000);
+</script>
+</body></html>
