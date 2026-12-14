@@ -1848,13 +1848,16 @@ function docVal(d) {
   for (k in STAFF_LABEL) { if (STAFF_LABEL[k] === d.staff) staffKey = Number(k); }
   for (k in YEARS_LABEL) { if (YEARS_LABEL[k] === d.years) yearsKey = Number(k); }
   var top = d.top || [];
+  var bizTop = top.filter(function (p) { return p.cat !== 'tax'; });
+  if (!bizTop.length) bizTop = top;
   var lab = staffKey >= 7;                       /* 5~9명 · 10명 이상 → 기업부설연구소 규모 */
   var tax = d.tags.indexOf('tax') !== -1;
   return {
     payer: payer,
     item: item,
     top: top,
-    topName: top.length ? top[0].name : (d.hope && d.hope !== '진단 결과 전체' ? d.hope : '정책자금 융자'),
+    bizTop: bizTop,
+    topName: (d.hope && d.hope !== '진단 결과 전체') ? d.hope : (bizTop.length ? bizTop[0].name : '정책자금 융자'),
     topNames: top.length ? top.map(function (p) { return p.name; }) : [d.hope || '정책자금'],
     lab: lab,
     labName: d.company + (lab ? ' 기업부설연구소' : ' 연구개발전담부서'),
@@ -1985,8 +1988,8 @@ function docBodyPsst(d, v) {
     ], ['28%', '24%', '34%', '14%']);
 
   var apply = dForm([
-    ['신청 사업(1순위)', esc(v.topName) + (v.top.length && v.top[0].cond ? '<br><span class="fine">' + esc(v.top[0].cond) + '</span>' : '')],
-    ['신청 사업(2·3순위)', v.top.length > 1 ? v.top.slice(1).map(function (p) { return esc(p.name); }).join(' / ') : '—'],
+    ['신청 사업(1순위)', esc(v.topName) + (v.bizTop.length && v.bizTop[0].cond ? '<br><span class="fine">' + esc(v.bizTop[0].cond) + '</span>' : '')],
+    ['신청 사업(2·3순위)', v.bizTop.length > 1 ? v.bizTop.slice(1).map(function (p) { return esc(p.name); }).join(' / ') : '—'],
     ['신청 금액', '금 ○○,○○○,○○○원 (정책자금)'],
     ['자금 용도', '☐ 시설자금　☑ 운전자금　☐ 시설+운전'],
     ['희망 상환 조건', '○년 균등분할 (거치 ○년) · 금리 ○% 수준'],
