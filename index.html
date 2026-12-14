@@ -541,26 +541,6 @@
   </footer>
 </div>
 
-<form name="jbiz-order" method="POST" action="https://formsubmit.co/gimjongjin532@gmail.com" hidden>
-  <input type="hidden" name="_subject" value="[J-BIZ 무인결제 접수] 새 주문이 들어왔습니다">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="text" name="_honey">
-  <input type="text" name="plan">
-  <input type="text" name="payMethod">
-  <input type="text" name="companyName">
-  <input type="text" name="bizType">
-  <input type="text" name="bizNo">
-  <input type="text" name="years">
-  <input type="text" name="staff">
-  <input type="text" name="rev">
-  <input type="text" name="tags">
-  <input type="text" name="item">
-  <input type="text" name="hope">
-  <input type="text" name="reason">
-  <input type="text" name="payerName">
-  <input type="email" name="customerEmail">
-</form>
 
 <div class="modal-backdrop hidden" id="payModal">
   <div class="modal">
@@ -1512,15 +1492,16 @@ function setOrderStatus(state) {
   }
 }
 
-var ORDER_ENDPOINT = 'https://formsubmit.co/ajax/gimjongjin532@gmail.com';
+// Web3Forms (무료 월 250건) — 엑세스 키는 공개 클라이언트 키다.
+var ORDER_ENDPOINT = 'https://api.web3forms.com/submit';
+var ORDER_ACCESS_KEY = 'd814fae1-a414-414e-a20e-47cb885bca30';
 
 function sendOrder(data, cb) {
   var body = {
-    _subject: '[J-BIZ 무인결제 접수] ' + data.plan + ' · ' + data.company,
-    _template: 'table',
-    _captcha: 'false',
-    _replyto: data.email,
-    'form-name': 'jbiz-order',
+    access_key: ORDER_ACCESS_KEY,
+    subject: '[J-BIZ 무인결제 접수] ' + data.plan + ' · ' + data.company,
+    from_name: 'J-BIZ 무인결제',
+    replyto: data.email,
     plan: data.plan,
     payMethod: '계좌이체',
     companyName: data.company,
@@ -1538,7 +1519,7 @@ function sendOrder(data, cb) {
   };
 
   var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  var timer = controller ? setTimeout(function () { controller.abort(); }, 150000) : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
   var finish = function (ok) {
     if (timer) clearTimeout(timer);
     cb(ok);
@@ -1551,9 +1532,9 @@ function sendOrder(data, cb) {
     signal: controller ? controller.signal : undefined
   }).then(function (res) {
     return res.json().then(function (json) {
-      // FormSubmit은 실패도 HTTP 200 + { success: "false" } 로 돌려준다.
-      // success는 문자열 "true"이므로 반드시 명시적으로 비교한다.
-      finish(!!res && res.ok && !!json && String(json.success) === 'true');
+      // Web3Forms는 성공일 때만 HTTP 200 + { success: true } 를 돌려준다.
+      // 실패(스팸 차단·키 오류 등)도 HTTP 200 + success:false 일 수 있어 값을 직접 비교한다.
+      finish(!!res && res.ok && !!json && json.success === true);
     }, function () {
       finish(false);
     });
