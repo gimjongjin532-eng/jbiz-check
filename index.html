@@ -527,7 +527,7 @@
     </div>
 
     <div class="cert-card hidden" id="certCard">
-      <div class="cc-head">🏅 보유 인증 자동 감지 <i id="certSrc">공공데이터 대조</i></div>
+      <div class="cc-head"><span id="certHead">🏅 보유 인증 자동 감지</span> <i id="certSrc">공공데이터 대조</i></div>
       <div class="cc-company hidden" id="certCompany"></div>
       <div class="cc-chips" id="certChips"></div>
       <div class="cc-warn hidden" id="certWarn"></div>
@@ -2060,6 +2060,8 @@ function certRender() {
   if ((!hasBno && !own.length) || (hasBno && !certState.res && !certState.busy)) { card.classList.add('hidden'); return; }
   card.classList.remove('hidden');
   var src = document.getElementById('certSrc');
+  var head = document.getElementById('certHead');
+  if (head) head.textContent = hasBno ? '🏅 보유 인증 자동 감지' : '🏅 보유 인증 직접 체크';
   var comp = document.getElementById('certCompany');
   var chips = document.getElementById('certChips');
   var warn = document.getElementById('certWarn');
