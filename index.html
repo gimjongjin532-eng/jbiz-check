@@ -327,6 +327,23 @@
   .cert-card .cc-empty { margin-top: 10px; font-size: 13.5px; font-weight: 900; color: var(--ink); }
   .cert-card .cc-empty span { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--ink-muted); }
   .cert-card .cc-foot { margin-top: 9px; font-size: 11px; font-weight: 700; color: #9AA3AD; line-height: 1.4; }
+
+  /* 연구소·ISO 직접 체크 */
+  .own-block { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #D7E3F4; }
+  .own-label { font-size: 12.5px; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+  .own-label small { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
+  .own-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .own-chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--border); background: #fff; border-radius: 999px; padding: 8px 13px 8px 9px; font-family: inherit; font-size: 12.5px; font-weight: 800; color: #4E5968; cursor: pointer; line-height: 1.2; text-align: left; -webkit-tap-highlight-color: transparent; transition: border-color .15s, background .15s, color .15s; }
+  .own-chip .own-box { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #C4CDD6; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 900; color: transparent; flex-shrink: 0; transition: border-color .15s, background .15s, color .15s; }
+  .own-chip.on { border-color: var(--blue); background: #EDF4FF; color: var(--blue-dark); }
+  .own-chip.on .own-box { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .own-note { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
+
+  /* 결과 카드: 직접 체크한 연구소·ISO */
+  .cert-card .cc-own { margin-top: 10px; }
+  .cert-card .cc-own-item { border-top: 1px dashed #DCE7F6; padding-top: 10px; margin-top: 10px; }
+  .cert-card .cc-own-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .cert-card .cc-own-warn { margin-top: 7px; font-size: 12.5px; font-weight: 800; color: var(--warn); line-height: 1.45; word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -353,6 +370,14 @@
         <input id="bizNmInput" class="input-box" type="text" maxlength="40" placeholder="회사명(상호) 예: 제이비즈파트너스">
       </div>
       <div class="cert-quick" id="certQuick"></div>
+      <div class="own-block">
+        <div class="own-label">보유 중이면 체크해 주세요 <small>(선택)</small></div>
+        <div class="own-chips">
+          <button type="button" class="own-chip" data-own="lab" aria-pressed="false"><span class="own-box">✓</span>🔬 기업부설연구소·전담부서 있음</button>
+          <button type="button" class="own-chip" data-own="iso" aria-pressed="false"><span class="own-box">✓</span>🌐 ISO 인증 있음 (9001·14001 등)</button>
+        </div>
+        <div class="own-note">연구소·ISO는 공개 API가 없어 직접 체크해 주시면 사후관리 일정까지 함께 챙겨드려요.</div>
+      </div>
     </div>
     <div class="step-icon">🏢</div>
     <h1>사업을 시작하셨나요?<br>얼마나 되셨나요?</h1>
@@ -506,6 +531,7 @@
       <div class="cc-company hidden" id="certCompany"></div>
       <div class="cc-chips" id="certChips"></div>
       <div class="cc-warn hidden" id="certWarn"></div>
+      <div class="cc-own hidden" id="certOwn"></div>
       <div class="cc-empty hidden" id="certEmpty">현재 등록된 국가인증 없음<span>신규 취득을 추천드려요. 아래 맞춤 사업에서 취득 절차까지 확인할 수 있어요.</span></div>
       <div class="cc-foot" id="certFoot"></div>
     </div>
@@ -1886,6 +1912,24 @@ var JBIZ_PROXY = 'https://script.google.com/macros/s/AKfycbzhzqk2zW9Vu0wzUb1SRTy
 var CERT_VTYPE = { T: '벤처투자', R: '연구개발', I: '혁신성장', P: '예비벤처' };
 var certState = { bno: '', nm: '', busy: false, res: null, err: '' };
 var certTimer = null;
+/* 연구소·ISO는 공개 API가 없어 직접 체크로 받는다 */
+var OWN_META = {
+  lab: { label: '🔬 기업부설연구소·전담부서', warn: '⚠️ 매년 4월 의무조사표 신고 · 연구노트 세무관리 필요' },
+  iso: { label: '🌐 ISO 인증', warn: '⚠️ 매년 1회 사후심사 필수 (미수검 시 인증 정지)' }
+};
+var ownFlags = { lab: false, iso: false };
+function ownList() {
+  var out = [];
+  if (ownFlags.lab) out.push('lab');
+  if (ownFlags.iso) out.push('iso');
+  return out;
+}
+function ownBoxHtml(own) {
+  return own.map(function (k) {
+    return '<div class="cc-own-item"><span class="cert-chip">' + esc(OWN_META[k].label) + '</span>' +
+      '<div class="cc-own-warn">' + esc(OWN_META[k].warn) + '</div></div>';
+  }).join('');
+}
 
 function certDigits(v) { return String(v || '').replace(/\D/g, '').slice(0, 10); }
 function certFmt(v) {
@@ -2000,32 +2044,40 @@ function certRender() {
       var items = certItems(certState.res);
       var nts = certState.res.nts;
       var line = nts ? ('국세청 확인: <b>' + esc(nts.status || '') + '</b>' + (nts.taxType ? ' · ' + esc(nts.taxType) : '')) : '';
+      var own = ownList();
       quick.innerHTML = (items.length ? certChipsHtml(items) : '') +
         (line ? '<div class="cq-err">' + line + '</div>' : '') +
-        (!items.length ? '<div class="cq-err">현재 등록된 국가인증 없음 (신규 취득 추천)</div>' : '');
+        (!items.length && !own.length ? '<div class="cq-err">현재 등록된 국가인증 없음 (신규 취득 추천)</div>' : '') +
+        (own.length ? '<div class="cq-err">체크하신 연구소·ISO는 결과 화면에 함께 표시돼요.</div>' : '');
     } else if (certState.err) {
       quick.innerHTML = '<div class="cq-err">자동 확인이 지금은 어려워요. 번호를 다시 확인하시거나 잠시 후 [자동 확인]을 눌러주세요.</div>';
     }
   }
   var card = document.getElementById('certCard');
   if (!card) return;
-  if (!bno || bno.length !== 10 || (!certState.res && !certState.busy)) { card.classList.add('hidden'); return; }
+  var own = ownList();
+  var hasBno = !!(bno && bno.length === 10);
+  if ((!hasBno && !own.length) || (hasBno && !certState.res && !certState.busy)) { card.classList.add('hidden'); return; }
   card.classList.remove('hidden');
   var src = document.getElementById('certSrc');
   var comp = document.getElementById('certCompany');
   var chips = document.getElementById('certChips');
   var warn = document.getElementById('certWarn');
+  var ownBox = document.getElementById('certOwn');
   var empty = document.getElementById('certEmpty');
   var foot = document.getElementById('certFoot');
-  if (certState.busy) {
+  if (hasBno && certState.busy) {
     src.textContent = '조회 중…';
     comp.classList.add('hidden');
     chips.innerHTML = '<span class="cert-chip">공공데이터 조회 중…</span>';
     warn.classList.add('hidden'); empty.classList.add('hidden'); foot.textContent = '';
+    ownBox.innerHTML = ownBoxHtml(own);
+    if (own.length) ownBox.classList.remove('hidden'); else ownBox.classList.add('hidden');
     return;
   }
-  var r = certState.res, items = certItems(r), nts = r.nts;
-  src.textContent = '국세청·SMPP 실시간 · 명단 대조';
+  var r = certState.res || { bno: '', nm: '', nts: null, live: [], local: [], err: '' };
+  var items = certItems(r), nts = r.nts;
+  src.textContent = hasBno ? '국세청·SMPP 실시간 · 명단 대조' : '직접 체크';
   var bits = [];
   if (nts) bits.push('국세청: ' + (nts.status || '확인') + (nts.taxType ? ' · ' + nts.taxType : ''));
   if (r.nm) bits.push('상호: ' + r.nm);
@@ -2042,9 +2094,16 @@ function certRender() {
     }).join(', ');
     warn.classList.remove('hidden');
   } else warn.classList.add('hidden');
-  if (items.length) empty.classList.add('hidden'); else empty.classList.remove('hidden');
-  if (r.err) foot.textContent = '실시간 인증서 조회가 일시적으로 지연되고 있어 명단 기준으로만 표시됩니다.';
-  else foot.textContent = '출처: 국세청 사업자상태·공공구매종합정보망 인증서는 실시간 조회, 이노비즈·메인비즈는 사업자번호 대조, 벤처기업은 상호(회사명) 대조입니다.';
+  if (items.length || own.length) empty.classList.add('hidden'); else empty.classList.remove('hidden');
+  ownBox.innerHTML = ownBoxHtml(own);
+  if (own.length) ownBox.classList.remove('hidden'); else ownBox.classList.add('hidden');
+  if (!hasBno) {
+    foot.textContent = '연구소·전담부서와 ISO 인증은 공개 조회 API가 없어 직접 체크한 내용으로 안내드려요. 인증서 원문의 만료일을 함께 확인해 주세요.';
+  } else {
+    var base = r.err ? '실시간 인증서 조회가 일시적으로 지연되고 있어 명단 기준으로만 표시됩니다.'
+      : '출처: 국세청 사업자상태·공공구매종합정보망 인증서는 실시간 조회, 이노비즈·메인비즈는 사업자번호 대조, 벤처기업은 상호(회사명) 대조입니다.';
+    foot.textContent = base + (own.length ? ' 연구소·ISO는 직접 체크 반영입니다.' : '');
+  }
 }
 
 function certRun(force) {
@@ -2094,6 +2153,16 @@ function certRun(force) {
     });
     var nm = document.getElementById('bizNmInput');
     if (nm) nm.addEventListener('change', function () { certRun(true); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-own]'), function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-own');
+        if (!OWN_META[k]) return;
+        ownFlags[k] = !ownFlags[k];
+        b.classList.toggle('on', ownFlags[k]);
+        b.setAttribute('aria-pressed', ownFlags[k] ? 'true' : 'false');
+        certRender();
+      });
+    });
   });
 })();
 
