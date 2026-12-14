@@ -191,6 +191,47 @@
     font-size: 15px; line-height: 1.65; margin: 12px 0;
   }
   .redpen { background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 13px 14px; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  /* 공식 양식 4종 초안 미리보기 (결과 화면) */
+  .dp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .dp-pill { font-size: 11.5px; font-weight: 900; color: #fff; background: var(--blue-dark); padding: 4px 10px; border-radius: 999px; }
+  .dp-pct { font-size: 21px; font-weight: 900; color: var(--blue-dark); line-height: 1; }
+  .dp-bar { height: 8px; background: #E5E8EB; border-radius: 999px; overflow: hidden; margin: 9px 0; }
+  .dp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #3182F6, #1B64DA); border-radius: 999px; }
+  .dp-cap { font-size: 13.5px; font-weight: 700; color: #4E5968; line-height: 1.5; word-break: keep-all; }
+  .dp-cap b { color: var(--blue-dark); }
+  .dp-list { display: grid; gap: 6px; margin: 12px 0; }
+  .dp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 800; }
+  .dp-row .dp-nm { min-width: 0; }
+  .dp-row .dp-nm span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 1px; }
+  .dp-row .dp-v { flex-shrink: 0; font-size: 11.5px; font-weight: 900; color: var(--blue-dark); background: var(--blue-soft); padding: 3px 8px; border-radius: 999px; }
+  .dp-row.opt .dp-v { color: #6B7684; background: #F2F4F6; }
+  .dp-paper { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .dp-paper-h { font-size: 11.5px; font-weight: 900; color: #8B95A1; letter-spacing: 0.2px; margin-bottom: 8px; }
+  .dp-line { font-size: 13px; line-height: 1.55; color: #191F28; margin-bottom: 8px; word-break: keep-all; }
+  .dp-line b { display: block; font-size: 12px; color: var(--blue-dark); margin-bottom: 1px; }
+  .dp-lock { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding: 9px 10px; border-radius: 9px; background: var(--surface-sub); }
+  .dp-lock span { font-size: 12.5px; font-weight: 800; color: #6B7684; filter: blur(3.2px); user-select: none; }
+  .dp-lock i { font-style: normal; font-size: 10.5px; font-weight: 900; color: #8B95A1; white-space: nowrap; }
+
+  /* 공식 양식 제출서류 패키지 (즉시 수령 화면) */
+  .doc-note { font-size: 12.5px; color: var(--ink-muted); font-weight: 700; line-height: 1.5; margin: 7px 0 12px; word-break: keep-all; }
+  .doc-item { border: 1.5px solid #DBEAFE; background: #fff; border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; }
+  .di-top { display: flex; gap: 8px; align-items: flex-start; }
+  .di-no { width: 21px; height: 21px; border-radius: 7px; background: var(--blue-soft); color: var(--blue-dark); font-size: 11.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .di-name { font-size: 13px; font-weight: 900; line-height: 1.4; min-width: 0; flex: 1; }
+  .di-src { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; }
+  .di-fill { font-size: 10.5px; font-weight: 900; color: var(--blue-dark); background: var(--blue-soft); padding: 3px 7px; border-radius: 999px; flex-shrink: 0; }
+  .di-fill.opt { color: #6B7684; background: #F2F4F6; }
+  .di-act { display: flex; gap: 6px; margin-top: 9px; }
+  .di-btn { flex: 1; font-family: inherit; font-size: 12px; font-weight: 900; padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border); background: #fff; color: var(--ink); cursor: pointer; }
+  .di-btn.primary { border-color: var(--blue); color: var(--blue-dark); background: var(--blue-soft); }
+  .doc-prev { margin: 10px 0 4px; }
+  .dp-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 7px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .dp-tabs::-webkit-scrollbar { display: none; }
+  .dp-tab { flex: 0 0 auto; font-family: inherit; font-size: 11.5px; font-weight: 900; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink-muted); cursor: pointer; white-space: nowrap; }
+  .dp-tab.active { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+  .dp-frame-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #fff; }
+  .dp-frame { width: 100%; height: 440px; border: 0; display: block; background: #fff; }
   .plan-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
   .plan { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 18px; }
   .plan.best { border: 2px solid var(--blue); box-shadow: 0 6px 20px rgba(49,130,246,0.12); }
@@ -1280,6 +1321,38 @@ function setResultTab(tab) {
   document.getElementById('paneLive').classList.toggle('hidden', isMatch);
 }
 
+function draftPreviewHtml(itemText) {
+  var item = itemText || '자체 기술 기반 제품·서비스';
+  var co = '';
+  var nmEl = document.getElementById('bizNmInput');
+  if (nmEl && nmEl.value.trim()) co = nmEl.value.trim();
+
+  var list = [
+    ['1', '사업계획서 (PSST 표준)', '문제인식 → 실현가능성 → 성장전략 → 팀 → 자금조달', '85%', true],
+    ['2', '연구소·전담부서 신청서', 'KOITA 별지 제1~4호서식 · rnd.or.kr 입력 순서', '80%', true],
+    ['3', '이노비즈·메인비즈 답변서', '문항별 답변 초안 + 자가 점수표', '75%', true],
+    ['4', '체납 사유서 (선택)', flags.tax ? '납부기한 연장·압류 유예 포함' : '세금 체납 선택 시 포함', flags.tax ? '70%' : '선택', !!flags.tax]
+  ].map(function (r) {
+    return '<div class="dp-row' + (r[4] ? '' : ' opt') + '">' +
+      '<div class="dp-nm">' + r[0] + '. ' + esc(r[1]) + '<span>' + esc(r[2]) + '</span></div>' +
+      '<span class="dp-v">' + esc(r[3]) + '</span></div>';
+  }).join('');
+
+  return '<div class="dp-top"><span class="dp-pill">공식 양식 기준</span><span class="dp-pct">80%</span></div>' +
+    '<div class="dp-bar"><i style="width:80%"></i></div>' +
+    '<div class="dp-cap">공식 PSST 사업계획서 · KOITA 전담부서 · 이노/메인비즈 양식 기준 <b>80% 자동 작성됨</b></div>' +
+    '<div class="dp-list">' + list + '</div>' +
+    '<div class="dp-paper">' +
+      '<div class="dp-paper-h">' + esc(co ? co + ' · ' : '') + '사업계획서 1장 미리보기</div>' +
+      '<div class="dp-line"><b>1. 문제인식 (Problem)</b>「' + esc(item) + '」 영역은 소수 인력의 반복 수작업으로 처리 지연과 오류가 누적되는 구조입니다. 대형 솔루션은 초기 구축비 부담으로 중소 사업자가 적용하기 어렵습니다.</div>' +
+      '<div class="dp-line"><b>3. 성장전략 (Scale-Up)</b>건당 판매 + 반복 계약(구독·유지보수) 구조로 1~3차년도 매출·고용 로드맵 표를 채웠습니다.</div>' +
+      '<div class="dp-lock"><span>2. 실현가능성 · 사업비 집행계획 표</span><i>🔒 초안 전체</i></div>' +
+      '<div class="dp-lock"><span>4. 팀구성 · 5. 자금소요 및 조달계획</span><i>🔒 초안 전체</i></div>' +
+      '<div class="dp-lock"><span>KOITA 개요서 · 인력·기자재 현황표</span><i>🔒 초안 전체</i></div>' +
+    '</div>' +
+    '<div class="doc-note" style="margin:10px 0 0;color:#4E5968;">아래 서류 받기에서 4종 통합 또는 1종씩 내려받아 ○○ 자리만 채우면 제출본이 됩니다.</div>';
+}
+
 function renderResult(res, itemText, foundRisks) {
   lastResObj = res;
   activeCatFilter = '';
@@ -1305,9 +1378,7 @@ function renderResult(res, itemText, foundRisks) {
   renderLiveNotices();
   renderCatCards();
 
-  document.getElementById('liveDraftText').innerHTML =
-    '<strong>[자동 생성 과제명]</strong><br>' + esc(itemText) + ' 기반 사업화 및 지원사업 신청<br><br>' +
-    '<strong>[1. 추진 배경]</strong><br>기존 수작업·범용 방식 대비 ' + esc(itemText) + ' 영역의 정확도와 처리 속도를 정량적으로 개선하고 자체 표준 프로세스를 내재화함.';
+  document.getElementById('liveDraftText').innerHTML = draftPreviewHtml(itemText);
 
   var riskBox = document.getElementById('riskBox');
   if (foundRisks.length) {
@@ -1531,6 +1602,7 @@ function submitOrder() {
     tags: activeTags,
     tagText: activeTags.length ? activeTags.map(function (k) { return FLAG_LABEL[k] || k; }).join(', ') : '해당 없음',
     top: (lastResult && lastResult.top ? lastResult.top : []).slice(0, 3),
+    own: (typeof ownList === 'function' ? ownList() : []),
     date: todayStr()
   };
   lastOrder = data;
@@ -1650,6 +1722,22 @@ function showInstant(data, sent) {
 
   var warnHtml = '';
 
+  var isTaxTag = data.tags.indexOf('tax') !== -1;
+  var docRowsHtml = DOC_PARTS.map(function (p) {
+    var inc = (p.id !== 'tax' || isTaxTag);
+    return '<div class="doc-item">' +
+      '<div class="di-top"><span class="di-no">' + p.no + '</span>' +
+        '<div class="di-name">' + esc(p.name) +
+          '<span class="di-src">' + esc(p.src) + ' · 자동 작성 ' + p.fill + '%</span></div>' +
+        '<span class="di-fill' + (inc ? '' : ' opt') + '">' + (inc ? '포함' : '선택') + '</span>' +
+      '</div>' +
+      '<div class="di-act">' +
+        '<button type="button" class="di-btn" data-doc="' + p.id + '">화면에서 미리보기</button>' +
+        '<button type="button" class="di-btn primary" data-doc-dl="' + p.id + '">.doc 받기</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
   var taxRow = data.tags.indexOf('tax') !== -1
     ? '<div class="recv-row"><span>체납 사유서</span><b>납부기한 연장·압류 유예 사유서 초안 포함</b></div>' : '';
 
@@ -1670,9 +1758,15 @@ function showInstant(data, sent) {
       '<div class="recv-row"><span>받으실 이메일</span><b>' + esc(data.email) + '</b></div>' +
       taxRow +
     '</div>' +
-    '<div class="recv-h">📄 맞춤 제출서류 초안 (.doc)</div>' +
-    '<button type="button" class="cta" id="btnDoc" style="margin-top:0;">제출서류 초안 .doc 바로 다운로드</button>' +
-    '<div class="doc-note">회사명·업력·매출·선택 상황·TOP 3 지원사업이 반영된 초안입니다. Word·한글에서 바로 열어 수정하세요.</div>' +
+    '<div class="recv-h">📄 공식 양식 기반 제출서류 4종 (.doc)</div>' +
+    '<button type="button" class="cta" id="btnDoc" style="margin-top:0;">공식 양식 4종 통합 .doc 받기</button>' +
+    '<div class="doc-note">공식 서식의 항목·순서 그대로, 회사명·사업자등록번호·업력·매출·TOP 3 사업이 채워진 초안입니다. Word·한글에서 ○○ 자리만 채우면 제출본이 됩니다.</div>' +
+    '<div class="doc-pkg">' + docRowsHtml + '</div>' +
+    '<div class="doc-prev hidden" id="docPrevBox">' +
+      '<div class="dp-tabs" id="docPrevTabs">' + docPrevTabsHtml(data) + '</div>' +
+      '<div class="dp-frame-wrap"><iframe id="docPrevFrame" class="dp-frame" title="제출서류 미리보기"></iframe></div>' +
+      '<div class="doc-note" style="margin:8px 0 0;">미리보기는 화면 폭에 맞춘 모습입니다. 실제 파일은 A4 서식으로 열립니다.</div>' +
+    '</div>' +
     '<div class="recv-h">📚 그림 가이드 PDF ' + (paid ? '6종 전체' : '1종 즉시 · 5종 잠금') + '</div>' +
     guidesHtml + upgradeHtml +
     '<div class="recv-h">🧾 필수 서류 5종 발급처 ' + (paid ? '(전체 열림)' : '(잠금)') + '</div>' +
@@ -1683,7 +1777,20 @@ function showInstant(data, sent) {
   document.getElementById('instantView').classList.remove('hidden');
   document.getElementById('payModal').querySelector('.modal').scrollTop = 0;
 
-  document.getElementById('btnDoc').addEventListener('click', function () { downloadDoc(data); });
+  document.getElementById('btnDoc').addEventListener('click', function () { downloadDoc(data, 'all'); });
+  Array.prototype.forEach.call(document.querySelectorAll('#instantView [data-doc]'), function (b) {
+    b.addEventListener('click', function () {
+      var box = document.getElementById('docPrevBox');
+      if (box) box.classList.remove('hidden');
+      openDocPreview(data, b.getAttribute('data-doc'));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#instantView [data-doc-dl]'), function (b) {
+    b.addEventListener('click', function () { downloadDoc(data, b.getAttribute('data-doc-dl')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#docPrevTabs [data-doc-tab]'), function (t) {
+    t.addEventListener('click', function () { openDocPreview(data, t.getAttribute('data-doc-tab')); });
+  });
   document.getElementById('btnCloseInstant').addEventListener('click', closeOrder);
   var up = document.getElementById('btnUpgrade');
   if (up) up.addEventListener('click', function () { openOrder('월 무인 구독 (29,000원/월)'); });
@@ -1700,99 +1807,727 @@ function docSafeName(s) {
   return String(s).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_').slice(0, 40) || 'J-BIZ';
 }
 
-function buildDocHtml(d) {
+/* =========================================================
+   제출서류 4종 — 공식 서식 기반 자동 작성 (2026.12)
+   1) 정책자금·정부지원사업 사업계획서 (표준 PSST)
+   2) 기업부설연구소·연구개발전담부서 인정 신청서 (KOITA, rnd.or.kr)
+   3) 이노비즈·메인비즈 자가진단 답변서 (기술·경영진단 평가표)
+   4) 납부기한등 연장·압류·매각 유예 신청서 (국세징수법 시행규칙 별지 제14호·제91호)
+   ========================================================= */
+var DOC_PARTS = [
+  { id: 'psst', no: 1, tag: '정책자금·정부지원사업', name: '사업계획서 (표준 PSST 양식)',
+    src: '문제인식(P)·실현가능성(S)·성장전략(S)·팀구성(T)·자금소요 및 조달계획',
+    short: '사업계획서(PSST)', fill: 85 },
+  { id: 'koita', no: 2, tag: '기업인증 · 연구조직', name: '기업부설연구소·연구개발전담부서 인정 신청서',
+    src: 'rnd.or.kr 신규신고 입력 순서 · 별지 제1~4호서식',
+    short: '연구소·전담부서', fill: 80 },
+  { id: 'inno', no: 3, tag: '기업인증 · 혁신형', name: '이노비즈·메인비즈 자가진단 답변서',
+    src: '이노비즈 기술·경영진단 평가표(1,000점) · 메인비즈 평가지표(1,000점)',
+    short: '이노·메인비즈', fill: 75 },
+  { id: 'tax', no: 4, tag: '세금체납 구제', name: '납부기한등 연장·압류매각 유예 신청서(사유서)',
+    src: '국세징수법 시행규칙 별지 제14호서식 · 별지 제91호서식',
+    short: '체납 사유서', fill: 70 }
+];
+
+function docPart(id) {
+  var out = null;
+  DOC_PARTS.forEach(function (p) { if (p.id === id) out = p; });
+  return out;
+}
+
+function docPartsFor(d) {
   var isTax = d.tags.indexOf('tax') !== -1;
-  var top = (d.top && d.top.length) ? d.top : [];
-  var topRows = top.length ? top.map(function (p, i) {
-    return '<tr>' +
-      '<td style="width:7%;text-align:center;">' + (i + 1) + '</td>' +
-      '<td><b>' + esc(p.name) + '</b><br><span style="color:#4E5968;">' + esc(p.cond) + '</span>' +
-        '<br><span style="color:#6B7684;font-size:9pt;">필요 서류: ' + esc(p.docs) + '<br>반려 위험: ' + esc(p.fail) + '</span></td>' +
-      '<td style="width:22%;">' + esc(p.cap) + '</td>' +
-      '</tr>';
-  }).join('') : '<tr><td colspan="3">진단 결과가 없습니다. 사이트에서 5단계 진단을 먼저 완료해 주세요.</td></tr>';
+  return DOC_PARTS.filter(function (p) { return p.id !== 'tax' || isTax; });
+}
 
-  var docList = REQUIRED_DOCS.map(function (x) {
-    return '<li>☐ ' + esc(x.name) + ' — ' + esc(x.where) + ' (' + esc(x.url) + ')</li>';
-  }).join('');
+/* 입력값에서 문서에 바로 쓰는 파생값 */
+function docVal(d) {
+  var payer = (d.payer && d.payer !== '미입력') ? d.payer : '○○○';
+  var item = d.item || '자체 기술 기반 제품·서비스 고도화';
+  var staffKey = 0, yearsKey = 0, k;
+  for (k in STAFF_LABEL) { if (STAFF_LABEL[k] === d.staff) staffKey = Number(k); }
+  for (k in YEARS_LABEL) { if (YEARS_LABEL[k] === d.years) yearsKey = Number(k); }
+  var top = d.top || [];
+  var lab = staffKey >= 7;                       /* 5~9명 · 10명 이상 → 기업부설연구소 규모 */
+  var tax = d.tags.indexOf('tax') !== -1;
+  return {
+    payer: payer,
+    item: item,
+    top: top,
+    topName: top.length ? top[0].name : (d.hope && d.hope !== '진단 결과 전체' ? d.hope : '정책자금 융자'),
+    topNames: top.length ? top.map(function (p) { return p.name; }) : [d.hope || '정책자금'],
+    lab: lab,
+    labName: d.company + (lab ? ' 기업부설연구소' : ' 연구개발전담부서'),
+    labType: lab ? '기업부설연구소' : '연구개발전담부서',
+    staffKey: staffKey,
+    yearsKey: yearsKey,
+    tax: tax,
+    reason: (d.reason && d.reason.length) ? d.reason : '일시적 자금 경색으로 인한 납부 지연',
+    yTxt: yearsKey === 0 ? '예비창업 단계' : '업력 ' + d.years,
+    period: yearsKey === 0 ? '창업 준비 기간' : '업력 ' + d.years + ' 동안',
+    hasIp: d.tags.indexOf('patent') !== -1,
+    ownLab: !!(d.own && d.own.indexOf('lab') !== -1)
+  };
+}
 
-  var taxSection = isTax ? (
-    '<h2>3. 국세·지방세 납부기한 연장 및 압류·매각 유예 신청 사유서 (초안)</h2>' +
-    '<table>' +
-      '<tr><th style="width:24%;">신청인(상호)</th><td>' + esc(d.company) + '</td></tr>' +
-      '<tr><th>사업자등록번호</th><td>' + esc(d.bizNo) + '</td></tr>' +
-      '<tr><th>대표자</th><td>' + esc(d.payer === '미입력' ? '○○○' : d.payer) + '</td></tr>' +
-      '<tr><th>연락처·이메일</th><td>' + esc(d.email) + '</td></tr>' +
-    '</table>' +
-    '<p><b>1) 신청 취지</b><br>본 신청인은 아래 사유로 「국세징수법」 제13조에 따른 납부기한의 연장(분납)과 같은 법 제105조에 따른 압류·매각의 유예를 신청합니다. 지방세는 「지방세징수법」 제25조에 따른 징수유예·분할고지와 같은 법 제105조에 따른 체납처분 유예(압류·매각 유예) 절차를 함께 신청합니다.</p>' +
-    '<p><b>2) 체납 내역</b><br>· 체납 항목: 국세(부가가치세·법인세·소득세 등) 및 지방세(재산세·주민세 등)<br>· 체납 금액: ○○원 (홈택스·위택스에서 확인한 금액으로 확정)<br>· 체납 발생 시점: ○○년 ○○월</p>' +
-    '<p><b>3) 신청 사유 (해당 항목 체크)</b><br>' +
-      '☐ 재해·도난 등으로 재산에 심한 손실을 받은 경우<br>' +
-      '☐ 사업에 현저한 손실을 받은 경우 — 매출 감소율 ○○%, 주요 거래처 미수금 ○○원<br>' +
-      '☐ 사업이 중대한 위기에 처한 경우 — ' + esc(d.reason || '일시적 자금 경색으로 인한 납부 지연') + '<br>' +
-      '☐ 납부·체납액 징수유예 중이거나 그 유예가 끝난 뒤 2년이 지나지 않은 경우<br>' +
-      '☐ 위 사유에 준하는 사유 — ○○</p>' +
-    '<p><b>4) 소명 자료</b><br>· 부가가치세 과세표준증명, 최근 3개년 재무제표<br>· 매출 감소·미수금 증빙(거래처 확인서, 계약서, 세금계산서)<br>· 사업장 임대차계약서, 인건비 지출 내역<br>· 향후 수주·매출 예정 증빙(견적서, 발주서, 계약 예정서)</p>' +
-    '<p><b>5) 납부(분납) 계획</b><br>· 총 체납액 ○○원 중 즉시 납부 ○○원<br>· 잔액 ○○원은 ○○개월 분납 희망<br>· 월 납부 가능액 ○○원 (월 평균 매출·고정비 기준)</p>' +
-    '<p><b>6) 확인</b><br>위 기재 내용은 사실과 다르지 않으며, 허위 기재 시 「국세기본법」 등에 따른 불이익을 감수합니다.</p>' +
-    '<p>' + esc(d.date) + ' / 신청인(대표자): ' + esc(d.payer === '미입력' ? '○○○' : d.payer) + ' (인)</p>'
-  ) : (
-    '<h2>3. 세금 체납 관련 서류</h2>' +
-    '<p>진단 4단계에서 <b>세금 체납</b>을 선택하지 않아 사유서 초안은 포함되지 않았습니다. 체납·압류가 있다면 4단계에서 해당 항목을 선택하거나 ' + esc('whdwls231@naver.com') + ' 으로 알려주시면 사유서 초안을 추가로 보내드립니다.</p>'
-  );
+/* ---------- 공통 HTML 조각 ---------- */
+function dBr(s) { return esc(s).replace(/\n/g, '<br>'); }
 
-  return '<div>' +
-    '<h1>' + esc(d.company) + ' 지원사업 제출서류 초안</h1>' +
-    '<p class="meta">자동 생성일 ' + esc(d.date) + ' · J-BIZ (제이비즈파트너스) · 이 초안은 제출 전 확인용입니다.</p>' +
-    '<table>' +
-      '<tr><th style="width:24%;">회사명</th><td>' + esc(d.company) + '</td></tr>' +
-      '<tr><th>사업자등록번호</th><td>' + esc(d.bizNo) + '</td></tr>' +
-      '<tr><th>업력</th><td>' + esc(d.years) + '</td></tr>' +
-      '<tr><th>직원 수(대표 제외)</th><td>' + esc(d.staff) + '</td></tr>' +
-      '<tr><th>연 매출</th><td>' + esc(d.rev) + '</td></tr>' +
-      '<tr><th>주요 사업</th><td>' + esc(d.item) + '</td></tr>' +
-      '<tr><th>선택한 상황</th><td>' + esc(d.tagText) + '</td></tr>' +
-      '<tr><th>희망 신청 항목</th><td>' + esc(d.hope) + '</td></tr>' +
-      '<tr><th>신청 플랜</th><td>' + esc(d.plan) + '</td></tr>' +
-    '</table>' +
-    '<h2>1. 지금 조건에서 우선순위가 높은 지원사업 (TOP 3)</h2>' +
-    '<table><tr><th style="width:7%;">순위</th><th>사업명 · 신청 조건</th><th style="width:22%;">지원 규모</th></tr>' + topRows + '</table>' +
-    '<h2>2. 사업계획서 요약 초안</h2>' +
-    '<p><b>[과제명]</b> ' + esc(d.item) + ' 기반 사업화 및 지원사업 신청</p>' +
-    '<p><b>[1. 추진 배경]</b> 기존 수작업·범용 방식 대비 ' + esc(d.item) + ' 영역의 정확도와 처리 속도를 정량적으로 개선하고, 자체 표준 프로세스를 내재화하고자 합니다. 현재 ' + esc(d.years) + ' 업력, 직원 ' + esc(d.staff) + ', 연 매출 ' + esc(d.rev) + ' 규모로 사업을 운영하고 있으며, 이번 지원사업을 통해 개선 효과를 검증된 수치로 제시하겠습니다.</p>' +
-    '<p><b>[2. 목표]</b> 1년 내 ' + esc(d.item) + ' 기반 매출 ○○원 확보, 작업 처리 시간 ○○% 단축, 신규 고객 ○○개사 확보를 목표로 합니다.</p>' +
-    '<p><b>[3. 추진 내용]</b><br>1) 현재 공정·서비스의 병목 구간 진단 및 표준화<br>2) ' + esc(d.item) + ' 적용 범위 확대와 품질 지표 설정<br>3) 성과 측정(전후 비교 데이터) 및 고객 적용 사례 확보</p>' +
-    '<p><b>[4. 기대 효과]</b> 생산성 향상에 따른 매출 증대, 신규 고용 ○○명 창출, 지역 공급망과의 협업 확대를 기대합니다.</p>' +
-    '<p><b>[5. 보유 역량·차별성]</b> ' + esc(d.tagText) + ' 조건을 반영해 심사 시 가점이 가능한 항목(인증·특허·청년·여성·수출 등)을 우선 제시합니다.</p>' +
-    taxSection +
-    '<h2>4. 필요 서류 체크리스트</h2><ul>' + docList + '</ul>' +
-    '<h2>5. 반려 방지 체크 포인트</h2>' +
-    '<p>심사에서 감점·반려되기 쉬운 표현은 「마케팅, 홍보, 쇼핑몰, 외주, 디자인, 단순, 유통」 등입니다. 제출 전 아래처럼 바꿔 주세요.<br>' +
-      '· 단순 유통 → 기술 기반 판로 개척 및 물류 효율화<br>' +
-      '· 외주 개발 → 자체 수행 범위 ○○% 및 협업 구조 명시<br>' +
-      '· 마케팅·홍보 → 신규 고객 확보 및 성과 측정 체계 구축</p>' +
-    '<h2>6. 서비스·환불 안내</h2>' +
-    '<p>제이비즈파트너스 · 대표 김종진 · 사업자등록번호 405-59-00765<br>' +
-      '인천광역시 서해구 중봉대로 490, 청라더리브티아모 A동 611호<br>' +
-      '고객센터 010-4903-5309 · whdwls231@naver.com</p>' +
-    '<p>디지털 콘텐츠 특성상 맞춤 서류 생성·다운로드 개시 전에는 100% 환불되며, 개시 이후에는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항에 따라 청약철회가 제한됩니다.</p>' +
+function dForm(rows) {
+  return '<table>' + rows.map(function (r) {
+    return '<tr><th class="lb"' + (r[2] ? ' style="width:' + r[2] + '"' : '') + '>' + r[0] +
+      '</th><td' + (r[3] ? ' colspan="' + r[3] + '"' : '') + '>' + r[1] + '</td></tr>';
+  }).join('') + '</table>';
+}
+
+function dGrid(head, rows, widths, cls) {
+  var cg = '';
+  if (widths) {
+    cg = '<colgroup>' + widths.map(function (w) { return '<col style="width:' + w + '">'; }).join('') + '</colgroup>';
+  }
+  return '<table class="' + (cls || '') + '">' + cg + '<tr>' + head.map(function (h) {
+    return '<th>' + h + '</th>';
+  }).join('') + '</tr>' + rows.map(function (r) {
+    return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+  }).join('') + '</table>';
+}
+
+function dHead(d, id) {
+  var p = docPart(id);
+  return '<div class="dh">' +
+    '<div class="sys">' + esc(p.tag) + ' 제출서류 · 공식 서식 기준 자동 작성본 (문서 ' + p.no + '/4)</div>' +
+    '<h1>' + esc(p.name) + '</h1>' +
+    '<div class="src">' + esc(p.src) + ' · ' + esc(d.date) + ' 작성</div>' +
     '</div>';
 }
 
-function downloadDoc(d) {
-  var head = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
-    '<head><meta charset="utf-8"><title>' + esc(d.company) + ' 제출서류 초안</title>' +
+function dSign(d, v) {
+  return '<div class="sig">' + esc(d.date) + '<br><br>' +
+    '신청인(대표자) : ' + esc(v.payer) + ' <span style="letter-spacing:6pt;">(서명 또는 인)</span>' +
+    '</div>' +
+    '<div style="text-align:center;font-size:10pt;margin-top:4pt;">' + esc(d.company) + ' (사업자등록번호 ' + esc(d.bizNo) + ')</div>';
+}
+
+/* ---------- 문서 1 : 표준 PSST 사업계획서 ---------- */
+function docBodyPsst(d, v) {
+  var item = v.item;
+  var diff = dGrid(
+    ['비교 항목', '기존 방식', '당사 방식', '개선 목표'],
+    [
+      ['처리 속도', '담당자 수작업 · 건당 ○시간', '표준 프로세스 + 자동화 처리', '건당 처리 시간 ○% 단축'],
+      ['정확도', '사람에 따른 편차 · 재작업 발생', '체크리스트·검증 단계 내장', '재작업률 ○% → ○%'],
+      ['도입 비용', '대형 솔루션 초기 구축비 부담', '필요 기능 단위 도입', '초기비 ○% 절감'],
+      ['유지관리', '외주 의존 · 변경 시 추가 비용', '자체 운영 가능한 구조', '연 유지비 ○만 원 이내'],
+      ['확장성', '업무별 개별 대응', '공통 모듈 재사용', '적용 범위 ○개 업무로 확장']
+    ], ['16%', '28%', '28%', '28%']);
+
+  var schedule = dGrid(
+    ['단계', '기간', '주요 내용', '산출물'],
+    [
+      ['1. 요구 분석·표준화', '1개월', item + ' 업무 흐름 정리, 병목 구간 정의, 표준 절차서 작성', '프로세스 정의서'],
+      ['2. 기능 개발·고도화', '2~4개월', '핵심 기능 구현, 예외 처리, 품질 기준(오류율) 설정', '시제품·서비스 개선판'],
+      ['3. 검증·시범 적용', '4~5개월', '실사용 고객 ○개사 적용, 전후 비교 데이터 측정', '검증 결과 보고서'],
+      ['4. 성과 분석·확산', '6개월', 'KPI 정리, 판로·영업 채널 확대, 개선안 반영', '성과 분석표·확산 계획']
+    ], ['22%', '12%', '46%', '20%']);
+
+  var budget = dGrid(
+    ['비목', '산출 근거', '금액(천원)', '비중'],
+    [
+      ['인건비', '참여인력 ○명 × ○개월 × 월 ○원', '○○,○○○', '○%'],
+      ['외주용역비', '전문 기능 ○건 × 건당 ○원', '○○,○○○', '○%'],
+      ['재료·부품·장비', '○종 × 수량', '○○,○○○', '○%'],
+      ['마케팅·판로', '채널 ○개 × ○개월', '○○,○○○', '○%'],
+      ['인증·지식재산권', '특허 출원 ○건 · 인증 ○건', '○○,○○○', '○%'],
+      ['합계', '—', '○○,○○○', '100%']
+    ], ['20%', '42%', '22%', '16%']);
+
+  var bm = dGrid(
+    ['수익 구분', '과금 방식', '단가(원)', '매출 비중'],
+    [
+      ['건당 판매', '프로젝트·제품 1건 단위', '○○○,○○○', '○%'],
+      ['반복 계약', '월 구독 · 유지보수', '○,○○○,○○○/월', '○%'],
+      ['부가 서비스', '커스터마이징 · 교육', '○○○,○○○', '○%']
+    ], ['24%', '34%', '24%', '18%']);
+
+  var roadmap = dGrid(
+    ['구분', '1차년도', '2차년도', '3차년도'],
+    [
+      ['매출액', '○○,○○○만 원', '○○,○○○만 원', '○억 원'],
+      ['고객 수', '○개사', '○○개사', '○○개사'],
+      ['고용', '○명', '○명', '○명'],
+      ['투자·정책자금', '○○,○○○만 원', '○○,○○○만 원', '○○,○○○만 원'],
+      ['신사업·해외', '—', '해외 채널 ○건', '수출 ○만 불']
+    ], ['22%', '26%', '26%', '26%']);
+
+  var team = dGrid(
+    ['구분', '직위', '담당 업무', '보유 역량(경력·학위·자격)', '근무 형태'],
+    [
+      [esc(v.payer), '대표', '총괄 · 사업기획 · 주요 고객 대응', '동종 업계 ○년 경력, ○○ 전공', '전임'],
+      ['팀원 ○명', '팀장', item + ' 수행 · 품질 관리', '실무 ○년, 관련 자격 ○종', '전임'],
+      ['채용 예정 ○명', '—', '개발·영업 보강', '채용 계획(○차년도 ○명)', '—']
+    ], ['16%', '12%', '28%', '32%', '12%']);
+
+  var partner = dGrid(
+    ['협력 기관', '역할', '협력 내용', '일정'],
+    [
+      ['○○대 산학협력단', '기술 자문', '성능 검증·시험 항목 자문', '협약 1~3개월'],
+      ['○○테크(주)', '공동 개발·납품', '모듈 연동, 레퍼런스 확보', '협약 2~5개월'],
+      ['지역 지원기관', '판로·자금 연계', '정책자금·판로 사업 연계 신청', '상시']
+    ], ['24%', '18%', '40%', '18%']);
+
+  var funds = dGrid(
+    ['구분', '소요액(천원)', '조달 방법', '비율'],
+    [
+      ['시설자금(설비·공간)', '○○,○○○', '정책자금(시설) · 자기자금', '○%'],
+      ['운전자금(인건비·재료)', '○○,○○○', '정책자금(운전) · 자기자금', '○%'],
+      ['인증·지식재산권', '○○,○○○', '자기자금 · 지자체 지원', '○%'],
+      ['합계', '○○,○○○', '정책자금 ○○% + 자기자금 ○○%', '100%']
+    ], ['28%', '24%', '34%', '14%']);
+
+  var apply = dForm([
+    ['신청 사업(1순위)', esc(v.topName) + (v.top.length && v.top[0].cond ? '<br><span class="fine">' + esc(v.top[0].cond) + '</span>' : '')],
+    ['신청 사업(2·3순위)', v.top.length > 1 ? v.top.slice(1).map(function (p) { return esc(p.name); }).join(' / ') : '—'],
+    ['신청 금액', '금 ○○,○○○,○○○원 (정책자금)'],
+    ['자금 용도', '☐ 시설자금　☑ 운전자금　☐ 시설+운전'],
+    ['희망 상환 조건', '○년 균등분할 (거치 ○년) · 금리 ○% 수준'],
+    ['담보·보증', '☐ 신용보증기금　☐ 기술보증기금　☐ 기타(　　　)'],
+    ['기 신청·수혜 이력', '☐ 없음　☐ 있음 (사업명:　　　, 연도:　　)']
+  ]);
+
+  var replace = dGrid(
+    ['심사에서 감점되는 표현', '승인에 가까운 표현'],
+    [
+      ['단순 유통·판매', '기술 기반 판로 개척 및 물류 효율화'],
+      ['외주 개발', '자체 수행 범위 ○% 및 협력 구조 명시'],
+      ['마케팅·홍보', '신규 고객 확보 및 성과 측정 체계 구축'],
+      ['디자인·홍보물', '사용성 개선 및 인터페이스 표준화'],
+      ['쇼핑몰 운영', '자사 채널 운영 및 재고·주문 자동화']
+    ], ['46%', '54%']);
+
+  return dHead(d, 'psst') +
+    '<h2>일반현황 및 아이템 개요(요약)</h2>' +
+    dForm([
+      ['① 기업명', esc(d.company)],
+      ['② 대표자', esc(v.payer)],
+      ['③ 사업자등록번호', esc(d.bizNo)],
+      ['④ 소재지', '○○광역시 ○○구 ○○로 ○○ (사업자등록증 기준)'],
+      ['⑤ 개업(설립) 연월일', '○○○○. ○○. ○○.'],
+      ['⑥ 업력', esc(d.years)],
+      ['⑦ 상시근로자(대표 제외)', esc(d.staff)],
+      ['⑧ 직전년도 매출액', esc(d.rev) + ' (○○○○년 결산 기준)'],
+      ['⑨ 주요 생산품·서비스', esc(item)],
+      ['⑩ 주업종(KSIC)', 'KSIC ○○ — 사업자등록증 기재 업종'],
+      ['⑪ 기업 유형', '☐ 소기업　☐ 중기업　☐ 중견기업　☐ 벤처기업(확인서 유효기간 ~　　　)'],
+      ['⑫ 보유 인증·지재권', v.hasIp ? '☑ 특허·실용신안 등 보유 (등록번호:　　　)　☐ 인증 보유' : '☐ 특허·실용신안　☐ 인증(이노비즈·메인비즈·ISO 등)']
+    ]) +
+    '<p class="fine">※ 정책자금(중진공·소진공) 융자신청서는 위 ①~⑪ 항목과 신청 내역을 그대로 옮겨 적습니다. 신청 내역은 문서 마지막 5장에 정리했습니다.</p>' +
+    '<h3>창업아이템 개요(요약)</h3>' +
+    dForm([
+      ['명칭', esc(item)],
+      ['범주', esc(item) + ' 관련 제품·서비스'],
+      ['아이템 개요', '「' + esc(d.company) + '」는 ' + esc(item) + ' 분야에서 반복 수작업을 줄이고 처리 속도·정확도를 높이는 제품·서비스를 공급합니다. ' + esc(v.yTxt) + ', 상시근로자 ' + esc(d.staff) + ', 직전년도 매출 ' + esc(d.rev) + ' 규모로 운영 중이며, 수익은 건당 판매와 반복 계약(구독·유지보수)을 병행하는 구조입니다.'],
+      ['배경 및 필요성', '기존에는 담당자가 수작업으로 처리해 건당 처리 시간이 길고 오류·재작업이 반복되었습니다. ' + esc(item) + ' 영역에서 표준화된 절차와 자동화 도구 수요가 늘고 있으나, 대형 솔루션은 초기 구축비와 기간 부담이 커 중소 사업자가 적용하기 어렵습니다. 본 과제는 이 간극을 메우는 것을 목적으로 합니다.'],
+      ['현황 및 구체화 방안', '현재 ' + esc(item) + ' 관련 핵심 기능의 시제품과 표준 작업 절차를 보유하고 있습니다. 협약기간에는 ① 표준 프로세스 정립 ② 자동화 기능 고도화 ③ 성과지표(KPI) 설정과 전후 비교 데이터 확보를 순차 추진합니다.'],
+      ['목표시장 및 사업화 전략', '1차 목표 고객은 국내 ' + esc(item) + ' 수요 기업(종사자 5~50인)이며, 기존 거래처·지역 네트워크로 진입한 뒤 공공조달·온라인 채널로 확장합니다. 신청 사업 「' + esc(v.topName) + '」의 지원 한도를 사업화 자금으로 활용합니다.']
+    ]) +
+
+    '<h2>1. 문제인식 (Problem)</h2>' +
+    '<h3>1-1. 개발 배경 및 필요성</h3>' +
+    '<p>「' + esc(d.company) + '」가 속한 ' + esc(item) + ' 시장은 소수의 인력이 반복적인 수작업을 처리하는 구조가 여전히 남아 있습니다. 작업 건수가 늘수록 처리 지연과 입력 오류가 함께 늘고, 담당자 개인 경험에 의존해 결과 품질이 일정하지 않습니다. 이로 인해 고객사는 납기 지연과 재작업 비용을 부담하고 있습니다.</p>' +
+    '<p>반면 대형 솔루션은 초기 구축비와 도입 기간이 커, 종사자 50인 이하 사업자는 검토조차 어려운 경우가 많습니다. 실제로 현장에서는 &#39;필요한 기능만 골라 빠르게 적용하고, 담당자가 직접 운영할 수 있는 도구&#39;에 대한 요구가 반복적으로 확인됩니다.</p>' +
+    '<p>본 과제는 ' + esc(item) + ' 업무를 표준 절차로 정리하고 그 위에 자동화를 얹어, 건당 처리 시간과 오류율을 동시에 낮추는 것을 목적으로 합니다. 결과물은 특정 담당자에게 종속되지 않는 운영 구조로 남겨, 고객사가 자체적으로 유지·확장할 수 있게 합니다.</p>' +
+
+    '<h3>1-2. 목표시장(고객) 현황 및 요구사항 분석</h3>' +
+    dGrid(['구분', '내용'], [
+      ['목표 고객', esc(item) + ' 업무를 운영하는 국내 중소기업(종사자 5~50인). 의사결정자가 대표 또는 실무 책임자 1인인 곳'],
+      ['시장 규모·성장성', '○○ 통계(○○○○년) 기준 국내 시장 ○○억 원 · 연평균 ○% 성장<br><span class="fine">※ 출처와 연도를 반드시 기재해야 감점이 없습니다.</span>'],
+      ['경쟁 구도', '대기업 패키지(고가·장기 구축) / 개인 외주(저가·품질 편차) / 자체 엑셀·수기 운영. 중간 가격대의 표준화 제품이 비어 있는 구간'],
+      ['고객 요구사항', '① 필요한 기능만 빠르게 적용 ② 담당자가 직접 운영 가능 ③ 기존 시스템과 연동 ④ 장애 시 즉시 대응'],
+      ['당사 대응', '모듈 단위 도입, 표준 절차서 제공, 운영 교육 1회 포함, 장애 대응 ○시간 이내 응답']
+    ], ['22%', '78%']) +
+
+    '<h2>2. 실현가능성 (Solution)</h2>' +
+    '<h3>2-1. 아이템 현황 및 구체화(구현) 방안</h3>' +
+    '<p>현재 ' + esc(item) + ' 핵심 기능의 시제품과 표준 작업 절차서를 보유하고 있으며, ' + esc(v.period) + ' 축적한 거래처 대응 경험과 작업 이력이 그대로 자산으로 남아 있습니다. 이 경험을 규칙·체크리스트로 바꾸어 제품에 내장하는 것이 이번 과제의 핵심입니다.</p>' +
+    '<p>협약기간 중 구현 범위는 다음과 같습니다. 첫째, 업무 흐름을 단계별로 표준화하고 병목 구간을 정의합니다. 둘째, 반복 구간을 자동화하고 예외 처리 규칙을 수립합니다. 셋째, 품질 기준(오류율·처리 시간)을 정해 적용 전후를 비교 측정합니다. 넷째, 결과를 문서화해 고객사 담당자가 직접 운영할 수 있게 합니다.</p>' +
+    '<p>경쟁 제품과의 차별성은 아래와 같습니다. 수치(○)는 검증 후 실측값으로 채워 주십시오.</p>' +
+    diff +
+    '<h3>2-2. 협약기간 내 추진 일정 및 사업비 집행 계획</h3>' +
+    schedule +
+    '<p class="fine">사업비는 아래 비목 구분으로 집행하며, 지원금과 자기자금(현물 포함)을 구분해 증빙을 보관합니다.</p>' +
+    budget +
+
+    '<h2>3. 성장전략 (Scale-Up)</h2>' +
+    '<h3>3-1. 비즈니스모델 및 시장 진입·성과 창출 전략</h3>' +
+    '<p>수익은 ① 건당 판매 ② 반복 계약(월 구독·유지보수) ③ 부가 서비스의 세 축으로 구성합니다. 초기에는 건당 판매로 레퍼런스를 확보하고, 적용 사례가 쌓이는 시점부터 반복 계약 비중을 높여 매출 변동성을 줄입니다.</p>' +
+    bm +
+    '<p>시장 진입은 기존 거래처 소개 → 지역 협회·지원기관 연계 → 공공조달(중소기업확인서·직접생산증명 보유 시) 순으로 단계화합니다. 신규 고객 확보는 소개 기반 비중을 ○% 이상으로 유지해 획득 비용을 낮춥니다.</p>' +
+    '<h3>3-2. 중장기 성장 로드맵 및 자금 조달 계획</h3>' +
+    roadmap +
+    '<p class="fine">자금 조달은 정책자금(융자) + 자기자금 + 필요 시 투자 유치를 조합합니다. 정책자금은 시설·운전 용도 구분과 상환 일정을 사업계획과 일치시켜야 합니다.</p>' +
+
+    '<h2>4. 팀구성 (Team)</h2>' +
+    '<h3>4-1. 대표자·팀 현황 및 보유 역량</h3>' +
+    team +
+    '<p class="fine">※ 블라인드 평가 공고는 성명·학교명·직장명을 마스킹해야 하므로, 제출 전 해당 공고문의 표기 규정을 확인하십시오.</p>' +
+    '<h3>4-2. 외부 협력기관 현황 및 활용 계획</h3>' +
+    partner +
+
+    '<h2>5. 자금소요 및 조달계획</h2>' +
+    funds +
+    '<h3>정책자금 신청 내역 (융자신청서 기재용)</h3>' +
+    apply +
+    '<p class="fine">※ 정책자금은 기관별 접수 기간·한도·금리가 다릅니다. 접수 전 해당 기관 공고의 최신 기준과 중복 수혜 제한을 확인해야 합니다.</p>' +
+
+    '<h2>제출 전 최종 점검</h2>' +
+    '<ul>' +
+      '<li>수치(○) 항목을 모두 실측값으로 교체했는지 확인 — 심사에서 빈칸은 감점 사유입니다.</li>' +
+      '<li>사업비 비목 합계와 신청 금액이 일치하는지 확인(불일치 시 감액·반려).</li>' +
+      '<li>아래 표현을 승인 표현으로 교체했는지 확인.</li>' +
+    '</ul>' +
+    replace +
+    dSign(d, v);
+}
+
+/* ---------- 문서 2 : KOITA 연구개발전담부서·기업부설연구소 ---------- */
+function docBodyKoita(d, v) {
+  var exists = v.ownLab;
+  var recommend = v.lab
+    ? '입력하신 상시근로자 규모(' + esc(d.staff) + ') 기준으로는 <b>기업부설연구소</b>(연구전담요원 5명 이상) 요건을 갖추기 쉬운 편입니다. 다만 인정 인원은 전체 직원이 아니라 자격을 갖춘 <b>연구전담요원</b> 수로 계산됩니다.'
+    : '입력하신 상시근로자 규모(' + esc(d.staff) + ') 기준으로는 <b>연구개발전담부서</b>(연구전담요원 1명 이상)가 현실적입니다. 전담부서는 &#39;연구소&#39; 명칭을 사용할 수 없고, 발급 서류도 &#39;연구개발전담부서 확인서&#39;입니다.';
+
+  var applyForm = dForm([
+    ['접수번호 / 접수일 / 처리기간', '(기관 기재) / (기관 기재) / 10일'],
+    ['① 기업체명', esc(d.company) + '　(홈페이지: ○○)'],
+    ['② 사업자등록번호', esc(d.bizNo)],
+    ['③ 업종(KSIC)', 'KSIC ○○ — 사업자등록증 주업종'],
+    ['④ 주요 생산품', esc(v.item)],
+    ['⑤ 대표자명 / 생년월일 / 성별', esc(v.payer) + ' / ○○○○. ○○. ○○. / ○'],
+    ['⑥ 주소', '○○광역시 ○○구 ○○로 ○○, ○○빌딩 ○○호 (전화 ○○-○○○-○○○○)'],
+    ['⑦ 매출액', esc(d.rev) + ' (○○○○년 결산 기준)'],
+    ['⑧ 종업원 수', esc(d.staff) + ' (일용직 제외, 최근 상시 인원)'],
+    ['⑨ 개업 연월일', '○○○○. ○○. ○○.'],
+    ['⑩ 기업 유형', '☐ 대기업　☐ 중견기업　☐ 중기업　☐ 소기업　☐ 벤처기업　☐ 연구원·교원 창업기업'],
+    ['⑪ ' + v.labType + ' 명칭', esc(v.labName)],
+    ['⑫ 설립 연월일', '○○○○. ○○. ○○.'],
+    ['⑬ 연구기관장', '성명 ' + esc(v.payer) + ' (대표 겸임 가능) / 전화 ○○-○○○-○○○○ / 이메일 ' + esc(d.email)],
+    ['⑭ 소재지', '⑥과 동일 (연구공간이 별도 층·호실이면 그 주소를 기재)'],
+    ['⑮ 신청분야', '☐ 과학기술　☐ 건설　☐ 기계　☐ 금속　☐ 소재　☐ 화학　☐ 전기전자<br>☐ 식품　☐ 환경　☐ 섬유　☐ 산업디자인　☐ 생명과학　☐ 기타(　　　)'],
+    ['연구분야', '신청분야의 KSIC 중분류 코드: ○○'],
+    ['주 연구 내용', esc(v.item) + ' 관련 핵심 기술의 설계·구현·검증 및 현장 적용 연구'],
+    ['연구개발인력', '연구전담요원 ○명 / 연구보조원 ○명 / 연구관리직원 ○명'],
+    ['연구기자재', '○종 (별지 제3호서식 참조)'],
+    ['연구공간', '☐ 건물 전체　☑ 독립공간(별도 출입문·고정 벽체)　☐ 분리구역　/ 면적 ○○.○㎡'],
+    ['연구개발투자(향후 1년)', '인건비 ○○백만 원 / 연구시설비 ○○백만 원 / 그 밖의 연구개발투자 ○○백만 원']
+  ]);
+
+  var outline = dForm([
+    ['① 설립배경 및 필요성', '「' + esc(d.company) + '」는 ' + esc(v.item) + ' 분야에서 자체 기술개발을 지속해 왔습니다. ' + esc(v.period) + ' 축적한 개발·검증 경험을 조직적으로 관리하기 위해 ' + esc(v.labType) + '를 설립합니다. 외부 의존 없이 핵심 기술을 고도화하고, 개발 이력과 성과를 문서로 남겨 기술 자산화와 인증(이노비즈·메인비즈·벤처)·정부 R&D 신청의 기반으로 삼고자 합니다.'],
+    ['② 관장할 기능', '1) ' + esc(v.item) + ' 핵심 기술 연구개발 및 성능 개선<br>2) 신제품·서비스 기획과 시제품 제작·검증<br>3) 연구개발 과제 관리와 연구노트·성과 관리<br>4) 지식재산권 확보(특허·실용신안·프로그램 등록) 및 기술 보호<br>5) 정부 R&D·정책자금 과제 기획과 수행'],
+    ['③ 전문 분야', esc(v.item) + ' 관련 기술 분야(KSIC ○○). 향후 1년 연구개발 목표는 처리 성능 ○% 개선과 현장 적용 사례 ○건 확보입니다.']
+  ]);
+
+  var tasks = dGrid(
+    ['연도', '연구과제명', '연구 내용', '연구개발비(백만원)'],
+    [
+      ['○차년도', esc(v.item) + ' 표준 프로세스 정립 연구', '업무 흐름 분석, 병목 정의, 표준 절차서 설계', '○○'],
+      ['○차년도', esc(v.item) + ' 자동화 모듈 개발', '핵심 기능 구현, 예외 처리 규칙 수립, 시험', '○○'],
+      ['○차년도', esc(v.item) + ' 적용 성능 검증', '실사용 환경 적용, 전후 성능 비교 측정', '○○']
+    ], ['12%', '32%', '42%', '14%']);
+
+  var people = dGrid(
+    ['연번', '성명', '생년월일', '직위', '최종학위(전공)', '담당 업무', '근무 형태', '입사일'],
+    [
+      ['1', '', '', '', '', '', '☐전임 ☐겸임', ''],
+      ['2', '', '', '', '', '', '☐전임 ☐겸임', ''],
+      ['3', '', '', '', '', '', '☐전임 ☐겸임', ''],
+      ['4', '', '', '', '', '', '☐전임 ☐겸임', ''],
+      ['5', '', '', '', '', '', '☐전임 ☐겸임', '']
+    ], ['7%', '13%', '13%', '11%', '18%', '18%', '12%', '8%']);
+
+  var tools = dGrid(
+    ['연번', '기자재명', '규격·모델', '수량', '단가(원)', '금액(원)', '설치 장소', '용도'],
+    [
+      ['1', '개발용 PC/워크스테이션', '○○', '○', '○○○,○○○', '○○○,○○○', '연구공간', '개발·시험'],
+      ['2', '시험·측정 장비', '○○', '○', '○○○,○○○', '○○○,○○○', '연구공간', '성능 측정'],
+      ['3', '소프트웨어 라이선스', '○○', '○', '○○○,○○○', '○○○,○○○', '연구공간', '개발 도구'],
+      ['4', '', '', '', '', '', '', ''],
+      ['5', '', '', '', '', '', '', '']
+    ], ['7%', '24%', '14%', '7%', '13%', '13%', '11%', '11%']);
+
+  var space = dGrid(
+    ['구분', '면적', '소유 형태', '위치', '비고'],
+    [
+      ['연구공간(전용)', '○○.○㎡', '☐ 소유 ☑ 임대', '○○빌딩 ○○호', '별도 출입문·고정 벽체'],
+      ['회의·검토 공간', '○○.○㎡', '☐ 소유 ☑ 임대', '동일 층', '연구공간 내 포함 여부 확인'],
+      ['연구기자재 보관', '○○.○㎡', '—', '연구공간 내', '—']
+    ], ['22%', '12%', '20%', '26%', '20%']);
+
+  var attach = [
+    ['인정 신청서 [별지 제1호서식] — ' + v.labType, '본 문서 1장', '☐'],
+    ['연구개발활동 개요서 [별지 제2호서식]', '본 문서 2장', '☐'],
+    ['연구기자재 현황 [별지 제3호서식]', '본 문서 4장', '☐'],
+    ['연구개발인력 현황 [별지 제4호서식]', '본 문서 3장', '☐'],
+    ['사업자등록증 사본 1부', '홈택스·정부24', '☐'],
+    ['회사 조직도 및 연구소(전담부서) 조직도 각 1부', '자체 작성', '☐'],
+    ['연구공간이 위치한 층 전체 도면 및 내부 도면', '건축물대장·자체 도면', '☐'],
+    ['전용 출입구 현판 사진 및 내부 사진', '촬영', '☐'],
+    ['4대 사회보험 사업장 가입자 명부', '4대사회보험 정보연계센터', '☐'],
+    ['중소기업확인서(중소기업현황정보시스템)', 'sminfo.mss.go.kr', '☐'],
+    ['서비스 분야: 중소기업기준검토표(법인·세무사 확인) 또는 일반과세자 부가가치세 신고서(개인)', '세무대리인', '☐'],
+    ['벤처기업인 경우 벤처기업확인서 사본', '벤처확인종합관리시스템', '☐'],
+    ['연구전담요원·보조원 10인 이상: 안전 및 유지관리비 내역서 · 보험가입보고서', '해당 시', '☐'],
+    ['확인 요청 시: 연구개발경력증명서 · 학위(졸업)증명서 · 건축물대장 사본 또는 임대차계약서', '해당 시', '☐']
+  ];
+
+  var steps = dGrid(
+    ['순서', '온라인 입력 화면', '이 문서에서 그대로 옮겨 적을 곳'],
+    [
+      ['STEP 1', '기업 일반현황 (회사명·사업자번호·업종·매출·종업원)', '1장 신청서 ①~⑩'],
+      ['STEP 2', '연구기관 정보 (명칭·설립일·연구기관장·소재지·신청분야)', '1장 신청서 ⑪~⑮'],
+      ['STEP 3', '연구개발활동 개요 (설립배경·관장기능·전문분야·향후 1년 과제)', '2장 개요서 ①~④'],
+      ['STEP 4', '연구개발인력 (전담요원·보조원·관리직원)', '3장 인력 현황'],
+      ['STEP 5', '연구기자재 및 연구공간', '4장 기자재 현황 · 5장 시설 내역'],
+      ['STEP 6', '첨부서류 업로드 (PDF·이미지)', '6장 체크리스트'],
+      ['STEP 7', '제출 (처리기간 10일 · 수수료 없음)', '—']
+    ], ['12%', '56%', '32%']);
+
+  return dHead(d, 'koita') +
+    (exists ? '<div class="box"><b>이미 연구소·전담부서를 보유하신 것으로 체크하셨습니다.</b> 신규 인정 대신 <b>변경신고</b>(명칭·소재지·연구소장 변경은 사유 발생 30일 이내) 또는 <b>전년도 실적보고</b>(매년 4월 15일까지) 서류로 대체해 확인하십시오. 아래 서식은 변경 내용을 반영한 최신 현황으로 다시 작성하는 용도로 쓰시면 됩니다.</div>' : '') +
+    '<h2>0. 신청 구분 (자동 판정)</h2>' +
+    '<div class="box">' + (v.lab ? '☑ 기업부설연구소　☐ 연구개발전담부서' : '☐ 기업부설연구소　☑ 연구개발전담부서') + '<br><br>' + recommend + '</div>' +
+    '<p class="fine">※ 연구전담요원 인정 요건: 해당 연구분야 자연계 학사 이상 또는 기사 1급 이상으로 연구개발 업무만 전담하는 인원. 중소기업은 자연계 전문대 졸업 후 해당 분야 2년 이상 경력자, 기사 2급도 인정됩니다. <b>대표자는 원칙적으로 연구전담요원이 될 수 없습니다</b>(벤처기업 확인 기업은 요건 충족 시 예외).</p>' +
+
+    '<h2>1. ' + v.labType + ' 인정 신청서 [별지 제1호서식]</h2>' +
+    applyForm +
+    '<p class="fine">※ ⑮ 신청분야와 연구분야는 실제 수행 연구와 일치해야 하며, 서비스 분야는 주업종과 관련한 연구 분야를 선택합니다. 연구공간은 별도 출입문과 고정 벽체를 갖춘 &#39;독립공간&#39;이 원칙이고, 분리구역은 50㎡ 초과 확보가 어려운 중소기업만 선택할 수 있습니다.</p>' +
+
+    '<h2>2. 연구개발활동 개요서 [별지 제2호서식]</h2>' +
+    outline +
+    tasks +
+
+    '<h2>3. 연구개발인력 현황 [별지 제4호서식]</h2>' +
+    people +
+    '<p class="fine">※ 전담요원은 연구개발 외 업무를 겸직하지 않아야 하며, 학위증명서·경력증명서를 상시 비치해야 합니다. 인원이 바뀌면 6월 말·12월 말 일괄 변경신고가 가능합니다.</p>' +
+
+    '<h2>4. 연구기자재 현황 [별지 제3호서식]</h2>' +
+    tools +
+    '<p class="fine">※ 연구전용으로만 사용하는 기자재를 기재합니다. 변경신고 시에는 미화 5만 달러 이상 기자재만 신고 대상입니다.</p>' +
+
+    '<h2>5. 연구공간·시설 내역 및 상시비치서류</h2>' +
+    space +
+    '<p>상시비치서류: ① 설립신고 제출서류 일체 ② 전담요원 학위·졸업증명서 사본 ③ 인사발령서류 ④ 급여명세서 ⑤ 갑종근로소득세 납부증명 또는 연말정산 내역 ⑥ 연구개발용품 관세감면 서류 ⑦ 시험·연구용 견본품 특별소비세 면제 서류 ⑧ 전문연구요원 병역특례 서류</p>' +
+
+    '<h2>6. 필수 첨부서류 체크리스트</h2>' +
+    dGrid(['서류', '발급처·준비', '제출'], attach.map(function (a) { return [a[0], a[1], a[2]]; }), ['56%', '34%', '10%']) +
+
+    '<h2>7. rnd.or.kr 온라인 입력 순서</h2>' +
+    steps +
+    '<p class="fine">※ 온라인 시스템에서 항목별로 직접 입력하고, 지정서식 파일은 샘플 용도입니다. 검토·접수·결재와 필요 시 현지 확인을 거쳐 10일 이내에 인정서(또는 확인서)가 발급됩니다.</p>' +
+    dSign(d, v);
+}
+
+/* ---------- 문서 3 : 이노비즈·메인비즈 자가진단 ---------- */
+function docBodyInno(d, v) {
+  var inno = dGrid(
+    ['부문', '배점', '핵심 평가항목', '당사 답변 초안', '예상 등급'],
+    [
+      ['기술혁신능력', '300', '① R&D 투자 현황 ② R&D 전담조직 형태 ③ 기술개발인력 비율 ④ 기술인력 관리 ⑤ 기술개발·사업화 실적 ⑥ 기술혁신 수행능력',
+        '최근 2년 매출 대비 R&D 투자비율 ○% / 기술개발인력 ○명(전체의 ○%)', '○'],
+      ['기술사업화능력', '300', '① 기술혁신 매출기여도 ② 신제품 기획 추진능력 ③ 핵심기술 보완능력 ④ 생산기술 확보·운영체계 ⑤ 생산계획·실적관리 ⑥ 부품조달·외주관리 ⑦ 신제품 기술경쟁력 분석 ⑧ 지식재산권 대책',
+        '신제품 매출기여도 ○% / 개발 절차서·단계별 매뉴얼 ' + (v.hasIp ? '보유' : '준비 중'), '○'],
+      ['기술혁신경영능력', '200', '① 경쟁자 신사업·조직관리 수준 ② 사회적 책임 ③ 기업윤리·지배구조 ④ 신상품 추세 대응능력',
+        '경쟁사 신제품 동향 분기 1회 점검 · 윤리·지배구조 규정 문서화 · 신상품 추세 대응 계획 수립', '○'],
+      ['기술혁신성과', '200', '① 시장경쟁력 향상도 ② 기술경쟁력 향상도 ③ 지식재산권 경쟁력 ④ 자체자금 조달능력 ⑤ 재무성과(순이익증가율·총자산증가율·차입금의존도·매출채권회전율)',
+        '직전년도 매출 ' + esc(d.rev) + ' / 재무지표 산출 후 기재', '○'],
+      ['합계', '1,000', '—', '—', 'A 700~800 · AA 800~900 · AAA 900 이상']
+    ], ['16%', '9%', '40%', '25%', '10%']);
+
+  var innoItems = dGrid(
+    ['문항', '산출식·판단 기준', '당사 값', '등급'],
+    [
+      ['1. R&D(기술개발) 투자 현황', '연구개발비 ÷ 매출액 × 100 (최근 2년 평균). A 20% 이상 ~ E 실적 없음', '○%', '○'],
+      ['2. R&D 전담조직 형태', '연구소·전담부서 보유 여부와 독립성', '☐ 연구소　☐ 전담부서　☐ 미보유', '○'],
+      ['3. 기술개발인력 비율', '기술개발인력 ÷ 전체 종업원 × 100 (최근 2년 평균)', '○%', '○'],
+      ['4. 기술인력 관리', '채용·교육·인사발령·급여 체계 문서화 정도', '☐ 사규 　☐ 직무기술서 　☐ 교육계획', '○'],
+      ['5. 기술개발 및 사업화 실적', '특허·실용신안·디자인·프로그램 등록·기술개발보고서·논문·수상·인증 건수 합산', v.hasIp ? '특허 등 ○건' : '○건', '○'],
+      ['6. 기술혁신 수행능력', '아래 6개 체크항목 중 충족 개수(A 6개 ~ E 3개 미만)', '○개 충족', '○']
+    ], ['26%', '44%', '20%', '10%']);
+
+  var perform = '<div class="box">' +
+    '① 프로젝트 관리가 합리적이다 ☐<br>' +
+    '② 과거 기술개발 결과를 문서화·전산화해 체계적으로 관리한다 ☐<br>' +
+    '③ 기술개발 자원(인력·설비·재료) 관리가 효율적이다 ☐<br>' +
+    '④ 내부 인력·설비를 효율적으로 활용한다 ☐<br>' +
+    '⑤ 외부 기술 확보 수단 파악과 실행이 신속하다 ☐<br>' +
+    '⑥ 개발과제 일정관리가 효율적으로 수행된다 ☐' +
+    '</div>';
+
+  var plan = dGrid(
+    ['영역(배점)', '범주', '평가에서 보는 것', '준비 자료', '우리 점수'],
+    [
+      ['경영혁신 인프라(350)', '리더십 · 혁신전략 · 경영자원 · 성과관리', '경영자 경력, 비전·중장기 목표, 혁신과제 이행, 지재권·전문인력 확보, 성과지표 운영', '비전선언문, 중장기 로드맵, 특허·상표 출원 내역, 성과평가 계획서', '○'],
+      ['경영혁신 활동(400)', '조직혁신 · 제품혁신 · 공정혁신 · 마케팅혁신', '채용·승진 사규, 교육훈련, 제품 로드맵, 신제품 매출비율, 납기준수율·품질개선, 목표시장 분석, 고객만족도', '직무편람, 교육 실적, 제품 로드맵, 검사·개선 기록, 고객 DB', '○'],
+      ['경영혁신 성과(250)', '비재무성과 · 재무성과', '이직률, 연구개발 인력 비율, 고객만족도, 매출·자산 증가율, 영업이익률, 부채비율, 총자산회전율', '재무제표, 4대보험 명부, 만족도 조사 결과', '○'],
+      ['합계', '1,000', '자가진단 600점 이상 → 현장평가 신청 / 현장평가 700점 이상 → 선정', '—', '○']
+    ], ['17%', '22%', '30%', '24%', '7%']);
+
+  var evid = dGrid(
+    ['평가 포인트', '지금 준비할 증빙', '난이도'],
+    [
+      ['경영자 경력(동종업계 연수)', '경력증명서·재직증명서', '쉬움'],
+      ['지식재산권 확보', '특허·상표 출원/등록 내역(출원만으로도 인정)', '보통'],
+      ['외부자원 협력 건수', '대학·연구소·지원기관 컨설팅·자문 계약서, 수행 결과물', '보통'],
+      ['신제품 매출비율', '신제품 매출 산출 근거(계정별 매출 자료)', '보통'],
+      ['이직률(최근 3년)', '4대보험 취득·상실 신고 내역', '쉬움'],
+      ['고객만족도', '설문 결과·불만 처리 대장', '보통'],
+      ['재무성과(부채비율·영업이익률)', '재무제표·표준재무제표증명', '어려움'],
+      ['산업재해율', '산업재해율 확인서(근로복지공단)', '쉬움']
+    ], ['34%', '50%', '16%']);
+
+  var steps = dGrid(
+    ['단계', '이노비즈(innobiz.net)', '메인비즈(mainbiz.or.kr)'],
+    [
+      ['1차', '온라인 자가진단 (기술혁신시스템 평가 62문항)', '온라인 자가진단 (경영혁신시스템 평가, 600점 이상 필요)'],
+      ['2차', '현장평가 (업종별 평가지표, 700점 이상 → A등급)', '현장평가 (업종별 지표, 700점 이상 → 선정)'],
+      ['3차', '확인서 발급 (유효기간 3년, 만료 전 재신청)', '확인서 발급 (유효기간 3년, 연장 시 재평가)'],
+      ['대체 경로', '해당 없음', 'PMS(생산성경영시스템) 3등급 이상 + 인증 후 1년 이내 → 자가진단 생략 가능']
+    ], ['14%', '45%', '41%']);
+
+  return dHead(d, 'inno') +
+    '<h2>0. 신청 전 자격 셀프체크</h2>' +
+    dForm([
+      ['중소기업 여부', '☑ 중소기업기본법상 중소기업 (입력 업력 ' + esc(d.years) + ' · 직원 ' + esc(d.staff) + ')'],
+      ['메인비즈 업력 요건', (v.yearsKey >= 5 ? '☑ 업력 3년 이상 충족 (입력: ' + esc(d.years) + ')' : (v.yearsKey === 3 ? '△ 경계 — 입력 ' + esc(d.years) + ': 개업일 기준 3년 이상인지 확인 후 체크' : '☐ 업력 3년 이상 — 현재 ' + esc(d.years) + ' (미충족 시 신청 불가)'))],
+      ['신청 제한 사유', '☐ 휴·폐업　☐ 국세·지방세 체납　☐ 부채비율 1,000% 이상 또는 완전자본잠식　☐ 최근 3년 내 인증 취소'],
+      ['보유 인증', '☐ 벤처기업　☐ 이노비즈　☐ 메인비즈　☐ ISO　☐ PMS　☐ 연구소/전담부서' + (v.ownLab ? '(연구소 보유 체크됨)' : '')]
+    ]) +
+    '<p class="fine">※ 이노비즈는 기술혁신성, 메인비즈는 경영혁신성(시스템)으로 평가합니다. 연구소·전담부서 보유, 특허, R&D 인력은 이노비즈에서 직접 배점됩니다.</p>' +
+
+    '<h2>1. 이노비즈 기술혁신시스템 평가 — 영역별 답변 초안</h2>' +
+    inno +
+    '<h2>2. 이노비즈 핵심 문항 답변 (제조업 62문항 중 배점 큰 문항)</h2>' +
+    innoItems +
+    '<p class="fine">※ 6번 기술혁신 수행능력 체크항목</p>' +
+    perform +
+    '<h2>3. 메인비즈 경영혁신 평가지표 — 영역별 답변 초안</h2>' +
+    plan +
+    '<p class="fine">※ 세부 항목 배점은 업종별(제조·도소매·건설·지식서비스·일반서비스)로 다릅니다. 메인비즈넷 자가진단 화면의 최신 배점표(중소벤처기업부 고시 [별표1])를 보고 항목별 점수를 확정하십시오.</p>' +
+    '<h2>4. 점수를 만드는 증빙 (지금 준비)</h2>' +
+    evid +
+    '<h2>5. 신청 절차</h2>' +
+    steps +
+    dSign(d, v);
+}
+
+/* ---------- 문서 4 : 세금 납부기한 연장·압류매각 유예 ---------- */
+function docBodyTax(d, v) {
+  var form14 = dForm([
+    ['접수번호 / 접수일 / 처리기간', '(기관 기재) / (기관 기재) / 3일'],
+    ['납세자 — 성명(상호)', esc(d.company)],
+    ['주민등록번호(사업자등록번호)', esc(d.bizNo)],
+    ['주소(사업장)', '○○광역시 ○○구 ○○로 ○○, ○○빌딩 ○○호'],
+    ['전화번호 / 전자우편주소', '○○-○○○-○○○○ / ' + esc(d.email)]
+  ]);
+
+  var taxRows = dGrid(
+    ['구분', '과세기간(연도)', '세목', '납부기한(독촉기한)', '국세', '가산금'],
+    [
+      ['신고분', '○○○○년 ○기', '부가가치세', '○○○○. ○○. ○○.', '○,○○○,○○○', '—'],
+      ['신고분', '○○○○년', '법인세·소득세', '○○○○. ○○. ○○.', '○,○○○,○○○', '—'],
+      ['고지분', '○○○○년', '세목 기재', '발행번호 ○○ / ○○. ○○. ○○.', '○,○○○,○○○', '○,○○○'],
+      ['합계', '—', '—', '—', '○,○○○,○○○', '○,○○○']
+    ], ['12%', '18%', '16%', '26%', '16%', '12%']);
+
+  var install = dGrid(
+    ['횟수', '세목', '납부기한', '분납 금액', '국세', '가산금'],
+    [
+      ['1회', '', '○○○○. ○○. ○○.', '○,○○○,○○○', '○,○○○,○○○', '○,○○○'],
+      ['2회', '', '○○○○. ○○. ○○.', '○,○○○,○○○', '○,○○○,○○○', '○,○○○'],
+      ['3회', '', '○○○○. ○○. ○○.', '○,○○○,○○○', '○,○○○,○○○', '○,○○○']
+    ], ['10%', '20%', '24%', '16%', '16%', '14%']);
+
+  var seizure = dForm([
+    ['신청인', esc(d.company) + ' (사업자등록번호 ' + esc(d.bizNo) + ') / 대표 ' + esc(v.payer)],
+    ['관할 세무서', '○○세무서 (체납 발생 세무서)'],
+    ['체납 항목·금액', '국세 ○○,○○○,○○○원 / 지방세 ○○,○○○,○○○원 (합계 ○○,○○○,○○○원)'],
+    ['체납 발생 시점', '○○○○. ○○. (최초 미납 월)'],
+    ['압류된 재산', '① 예금(○○은행 계좌) ② 매출채권(거래처 ○○) ③ 차량·기계장비(해당 시)'],
+    ['유예를 받으려는 범위', '☑ 압류 유예　☑ 매각 유예　☐ 압류 해제'],
+    ['유예 기간', '○○○○. ○○. ○○. ~ ○○. ○○. ○○. (○○개월)'],
+    ['납부 계획', '즉시 납부 ○○,○○○,○○○원 + 잔액 ○○개월 분납(월 ○○,○○○,○○○원)'],
+    ['담보 제공', '☐ 납세담보 제공(별지 제20호서식)　☐ 제공 불가 사유: 　　　']
+  ]);
+
+  var local = dForm([
+    ['신청 근거', '「지방세징수법」 제25조(징수유예·분할고지) 및 같은 법 제105조(체납처분 유예)'],
+    ['대상 세목', '재산세 · 주민세(사업소분) · 자동차세 · 등록면허세 등'],
+    ['신청 기관', '관할 지방자치단체 세무부서 (위택스 신청 가능한 지자체는 온라인 접수)'],
+    ['징수유예 사유', '사업에 현저한 손실 발생 / 부도·도산 우려 / 재해·도난 / 그 밖에 납부 곤란 사유'],
+    ['분할고지 희망', '○회 분할, 월 ○○,○○○,○○○원'],
+    ['첨부', '체납 사유 증빙(매출 감소 자료, 미수금 내역, 임대차계약서, 인건비 지출 내역)']
+  ]);
+
+  return dHead(d, 'tax') +
+    '<div class="box">이 문서는 <b>세금 체납</b>을 선택하신 경우 자동으로 채워진 초안입니다. 체납이 없다면 받지 않으셔도 되고, 체납이 있다면 세목·금액·기한을 홈택스(국세)·위택스(지방세)에서 확인해 ○○ 자리에 그대로 옮겨 적으십시오.</div>' +
+    '<h2>1. 납부기한등 연장 신청서 [국세징수법 시행규칙 별지 제14호서식]</h2>' +
+    form14 +
+    '<h3>납부할 국세의 내용 및 연장을 받으려는 금액</h3>' +
+    taxRows +
+    '<h3>납부기한등 연장을 받으려는 사유 (해당란에 √)</h3>' +
+    '<div class="box">' +
+      '☐ 납세자가 재난 또는 도난으로 재산에 심한 손실을 입은 경우<br>' +
+      '☑ 납세자가 경영하는 사업에 현저한 손실이 발생하거나 부도 또는 도산의 우려가 있는 경우<br>' +
+      '☐ 납세자 또는 그 동거가족이 질병이나 중상해로 6개월 이상의 치료가 필요한 경우 또는 사망하여 상중인 경우<br>' +
+      '☐ 그 밖에 납세자가 국세를 납부기한등까지 납부하기 어렵다고 인정되는 경우로서 「국세징수법 시행령」 제11조 각 호 중 (　　)호의 사유에 해당하는 경우' +
+    '</div>' +
+    '<p class="fine">※ 사유 선택은 대표자 확인 후 조정하십시오. 실제 사유와 다른 항목을 고르면 보정 요구를 받을 수 있습니다.</p>' +
+    dForm([
+      ['연장을 받으려는 기간', '○○○○. ○○. ○○. ~ ○○. ○○. ○○. (○○일간)'],
+      ['분납 신청', '☑ 분납 신청 (아래 3회)　☐ 일시 연장만 신청']
+    ]) +
+    '<h3>분납금액 및 납부기한</h3>' +
+    install +
+    dSign(d, v) +
+    '<p style="font-size:9pt;">「국세징수법」 제13조 및 같은 법 시행령 제14조에 따라 납부기한등의 연장을 받기 위해 위와 같이 신청합니다. — 세무서장 귀하</p>' +
+    '<p class="fine">첨부서류: 1. 납부기한등의 연장을 받으려는 사유를 증명하는 자료　2. 납세담보제공서(별지 제20호서식)　/ 수수료 없음<br>유의사항: ① 사유 중 해당란에 표시(√) ② 「국세징수법」 제15조에 따라 신청 금액에 상당하는 납세담보 제공을 요구받을 수 있음</p>' +
+
+    '<div style="page-break-before:always"></div>' +
+    '<h2>2. 압류·매각 유예 신청서 (국세징수법 제105조 · 시행규칙 별지 제91호서식) — 사유서 초안</h2>' +
+    seizure +
+    '<h3>유예 신청 사유서 (그대로 제출 가능한 문장)</h3>' +
+    '<p><b>1. 신청 취지</b><br>본 신청인은 아래와 같은 사유로 「국세징수법」 제105조 및 같은 법 시행령 제77조에 따른 압류·매각의 유예를 신청합니다. 현재 압류된 재산을 즉시 매각할 경우 사업을 계속할 수 없어 체납액의 완납이 오히려 어려워지므로, 사업 정상화를 통해 체납액을 납부하고자 합니다.</p>' +
+    '<p><b>2. 사업 현황 및 사유</b></p>' +
+    '<div class="box">' + esc(v.reason) + '</div>' +
+    '<p>위와 같은 사유로 매출이 감소하고 고정비(인건비·임차료) 부담이 누적되어 일시적으로 납부 능력이 저하되었습니다. 다만 거래처와의 계약·발주는 유지되고 있어 납부 계획 이행은 가능한 상황입니다.</p>' +
+    '<p><b>3. 소명 자료</b><br>· 부가가치세 과세표준증명, 최근 3개년 재무제표(표준재무제표증명)<br>· 매출 감소·미수금 증빙(거래처 확인서, 계약서, 세금계산서)<br>· 사업장 임대차계약서, 인건비 지출 내역(급여대장·4대보험 납부 내역)<br>· 향후 수주·매출 예정 증빙(견적서, 발주서, 계약 예정서)</p>' +
+    '<p><b>4. 납부(분납) 계획</b><br>· 총 체납액 ○○,○○○,○○○원 중 즉시 납부 ○○,○○○,○○○원<br>· 잔액 ○○,○○○,○○○원은 ○○개월 분납 희망(월 ○○,○○○,○○○원)<br>· 월 평균 매출 ○○,○○○,○○○원 · 고정비 ○○,○○○,○○○원 기준으로 월 납부 가능액을 산정하였습니다.</p>' +
+    '<p><b>5. 확인</b><br>위 기재 내용은 사실과 다르지 않으며, 허위 기재 시 「국세기본법」 등에 따른 불이익을 감수합니다.</p>' +
+
+    '<h2>3. 지방세 징수유예·체납처분 유예 신청</h2>' +
+    local +
+    '<p class="fine">※ 국세는 세무서(홈택스·민원실), 지방세는 지자체 세무부서(위택스)로 접수처가 다릅니다. 두 곳에 각각 신청해야 실제 압류가 풀립니다.</p>' +
+    dSign(d, v);
+}
+
+/* ---------- 문서 조립 ---------- */
+function docPartBody(d, id) {
+  var v = docVal(d);
+  if (id === 'koita') return docBodyKoita(d, v);
+  if (id === 'inno') return docBodyInno(d, v);
+  if (id === 'tax') return docBodyTax(d, v);
+  return docBodyPsst(d, v);
+}
+
+function docCover(d) {
+  var v = docVal(d);
+  var parts = docPartsFor(d);
+  var rows = parts.map(function (p) {
+    return ['문서 ' + p.no, esc(p.name), esc(p.src), p.fill + '%'];
+  });
+  return '<div class="dh">' +
+      '<div class="sys">J-BIZ · 제이비즈파트너스 (사업자등록번호 405-59-00765)</div>' +
+      '<h1>제출서류 패키지 (공식 양식 기준 4종)</h1>' +
+      '<div class="src">자동 작성일 ' + esc(d.date) + ' · 제출 전 확인용 초안</div>' +
+    '</div>' +
+    dForm([
+      ['기업명', esc(d.company)],
+      ['대표자', esc(v.payer)],
+      ['사업자등록번호', esc(d.bizNo)],
+      ['업력 · 상시근로자', esc(d.years) + ' · ' + esc(d.staff)],
+      ['직전년도 매출', esc(d.rev)],
+      ['주요 사업', esc(v.item)],
+      ['선택한 상황', esc(d.tagText)],
+      ['희망 신청 항목', esc(d.hope)],
+      ['우선순위 사업(TOP 3)', v.top.length ? v.top.map(function (p, i) { return (i + 1) + '. ' + esc(p.name) + ' (' + esc(p.cap) + ')'; }).join('<br>') : '—']
+    ]) +
+    '<h2>문서 구성</h2>' +
+    dGrid(['구분', '문서', '공식 서식·기준', '자동 작성률'], rows, ['12%', '34%', '42%', '12%']) +
+    '<p class="fine">작성 기준 — 각 문서는 공식 서식의 항목명과 순서를 그대로 따랐습니다. 입력하신 회사명·사업자등록번호·업력·매출·상황·TOP 3 사업은 해당 칸에 이미 채워져 있고, ○○ 표시는 대표자 확인이 필요한 칸입니다.</p>' +
+    '<p class="fine">제출 전 확인 — ① 해당 연도 공고문·서식의 최신본 대조 ② 기관별 접수 기간·한도 확인 ③ 수치(○○) 실측값 교체. 이 문서는 신청을 돕는 초안이며, 선정·승인 여부는 기관 심사에 따릅니다.</p>' +
+    '<p class="fine">문의 — 제이비즈파트너스 · 대표 김종진 · 010-4903-5309 · whdwls231@naver.com<br>인천광역시 서해구 중봉대로 490, 청라더리브티아모 A동 611호</p>';
+}
+
+function buildDocBody(d, part) {
+  if (!part || part === 'all') {
+    var html = docCover(d);
+    docPartsFor(d).forEach(function (p) {
+      html += '<div style="page-break-before:always"></div>' + docPartBody(d, p.id);
+    });
+    return html;
+  }
+  return docPartBody(d, part);
+}
+
+/* 하위 호환: 기존 호출(buildDocHtml(data)) */
+function buildDocHtml(d) {
+  return buildDocBody(d, 'all');
+}
+
+var DOC_CSS = '@page{size:A4;margin:18mm 16mm 16mm;}' +
+  'body{font-family:"맑은 고딕","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:10pt;line-height:1.62;color:#000;margin:0;}' +
+  '.dh{text-align:center;border-bottom:2pt solid #000;padding-bottom:8pt;margin-bottom:12pt;}' +
+  '.dh .sys{font-size:8.5pt;letter-spacing:0.4pt;color:#444;}' +
+  '.dh h1{font-size:17pt;margin:4pt 0 3pt;letter-spacing:1pt;}' +
+  '.dh .src{font-size:8.5pt;color:#555;}' +
+  'h2{font-size:11.5pt;margin:16pt 0 6pt;padding:4pt 6pt;border-left:4pt solid #000;background:#F2F2F2;}' +
+  'h3{font-size:10.5pt;margin:11pt 0 4pt;}' +
+  'table{border-collapse:collapse;width:100%;margin:5pt 0 8pt;table-layout:fixed;}' +
+  'td,th{border:0.75pt solid #000;padding:3.5pt 5pt;font-size:9pt;vertical-align:top;word-break:break-all;line-height:1.5;}' +
+  'th{background:#F2F2F2;font-weight:700;text-align:center;}' +
+  'th.lb{background:#F7F7F7;text-align:left;width:23%;}' +
+  '.fine{font-size:8pt;color:#555;margin:2pt 0 8pt;line-height:1.5;}' +
+  '.box{border:0.75pt solid #000;padding:6pt 8pt;margin:5pt 0;font-size:9pt;line-height:1.6;}' +
+  '.sig{text-align:center;margin:16pt 0 2pt;font-size:10pt;line-height:1.9;}' +
+  'p{margin:4pt 0 6pt;}' +
+  'ul{margin:3pt 0 6pt 14pt;padding:0;}li{margin-bottom:2pt;font-size:9pt;}';
+
+function docHeadHtml(d, part) {
+  var title = (part && part !== 'all' && docPart(part))
+    ? d.company + ' ' + docPart(part).name
+    : d.company + ' 제출서류 4종 패키지';
+  return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+    '<head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
     '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
-    '<style>@page{size:A4;margin:20mm 18mm;} body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:10.5pt;line-height:1.65;color:#191F28;} ' +
-    'h1{font-size:19pt;margin:0 0 6pt;} h2{font-size:12.5pt;margin:18pt 0 6pt;border-bottom:1pt solid #B0B8C1;padding-bottom:3pt;} ' +
-    'table{border-collapse:collapse;width:100%;margin:6pt 0;} td,th{border:1pt solid #8B95A1;padding:4pt 6pt;font-size:9.5pt;vertical-align:top;text-align:left;} ' +
-    'th{background:#F2F4F6;} .meta{color:#6B7684;font-size:9pt;} p{margin:5pt 0;} ul{margin:4pt 0 4pt 16pt;}</style>' +
-    '</head><body>' + buildDocHtml(d) + '</body></html>';
-  var blob = new Blob(['\ufeff' + head], { type: 'application/msword;charset=utf-8' });
+    '<style>' + DOC_CSS + '</style></head><body>';
+}
+
+function buildDocDocument(d, part) {
+  return docHeadHtml(d, part) + buildDocBody(d, part) + '</body></html>';
+}
+
+function docFileName(d, part) {
+  var p = docPart(part);
+  var tail = p ? (p.no + '_' + p.id) : '4종_통합';
+  return docSafeName(d.company) + '_제출서류_' + tail + '_' + String(d.date).replace(/\./g, '') + '.doc';
+}
+
+function docPrevTabsHtml(d) {
+  var tabs = '<button type="button" class="dp-tab active" data-doc-tab="all">4종 통합</button>';
+  docPartsFor(d).forEach(function (p) {
+    tabs += '<button type="button" class="dp-tab" data-doc-tab="' + p.id + '">' +
+      p.no + '. ' + esc(p.short || p.name) + '</button>';
+  });
+  return tabs;
+}
+
+function openDocPreview(d, part) {
+  var frame = document.getElementById('docPrevFrame');
+  if (!frame) return;
+  part = part || 'all';
+  frame.srcdoc = buildDocDocument(d, part);
+  Array.prototype.forEach.call(document.querySelectorAll('#docPrevTabs .dp-tab'), function (t) {
+    t.classList.toggle('active', t.getAttribute('data-doc-tab') === part);
+  });
+}
+
+function downloadDoc(d, part) {
+  part = part || 'all';
+  var blob = new Blob(['\ufeff' + buildDocDocument(d, part)], { type: 'application/msword;charset=utf-8' });
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
   a.href = url;
-  a.download = docSafeName(d.company) + '_제출서류_초안.doc';
+  a.download = docFileName(d, part);
   document.body.appendChild(a);
   a.click();
   setTimeout(function () {
