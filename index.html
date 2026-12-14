@@ -2059,7 +2059,7 @@ function showInstant(data, sent) {
       '<div class="di-top"><span class="di-no">' + p.no + '</span>' +
         '<div class="di-name">' + esc(p.name) +
           '<span class="di-src">' + esc(p.src) + ' · 자동 작성 ' + p.fill + '%</span></div>' +
-        '<span class="di-fill' + (inc ? '' : ' opt') + '">' + (inc ? '포함' : '선택') + '</span>' +
+        '<span class="di-fill' + (inc && access.docs ? '' : ' opt') + '">' + (access.docs ? (inc ? '포함' : '선택') : (inc ? '잠금' : '선택')) + '</span>' +
       '</div>' +
       '<div class="di-act">' + prevBtn + dlBtn + '</div>' +
     '</div>';
