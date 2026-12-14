@@ -398,6 +398,7 @@
   .rm-d { font-size: 12.5px; color: #4E5968; line-height: 1.5; margin-top: 3px; word-break: keep-all; }
   .rm-fix { font-size: 12px; color: #1B64DA; font-weight: 800; line-height: 1.45; margin-top: 5px; word-break: keep-all; }
   .rm-foot { font-size: 12px; font-weight: 800; color: #B42318; line-height: 1.45; margin-top: 10px; word-break: keep-all; }
+  .rm-more { width: 100%; margin-top: 2px; border: 1.5px dashed #F0B4A8; background: #fff; color: #B42318; border-radius: 12px; padding: 10px; font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; }
 
   /* 컨설팅 대비 · A/B 코스 */
   .cmp-hero { border: 1.5px solid #E5E8EB; background: #fff; border-radius: 18px; padding: 14px; }
@@ -1483,8 +1484,8 @@ function buildMineWarnings(s) {
 
   if (tags.tax) {
     out.push({ lv: 'block', t: '국세·지방세 1만 원 체납만 있어도 정책자금은 접수 단계에서 컷',
-      d: '중진공·소진공은 납세증명서상 체납이 1건이라도 있으면 심사 전에 걸립니다. 체납을 체크하셨으니 융자보다 납부기한 연장·압류우예가 먼저입니다.',
-      fix: '4번 서류(납부기한 연장·압류우예 사유서)를 이 체납 내용에 맞춰 먼저 작성해 드립니다.' });
+      d: '중진공·소진공은 납세증명서상 체납이 1건이라도 있으면 심사 전에 걸립니다. 체납을 체크하셨으니 융자보다 납부기한 연장·압류유예가 먼저입니다.',
+      fix: '4번 서류(납부기한 연장·압류유예 사유서)를 이 체납 내용에 맞춰 먼저 작성해 드립니다.' });
   } else {
     out.push({ lv: 'warn', t: '신청 직전 납세증명서에서 체납 0원이 확인돼야 합니다',
       d: '국세·지방세 1만 원만 남아 있어도 정책자금 접수가 맞혀집니다. 최근 카드·대출 연체도 같은 항목으로 봅니다.',
@@ -1492,7 +1493,7 @@ function buildMineWarnings(s) {
   }
   if (y >= 1) {
     out.push({ lv: 'warn',
-      t: rev <= 1 ? '연 매출 1억 미만인데 신청액을 크게 잠으면 한도가 깎여서 컷'
+      t: rev <= 1 ? '연 매출 1억 미만인데 신청액을 크게 잡으면 한도가 깎여서 컷'
                   : '매출 대비 과도한 신청액은 심사에서 감액·컷',
       d: rev <= 1 ? '매출이 1억 미만이면 융자 신청액을 매출의 1/2 이내로 잠아야 승인 확률이 올라갑니다. 매출보다 큰 금액은 대부분 감액됩니다.'
                   : '신청액은 연 매출과 기존 차입금을 합쳐 심사합니다. 매출의 1~2배를 넘기면 한도가 깎이고, 심하면 대상에서 뺍니다.',
@@ -1510,7 +1511,7 @@ function buildMineWarnings(s) {
     if (!tags.patent) {
       out.push({ lv: 'warn', t: '특허·인증 0건이면 이노비즈 기술점수에서 크게 밀립니다',
         d: '기술성 평가는 특허·NEP·NET·인증 보유로 점수가 갈립니다. 지식재산이 없으면 700점 문턱에서 걸리기 쉽습니다.',
-        fix: '출원 예정 특허를 반영한 기술성 서술과 점수 확보 순서를 잠아 드립니다.' });
+        fix: '출원 예정 특허를 반영한 기술성 서술과 점수 확보 순서를 잡아 드립니다.' });
     }
   }
 
@@ -1528,15 +1529,27 @@ function renderMine(state) {
   if (!list || !card) return;
   var items = buildMineWarnings(state);
   var blocks = 0;
-  list.innerHTML = items.map(function (it) {
+  list.innerHTML = items.map(function (it, i) {
     if (it.lv === 'block') blocks++;
-    return '<div class="rm-item ' + it.lv + '">' +
+    return '<div class="rm-item ' + it.lv + (i > 2 ? ' rm-extra hidden' : '') + '">' +
       '<span class="rm-tag">' + (it.lv === 'block' ? '지금 바로 걸림' : '주의') + '</span>' +
       '<div class="rm-t">' + esc(it.t) + '</div>' +
       '<div class="rm-d">' + esc(it.d) + '</div>' +
       (it.fix ? '<div class="rm-fix">→ ' + esc(it.fix) + '</div>' : '') +
     '</div>';
   }).join('');
+  if (items.length > 3) {
+    list.innerHTML += '<button type="button" class="rm-more" id="btnMineMore">지뢰 ' + (items.length - 3) + '개 더 보기 ▼</button>';
+    var more = document.getElementById('btnMineMore');
+    if (more) more.addEventListener('click', function () {
+      var open = false;
+      Array.prototype.forEach.call(document.querySelectorAll('#mineList .rm-extra'), function (el) {
+        el.classList.toggle('hidden');
+        if (!el.classList.contains('hidden')) open = true;
+      });
+      more.textContent = open ? '접기 ▲' : '지뢰 ' + (items.length - 3) + '개 더 보기 ▼';
+    });
+  }
   document.getElementById('mineCount').textContent = items.length + '개';
   document.getElementById('mineSub').textContent = blocks
     ? blocks + '가지는 이 조건에서 바로 반려·컷 / 나머지는 감점'
@@ -2098,7 +2111,7 @@ function showInstant(data, sent) {
     '<div class="doc-note">' + docNote + '</div>' +
     '<div class="doc-pkg">' + docRowsHtml + '</div>' +
     '<div class="doc-prev hidden" id="docPrevBox">' +
-      '<div class="dp-tabs" id="docPrevTabs">' + docPrevTabsHtml(data) + '</div>' +
+      '<div class="dp-tabs" id="docPrevTabs">' + (access.docs ? docPrevTabsHtml(data) : '<button type="button" class="dp-tab active" data-doc-tab="psst">1. 사업계획서 요약</button>') + '</div>' +
       '<div class="dp-frame-wrap"><iframe id="docPrevFrame" class="dp-frame" title="제출서류 미리보기"></iframe></div>' +
       '<div class="doc-note" style="margin:8px 0 0;">미리보기는 화면 폭에 맞춘 모습입니다. 실제 파일은 A4 서식으로 열립니다.</div>' +
     '</div>' +
