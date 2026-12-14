@@ -2044,7 +2044,7 @@ function certRender() {
   } else warn.classList.add('hidden');
   if (items.length) empty.classList.add('hidden'); else empty.classList.remove('hidden');
   if (r.err) foot.textContent = '실시간 인증서 조회가 일시적으로 지연되고 있어 명단 기준으로만 표시됩니다.';
-  else foot.textContent = '출처: 국세청 사업자상태 · 공공구매종합정보망 인증서(실시간) · 혁신형중소기업·벤처기업명단(공공데이터포털·벤처확인시스템)';
+  else foot.textContent = '출처: 국세청 사업자상태·공공구매종합정보망 인증서는 실시간 조회, 이노비즈·메인비즈는 사업자번호 대조, 벤처기업은 상호(회사명) 대조입니다.';
 }
 
 function certRun(force) {
