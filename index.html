@@ -1300,7 +1300,12 @@ var P = [
     cond: 'TOPS·플랫폼 입점·민간투자 추천',
     docs: '선정서·투자 추천서·재무제표',
     fail: '프로그램 미선정',
-    when: function (s) { return s.years >= 1 && (!!s.tags['export'] || !!s.tags.store); } }
+    when: function (s) { return s.years >= 1 && (!!s.tags['export'] || !!s.tags.store); } },
+  { id: 'lips', cat: 'fund', name: 'LIPS 립스(민간투자 연계)', cap: '융자 5억 · 사업화 2억', g: 2, l: 5, prio: 6,
+    cond: '운영사 先투자·추천서 · 업력 1년↑ 비기술 소상공인(5인 미만)',
+    docs: '사업계획서·선투자 추천서·소상공인확인서·납세증명',
+    fail: '투자 확약만으론 불가 · 추천서 유효 2개월 · 체납 · TIPS 수혜 제한',
+    when: function (s) { return s.years >= 1 && (s.staff <= 4 || (s.tags.tech && s.staff <= 7)) && (!!s.tags.store || !s.tags.tech); } }
 ];
 
 var picks = { years: 1, staff: 4, rev: 3 };
