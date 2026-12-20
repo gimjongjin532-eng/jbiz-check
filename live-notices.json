@@ -1,28 +1,12 @@
 {
-  "updatedAt": "12.20",
+  "updatedAt": "12.21",
   "items": [
-    {
-      "source": "K-Startup",
-      "title": "한국항공대학교 창업보육센터 신규 입주기업 모집 공고(12월 20일까지)",
-      "org": "한국항공대학교 창업보육센터",
-      "end": "20261220",
-      "d_day": 0,
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179983"
-    },
-    {
-      "source": "K-Startup",
-      "title": "2026 년 법인 이익잉여금·가지급금 정리 무료 사전검진 지원사업",
-      "org": "(사)한국중소기업발전협회",
-      "end": "20261220",
-      "d_day": 0,
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179968"
-    },
     {
       "source": "K-Startup",
       "title": "2026년 서울창업허브 창동 성과공유회",
       "org": "서울창업허브 창동",
       "end": "20261221",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179988"
     },
     {
@@ -30,7 +14,7 @@
       "title": "투자·금융·경제 분야 전문가와 함께하는 서리풀 창업 모자이크 토크콘서트",
       "org": "서초창업스테이션",
       "end": "20261221",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179987"
     },
     {
@@ -38,7 +22,7 @@
       "title": "2026 '글로컬 미래도시 혁신 프로그램' 스타트업 역량 강화 1:1 전문가 멘토링",
       "org": "서울창업허브 창동",
       "end": "20261221",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179978"
     },
     {
@@ -46,7 +30,7 @@
       "title": "[숭실대학교 캠퍼스타운] 프로그래밍 머슬캠프: 인공지능과 데이터 활용과정 참여자 모집",
       "org": "숭실대학교 캠퍼스타운사업단",
       "end": "20261221",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179971"
     },
     {
@@ -54,7 +38,7 @@
       "title": "2026 서울그린바이오허브(구.서울먹거리창업센터) 19차 입주기업 신규 모집",
       "org": "서울그린바이오허브 센터장",
       "end": "20261221",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179965"
     },
     {
@@ -62,7 +46,7 @@
       "title": "[전남광주] 진도군 2027년 청정 농수산물 TV홈쇼핑 방송 판매 지원사업 신청 모집 공고",
       "org": "기초자치단체",
       "end": "20261221",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128429"
     },
     {
@@ -70,7 +54,7 @@
       "title": "[충남] 태안군 농촌 신활력플러스사업 태안군 청년농업인 공동영농서비스 기반 구축 지원사업 참여 농업법인 모집 공고",
       "org": "기초자치단체",
       "end": "20261221",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128408"
     },
     {
@@ -78,7 +62,7 @@
       "title": "2027년도 종로청년창업센터 입주기업 모집 안내",
       "org": "성균관대학교 창업지원단",
       "end": "20261222",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180008"
     },
     {
@@ -86,7 +70,7 @@
       "title": "[전북] 부안군 2027년 국산 콩 가공산업화 지원사업 신청 공고",
       "org": "기초자치단체",
       "end": "20261222",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128449"
     },
     {
@@ -94,7 +78,7 @@
       "title": "[경남] 김해시 제42회 국제의료기기ㆍ병원설비 전시회(KIMES 2027) 참가 기업 모집 연장 공고",
       "org": "김해의생명산업진흥원",
       "end": "20261222",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128444"
     },
     {
@@ -102,7 +86,7 @@
       "title": "독일 아헨대학 연계 글로벌 기술협력 및 공동 R&D 기획 지원 참여기업ㆍ연구기관 모집 공고 (4극3특 전북특별자치도지역자율R&D사업 오픈이노베이션 랩)",
       "org": "전북테크노파크",
       "end": "20261222",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128415"
     },
     {
@@ -110,7 +94,7 @@
       "title": "2026 실험실 창업기업 투자유치 역량 고도화 데모데이 투자자 모집",
       "org": "주식회사 내비온파트너스",
       "end": "20261223",
-      "d_day": 3,
+      "d_day": 2,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180005"
     },
     {
@@ -118,15 +102,31 @@
       "title": "실패하지 않는 사업계획서 작성 전략 : PSST 구조 완전 정복(제12차 DDM 벤처스타트업 아카데미)",
       "org": "DDM 청년창업센터 유니콘",
       "end": "20261223",
-      "d_day": 3,
+      "d_day": 2,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179993"
+    },
+    {
+      "source": "K-Startup",
+      "title": "2027년도 초격차 스타트업 프로젝트 기술 사업화 주관기관 모집 공고",
+      "org": "중소벤처기업부 장관",
+      "end": "20261223",
+      "d_day": 2,
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179953"
+    },
+    {
+      "source": "K-Startup",
+      "title": "2027년 창업중심대학 신규 주관기관 모집공고",
+      "org": "중소벤처기업부",
+      "end": "20261223",
+      "d_day": 2,
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179941"
     },
     {
       "source": "기업마당",
       "title": "[강원] 2026년 2차 해외 온라인 마케팅 지원 참가기업 모집 공고(베트남권)",
       "org": "강원특별자치도경제진흥원",
       "end": "20261223",
-      "d_day": 3,
+      "d_day": 2,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128439"
     },
     {
@@ -134,7 +134,7 @@
       "title": "[충남] 천안시 2027년 바로셀로나 MWC 참여기업 모집 공고(글로벌 액셀러레이팅 지원사업)",
       "org": "천안과학산업진흥원",
       "end": "20261223",
-      "d_day": 3,
+      "d_day": 2,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128431"
     },
     {
@@ -142,7 +142,7 @@
       "title": "[충남] 금산군 2026년 소상공인 노후시설 개선 사업 공고",
       "org": "기초자치단체",
       "end": "20261224",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128459"
     },
     {
@@ -150,7 +150,7 @@
       "title": "[대구] 달서구 2026년 안심식당 신규업소 모집 공고",
       "org": "기초자치단체",
       "end": "20261224",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128417"
     },
     {
@@ -158,7 +158,7 @@
       "title": "[경기] 부천시 2027년 SXSW Expo(South by Southwest Expo 2027) 참가기업 모집 공고",
       "org": "부천산업진흥원",
       "end": "20261224",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128412"
     }
   ]
