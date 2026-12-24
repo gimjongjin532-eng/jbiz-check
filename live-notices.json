@@ -1,36 +1,12 @@
 {
-  "updatedAt": "12.24",
+  "updatedAt": "12.25",
   "items": [
-    {
-      "source": "K-Startup",
-      "title": "호서대학교 서울창업보육센터 신규입주모집 공고",
-      "org": "호서대학교 서울창업보육센터",
-      "end": "20261224",
-      "d_day": 0,
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180022"
-    },
-    {
-      "source": "기업마당",
-      "title": "[제주] 푸드테크 기반 기업 맞춤형 기술지원 프로그램 수혜기업 모집 공고",
-      "org": "제주테크노파크",
-      "end": "20261224",
-      "d_day": 0,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128480"
-    },
-    {
-      "source": "기업마당",
-      "title": "[경북] 2026년 4차 사회연대경제 청년 일경험 시범사업 참여기업 모집 공고",
-      "org": "경상북도사회적경제지원센터",
-      "end": "20261224",
-      "d_day": 0,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128467"
-    },
     {
       "source": "K-Startup",
       "title": "[서울시립대학교 캠퍼스타운]  2027년「서울 임팩트 트랙 시스템」창업경진대회 및 캠퍼스타운 입주기업 모집",
       "org": "서울시립대학교 창업지원단(캠퍼스타운)",
       "end": "20261227",
-      "d_day": 3,
+      "d_day": 2,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180017"
     },
     {
@@ -38,7 +14,7 @@
       "title": "2026년 베트남 호치민ㆍ하노이 K-뷰티 상담회 수출컨소시엄 참여기업 모집 공고(전북해외통상거점센터(베트남))",
       "org": "전북특별자치도경제통상진흥원",
       "end": "20261227",
-      "d_day": 3,
+      "d_day": 2,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128504"
     },
     {
@@ -46,7 +22,7 @@
       "title": "[소담스퀘어 당산] 트렌드 코리아 2027 공동 저자 초청 소상공인 무료 온라인 특강",
       "org": "(주)오픈놀",
       "end": "20261228",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180024"
     },
     {
@@ -54,7 +30,7 @@
       "title": "중앙대학교 지역연계 창업역량 강화 프로그램 참가팀 모집",
       "org": "주식회사 킹고스프링",
       "end": "20261228",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180002"
     },
     {
@@ -62,7 +38,7 @@
       "title": "[글로벌진출] 82 On Stage: The Road to 82 Startup Week 2027 참가기업 모집",
       "org": "주식회사 유나이티드코리안파운더스",
       "end": "20261228",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179995"
     },
     {
@@ -70,7 +46,7 @@
       "title": "2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집",
       "org": "야탑유스센터",
       "end": "20261228",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179991"
     },
     {
@@ -78,39 +54,31 @@
       "title": "2027년 1월 KICXUP 서울 입주기업 모집공고",
       "org": "한국산업단지공단,씨엔티테크",
       "end": "20261228",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179977"
     },
     {
       "source": "기업마당",
-      "title": "2027년 중소기업 인재 키움 플러스 훈련 참여기업 모집 공고(헬로월드랩스)",
-      "org": "한국산업인력공단",
+      "title": "[충남] 2027년 중국(상하이) 시장개척단 참가기업 추가모집 공고",
+      "org": "충남경제진흥원",
       "end": "20261228",
-      "d_day": 4,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128522"
+      "d_day": 3,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128527"
     },
     {
       "source": "기업마당",
       "title": "[강원] 인제군 2027년 캐나다 진출 지원사업 참가기업 모집 공고",
       "org": "강원특별자치도경제진흥원",
       "end": "20261228",
-      "d_day": 4,
+      "d_day": 3,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128507"
-    },
-    {
-      "source": "기업마당",
-      "title": "[경남] 하동군 2027년 차ㆍ다기ㆍ다구 박람회 참가업체 부스비 지원사업 모집 공고",
-      "org": "농업기술센터",
-      "end": "20261228",
-      "d_day": 4,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128469"
     },
     {
       "source": "K-Startup",
       "title": "「2027년 초격차 스타트업 프로젝트」민간검증 트랙 대ㆍ중견기업 추천공고",
       "org": "창업진흥원장",
       "end": "20261229",
-      "d_day": 5,
+      "d_day": 4,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180000"
     },
     {
@@ -118,15 +86,23 @@
       "title": "CES 2027 실전 웨비나 | 부스 미팅을 다음 미팅으로",
       "org": "The Bridge Circle (TBC)",
       "end": "20261229",
-      "d_day": 5,
+      "d_day": 4,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179994"
+    },
+    {
+      "source": "K-Startup",
+      "title": "「제1회 한-요르단 기술융합포럼(UJTCF 2027)」한국 스타트업 참가 공모",
+      "org": "한국생산성본부",
+      "end": "20261230",
+      "d_day": 5,
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027"
     },
     {
       "source": "K-Startup",
       "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
       "org": "동작구청",
       "end": "20261230",
-      "d_day": 6,
+      "d_day": 5,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997"
     },
     {
@@ -134,7 +110,7 @@
       "title": "[서울] 노원구 청년가게 2호점 및 16호점 카페 청년창업자 모집 재공고",
       "org": "기초자치단체",
       "end": "20261230",
-      "d_day": 6,
+      "d_day": 5,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128490"
     },
     {
@@ -142,7 +118,7 @@
       "title": "[부산] 2026년 실감형 인터랙티브 게임 제작지원 및 실증 사업 공고",
       "org": "부산정보산업진흥원",
       "end": "20261230",
-      "d_day": 6,
+      "d_day": 5,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128483"
     },
     {
@@ -150,16 +126,40 @@
       "title": "[전북] 4극3특 과학기술혁신지원사업 오픈이노베이션 랩 국내외 BM 수립 및 IR 고도화 지원 참여기업 모집 공고",
       "org": "전북테크노파크",
       "end": "20261231",
-      "d_day": 7,
+      "d_day": 6,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128478"
     },
     {
       "source": "기업마당",
-      "title": "2027년 1차 요소 수급 안정화 지원사업 공고",
-      "org": "대한무역투자진흥공사",
-      "end": "20261231",
-      "d_day": 7,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128473"
+      "title": "[서울] 2027년 4YFN 연계 IR 참여기업 모집 공고",
+      "org": "서울투자진흥재단",
+      "end": "20270103",
+      "d_day": 9,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128539"
+    },
+    {
+      "source": "기업마당",
+      "title": "2027년 미국 휴스턴 해양플랜트 판로확대 수출컨소시엄(OTC 2027) 한국관 참가기업 모집 공고",
+      "org": "한국조선해양기자재공업협동조합",
+      "end": "20270104",
+      "d_day": 10,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128534"
+    },
+    {
+      "source": "기업마당",
+      "title": "2027년 독일 디지털헬스케어 전시회(DMEA 2027) 수출컨소시엄 한국관 참가기업 모집 연장 공고",
+      "org": "대구경북첨단의료산업진흥재단",
+      "end": "20270104",
+      "d_day": 10,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128530"
+    },
+    {
+      "source": "기업마당",
+      "title": "2026년 문화기술 활용 콘텐츠고도화ㆍ실증지원 사업(지정ㆍ고도화) 공고(아시아문화기술실증센터 운영기반구축)",
+      "org": "광주정보문화산업진흥원",
+      "end": "20270104",
+      "d_day": 10,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128482"
     }
   ]
 }
