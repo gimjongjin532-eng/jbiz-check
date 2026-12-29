@@ -1,28 +1,12 @@
 {
-  "updatedAt": "12.29",
+  "updatedAt": "12.30",
   "items": [
-    {
-      "source": "K-Startup",
-      "title": "「2027년 초격차 스타트업 프로젝트」민간검증 트랙 대ㆍ중견기업 추천공고",
-      "org": "창업진흥원장",
-      "end": "20261229",
-      "d_day": 0,
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180000"
-    },
-    {
-      "source": "K-Startup",
-      "title": "CES 2027 실전 웨비나 | 부스 미팅을 다음 미팅으로",
-      "org": "The Bridge Circle (TBC)",
-      "end": "20261229",
-      "d_day": 0,
-      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179994"
-    },
     {
       "source": "K-Startup",
       "title": "「제1회 한-요르단 기술융합포럼(UJTCF 2027)」한국 스타트업 참가 공모",
       "org": "한국생산성본부",
       "end": "20261230",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180027"
     },
     {
@@ -30,7 +14,7 @@
       "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
       "org": "동작구청",
       "end": "20261230",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997"
     },
     {
@@ -38,7 +22,7 @@
       "title": "[KEA] 2026년도 IoT가전 개발지원 및 데이터 분석 수요기업 모집",
       "org": "한국전자정보통신산업진흥회",
       "end": "20261230",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179984"
     },
     {
@@ -46,7 +30,7 @@
       "title": "[경기] 2027년 예비마을기업 지정 연장(변경) 공고",
       "org": "직접수행",
       "end": "20261230",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128550"
     },
     {
@@ -54,7 +38,7 @@
       "title": "[경남] 2027년 특구사업자 책임보험 지원 프로그램 모집 공고(경남 생활 밀착형 수소모빌리티 규제자유특구)",
       "org": "경남테크노파크",
       "end": "20261230",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128549"
     },
     {
@@ -62,7 +46,7 @@
       "title": "2027년 중국 베이징 공작기계 전시회(CIMT 2027) 한국관 참가기업 모집 공고",
       "org": "대한무역투자진흥공사",
       "end": "20261230",
-      "d_day": 1,
+      "d_day": 0,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128546"
     },
     {
@@ -70,7 +54,7 @@
       "title": "[테스티파이] 「2026 벤처브릿지 오픈이노베이션」 2회차 '아산의 기술에 더 큰 세상을 연결하다' 참가 기업 모집의 건",
       "org": "알파브라더스",
       "end": "20261231",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180023"
     },
     {
@@ -78,7 +62,7 @@
       "title": "26년 12월 스타트업 언론 홍보 지원사업 참가사 모집 공고(2차)",
       "org": "스타트업 데일리",
       "end": "20261231",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180020"
     },
     {
@@ -86,7 +70,7 @@
       "title": "[스파크랩] 에이전틱 AI 시대, 1인·소규모 팀 창업가를 위한 프로그램 SparkClaw 2기 모집",
       "org": "(주)스파크랩",
       "end": "20261231",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180016"
     },
     {
@@ -94,7 +78,7 @@
       "title": "2026 스타트업 언론홍보·미디어 콘텐츠 확산 지원사업 12월 모집 공고",
       "org": "주식회사 다임",
       "end": "20261231",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180010"
     },
     {
@@ -102,23 +86,47 @@
       "title": "2027년 창원시 1인창조기업지원센터 입주기업 모집 공고",
       "org": "(재)창원산업진흥원",
       "end": "20261231",
-      "d_day": 2,
+      "d_day": 1,
       "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180003"
+    },
+    {
+      "source": "K-Startup",
+      "title": "2026년 특허출원·등록 비용 바우처 지원사업 19차(하반기 12차)",
+      "org": "(사)한국중소기업발전협회",
+      "end": "20261231",
+      "d_day": 1,
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179996"
+    },
+    {
+      "source": "K-Startup",
+      "title": "(상시) 한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집",
+      "org": "한전KDN",
+      "end": "20261231",
+      "d_day": 1,
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179976"
     },
     {
       "source": "기업마당",
       "title": "[서울] 2027년 4YFN 연계 IR 참여기업 모집 공고",
       "org": "서울투자진흥재단",
       "end": "20270103",
-      "d_day": 5,
+      "d_day": 4,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128539"
+    },
+    {
+      "source": "기업마당",
+      "title": "[경기] 부천시 2027년 SXSW Expo(South by Southwest Expo 2027) 참가기업 추가 모집 공고",
+      "org": "부천산업진흥원",
+      "end": "20270104",
+      "d_day": 5,
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128571"
     },
     {
       "source": "기업마당",
       "title": "2027년 미국 휴스턴 해양플랜트 판로확대 수출컨소시엄(OTC 2027) 한국관 참가기업 모집 공고",
       "org": "한국조선해양기자재공업협동조합",
       "end": "20270104",
-      "d_day": 6,
+      "d_day": 5,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128534"
     },
     {
@@ -126,7 +134,7 @@
       "title": "2027년 독일 디지털헬스케어 전시회(DMEA 2027) 수출컨소시엄 한국관 참가기업 모집 연장 공고",
       "org": "대구경북첨단의료산업진흥재단",
       "end": "20270104",
-      "d_day": 6,
+      "d_day": 5,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128530"
     },
     {
@@ -134,7 +142,7 @@
       "title": "2027년 양자전환 애로기술 해결 및 사업화 과제 수요접수 공고",
       "org": "한국표준과학연구원",
       "end": "20270106",
-      "d_day": 8,
+      "d_day": 7,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128538"
     },
     {
@@ -142,7 +150,7 @@
       "title": "2027년 대ㆍ중소기업 안전보건 상생협력사업 수정 공고",
       "org": "한국산업안전보건공단",
       "end": "20270106",
-      "d_day": 8,
+      "d_day": 7,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128535"
     },
     {
@@ -150,16 +158,8 @@
       "title": "2026년 4차 충남 해양바이오산업 클러스터 플랫폼 구축 사업 수혜기업 모집 공고",
       "org": "충남테크노파크",
       "end": "20270106",
-      "d_day": 8,
+      "d_day": 7,
       "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128528"
-    },
-    {
-      "source": "기업마당",
-      "title": "2027년 스마트공장 구축지원사업 모집 수정 공고",
-      "org": "중소기업기술정보진흥원",
-      "end": "20270106",
-      "d_day": 8,
-      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128526"
     }
   ]
 }
